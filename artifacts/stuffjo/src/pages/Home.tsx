@@ -1,110 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
-import { ShieldCheck, PenTool, Headphones, MonitorSmartphone, Tablet, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Move3d } from 'lucide-react';
+import { ShieldCheck, PenTool, Headphones, MonitorSmartphone, Tablet, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Move3d, Languages } from 'lucide-react';
+import { useLanguage, products, gearProducts, categoryItems, type Product } from '@/i18n';
 
-type Product = {
-  name: string;
-  category: string;
-  desc: string;
-  img: string;
-  specImg?: string;
-  features: string[];
-  specs: { label: string; value: string }[];
+const categoryIcons: Record<string, React.ReactNode> = {
+  pens: <PenTool className="w-6 h-6" />,
+  audio: <Headphones className="w-6 h-6" />,
+  tablet: <Tablet className="w-6 h-6" />,
+  laptops: <MonitorSmartphone className="w-6 h-6" />,
 };
 
-const products: Product[] = [
-  {
-    name: "Nova-X (RB-705HB)",
-    category: "Wireless Over-Ear Headphones",
-    desc: "Deep bass, all-day comfort, foldable design.",
-    img: `${import.meta.env.BASE_URL}products/nova-x.jpg`,
-    features: ["Deep bass tuned drivers", "Foldable travel design", "Plush memory-foam cushions", "Wireless + wired modes"],
-    specs: [
-      { label: "Type", value: "Over-Ear" },
-      { label: "Connectivity", value: "Bluetooth 5.0" },
-      { label: "Battery", value: "Up to 20h" },
-      { label: "Warranty", value: "Official Remax" },
-    ],
-  },
-  {
-    name: "Phantom-X (RB-602HB)",
-    category: "Premium Over-Ear Headphones",
-    desc: "Metallic finish, immersive sound, premium build.",
-    img: `${import.meta.env.BASE_URL}products/phantom-x.jpg`,
-    features: ["Premium metallic finish", "Immersive surround sound", "Reinforced headband", "Low-latency mode"],
-    specs: [
-      { label: "Type", value: "Over-Ear" },
-      { label: "Connectivity", value: "Bluetooth 5.1" },
-      { label: "Battery", value: "Up to 25h" },
-      { label: "Warranty", value: "Official Remax" },
-    ],
-  },
-  {
-    name: "Wave-i (TWS-10i)",
-    category: "True Wireless Earbuds",
-    desc: "Bluetooth 5.1, 10m range, 13mm drivers.",
-    img: `${import.meta.env.BASE_URL}products/wave-i.jpg`,
-    specImg: `${import.meta.env.BASE_URL}products/wave-i-detail.jpg`,
-    features: ["13mm dynamic drivers", "10m wireless range", "Touch controls", "Compact charging case"],
-    specs: [
-      { label: "Type", value: "True Wireless" },
-      { label: "Connectivity", value: "Bluetooth 5.1" },
-      { label: "Range", value: "Up to 10m" },
-      { label: "Warranty", value: "Official Remax" },
-    ],
-  },
-];
-
-const gearProducts: Product[] = [
-  {
-    name: "Precision Smart Pen",
-    category: "Stylus for iPad & Tablets",
-    desc: "Palm rejection, tilt sensitivity, magnetic charging.",
-    img: `${import.meta.env.BASE_URL}products/smart-pen.png`,
-    features: ["Palm rejection technology", "Pressure & tilt sensitivity", "Magnetic snap charging", "Low 2ms latency"],
-    specs: [
-      { label: "Compatibility", value: "iPad & Tablets" },
-      { label: "Charging", value: "Magnetic" },
-      { label: "Latency", value: "2ms" },
-      { label: "Tip", value: "Replaceable" },
-    ],
-  },
-  {
-    name: "Folio Keyboard Case",
-    category: "iPad & Tablet Accessory",
-    desc: "Magnetic keyboard cover with adjustable stand.",
-    img: `${import.meta.env.BASE_URL}products/ipad-case.png`,
-    features: ["Magnetic attach keyboard", "Adjustable viewing stand", "Full-protection folio", "Responsive key travel"],
-    specs: [
-      { label: "Type", value: "Keyboard Case" },
-      { label: "Attach", value: "Magnetic" },
-      { label: "Stand", value: "Adjustable" },
-      { label: "Material", value: "Premium PU" },
-    ],
-  },
-  {
-    name: "Pro Tablet",
-    category: "Tablets",
-    desc: "Vivid display, all-day battery, slim aluminum body.",
-    img: `${import.meta.env.BASE_URL}products/tablet.png`,
-    features: ["Vivid high-res display", "All-day battery life", "Slim aluminum body", "Stylus-ready surface"],
-    specs: [
-      { label: "Display", value: "High-Res" },
-      { label: "Battery", value: "All-day" },
-      { label: "Body", value: "Aluminum" },
-      { label: "Stylus", value: "Supported" },
-    ],
-  },
-];
-
-const categories = [
-  { name: "Smart Pens", icon: <PenTool className="w-6 h-6" />, desc: "Highest-quality stylus for iPad & tablets" },
-  { name: "Remax Audio", icon: <Headphones className="w-6 h-6" />, desc: "Original headphones & earbuds" },
-  { name: "Tablet Accessories", icon: <Tablet className="w-6 h-6" />, desc: "Cases, covers, and screen protectors" },
-  { name: "Laptops & More", icon: <MonitorSmartphone className="w-6 h-6" />, desc: "Premium computing essentials" },
-];
-
 function ProductCard({ product, index, dark, onOpen }: { product: Product; index: number; dark?: boolean; onOpen: () => void }) {
+  const { lang, t } = useLanguage();
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -121,7 +28,7 @@ function ProductCard({ product, index, dark, onOpen }: { product: Product; index
           onOpen();
         }
       }}
-      aria-label={`View ${product.name} interactively`}
+      aria-label={`${t.product.viewInteractive} — ${product.name}`}
       className={`rounded-3xl p-6 border group cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
         dark
           ? "bg-gray-50 border-gray-100 hover:border-primary/30 hover:shadow-xl hover:shadow-gray-200/40"
@@ -134,21 +41,22 @@ function ProductCard({ product, index, dark, onOpen }: { product: Product; index
           alt={product.name}
           className="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
         />
-        <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">
+        <div className="absolute top-4 ltr:right-4 rtl:left-4 w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">
           <Sparkles className="w-4 h-4" />
         </div>
       </div>
-      <div className="text-xs font-bold text-primary mb-2 uppercase tracking-wider">{product.category}</div>
+      <div className="text-xs font-bold text-primary mb-2 uppercase tracking-wider">{product.category[lang]}</div>
       <h3 className="text-xl font-bold mb-2">{product.name}</h3>
-      <p className="text-sm text-gray-500 mb-6">{product.desc}</p>
+      <p className="text-sm text-gray-500 mb-6">{product.desc[lang]}</p>
       <span className="w-full py-3 rounded-xl bg-gray-900 text-white font-medium group-hover:bg-primary transition-colors flex items-center justify-center gap-2">
-        View Interactive <ArrowRight className="w-4 h-4" />
+        {t.product.viewInteractive} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
       </span>
     </motion.div>
   );
 }
 
 function InteractiveImage({ src, alt }: { src: string; alt: string }) {
+  const { t } = useLanguage();
   const rotateX = useMotionValue(-8);
   const rotateY = useMotionValue(0);
   const scale = useMotionValue(1);
@@ -208,7 +116,7 @@ function InteractiveImage({ src, alt }: { src: string; alt: string }) {
             exit={{ opacity: 0 }}
             className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[11px] uppercase tracking-widest text-gray-400 font-semibold pointer-events-none flex items-center gap-1.5"
           >
-            <Move3d className="w-3.5 h-3.5" /> Drag to rotate
+            <Move3d className="w-3.5 h-3.5" /> {t.product.dragToRotate}
           </motion.span>
         )}
       </AnimatePresence>
@@ -217,6 +125,7 @@ function InteractiveImage({ src, alt }: { src: string; alt: string }) {
 }
 
 function ProductModal({ product, onClose }: { product: Product; onClose: () => void }) {
+  const { lang, t } = useLanguage();
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = "product-modal-title";
   const descId = "product-modal-desc";
@@ -258,8 +167,8 @@ function ProductModal({ product, onClose }: { product: Product; onClose: () => v
         <button
           ref={closeRef}
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-900 hover:text-white flex items-center justify-center transition-colors"
-          aria-label="Close"
+          className="absolute top-4 ltr:right-4 rtl:left-4 z-10 w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-900 hover:text-white flex items-center justify-center transition-colors"
+          aria-label={t.product.close}
         >
           <X className="w-5 h-5" />
         </button>
@@ -268,9 +177,9 @@ function ProductModal({ product, onClose }: { product: Product; onClose: () => v
           <InteractiveImage src={product.img} alt={product.name} />
 
           <div className="flex flex-col">
-            <div className="text-xs font-bold text-primary mb-2 uppercase tracking-wider">{product.category}</div>
+            <div className="text-xs font-bold text-primary mb-2 uppercase tracking-wider">{product.category[lang]}</div>
             <h3 id={titleId} className="text-3xl font-bold mb-3 font-display">{product.name}</h3>
-            <p id={descId} className="text-gray-600 mb-6 leading-relaxed">{product.desc}</p>
+            <p id={descId} className="text-gray-600 mb-6 leading-relaxed">{product.desc[lang]}</p>
 
             <div className="space-y-3 mb-8">
               {product.features.map((f, i) => (
@@ -282,7 +191,7 @@ function ProductModal({ product, onClose }: { product: Product; onClose: () => v
                   className="flex items-center gap-3 text-sm text-gray-700"
                 >
                   <CheckCircle className="w-4 h-4 text-primary shrink-0" />
-                  {f}
+                  {f[lang]}
                 </motion.div>
               ))}
             </div>
@@ -290,8 +199,8 @@ function ProductModal({ product, onClose }: { product: Product; onClose: () => v
             <div className="grid grid-cols-2 gap-3 mb-8">
               {product.specs.map((s, i) => (
                 <div key={i} className="rounded-2xl bg-gray-50 border border-gray-100 p-4">
-                  <div className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">{s.label}</div>
-                  <div className="font-bold text-gray-900">{s.value}</div>
+                  <div className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">{s.label[lang]}</div>
+                  <div className="font-bold text-gray-900">{s.value[lang]}</div>
                 </div>
               ))}
             </div>
@@ -302,7 +211,7 @@ function ProductModal({ product, onClose }: { product: Product; onClose: () => v
               rel="noreferrer"
               className="mt-auto bg-primary text-white px-6 py-4 rounded-full font-semibold hover:bg-primary/90 transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20"
             >
-              <Instagram className="w-5 h-5" /> Order via Instagram
+              <Instagram className="w-5 h-5" /> {t.product.orderViaInstagram}
             </a>
           </div>
         </div>
@@ -311,7 +220,22 @@ function ProductModal({ product, onClose }: { product: Product; onClose: () => v
   );
 }
 
+function LangToggle({ className = "" }: { className?: string }) {
+  const { t, toggle } = useLanguage();
+  return (
+    <button
+      onClick={toggle}
+      aria-label={t.nav.switchLabel}
+      className={`flex items-center gap-2 rounded-full border border-gray-200 px-4 py-2 text-sm font-semibold hover:border-primary hover:text-primary transition-colors ${className}`}
+    >
+      <Languages className="w-4 h-4" />
+      {t.nav.switchLabel}
+    </button>
+  );
+}
+
 export default function Home() {
+  const { lang, t } = useLanguage();
   const [selected, setSelected] = useState<Product | null>(null);
 
   return (
@@ -320,17 +244,20 @@ export default function Home() {
       <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <img src={`${import.meta.env.BASE_URL}logo-horizontal.png`} alt="Stuff.Jo" className="h-8 object-contain" />
-          <div className="hidden md:flex items-center space-x-8 text-sm font-medium">
-            <a href="#products" className="hover:text-primary transition-colors">Audio</a>
-            <a href="#gear" className="hover:text-primary transition-colors">Smart Pens</a>
-            <a href="#categories" className="hover:text-primary transition-colors">Categories</a>
-            <a href="#about-remax" className="hover:text-primary transition-colors">About Remax</a>
-            <a href="#about" className="hover:text-primary transition-colors">Why Us</a>
+          <div className="hidden md:flex items-center gap-8 text-sm font-medium">
+            <a href="#products" className="hover:text-primary transition-colors">{t.nav.audio}</a>
+            <a href="#gear" className="hover:text-primary transition-colors">{t.nav.smartPens}</a>
+            <a href="#categories" className="hover:text-primary transition-colors">{t.nav.categories}</a>
+            <a href="#about-remax" className="hover:text-primary transition-colors">{t.nav.aboutRemax}</a>
+            <a href="#about" className="hover:text-primary transition-colors">{t.nav.whyUs}</a>
           </div>
-          <a href="https://instagram.com/stuffsjo" target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-gray-900 text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-primary transition-colors">
-            <Instagram className="w-4 h-4" />
-            <span>@stuffsjo</span>
-          </a>
+          <div className="flex items-center gap-3">
+            <LangToggle />
+            <a href="https://instagram.com/stuffsjo" target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-gray-900 text-white px-5 py-2.5 rounded-full text-sm font-medium hover:bg-primary transition-colors">
+              <Instagram className="w-4 h-4" />
+              <span>@stuffsjo</span>
+            </a>
+          </div>
         </div>
       </nav>
 
@@ -359,8 +286,8 @@ export default function Home() {
           transition={{ duration: 0.6, delay: 0.15 }}
           className="relative text-5xl md:text-7xl font-extrabold leading-[1.05] mb-6 font-display tracking-tight"
         >
-          Elevate Your{' '}
-          <span className="bg-gradient-to-r from-[#FF5A1F] to-[#FF8C1F] bg-clip-text text-transparent">Digital Life.</span>
+          {t.hero.titlePre}{' '}
+          <span className="bg-gradient-to-r from-[#FF5A1F] to-[#FF8C1F] bg-clip-text text-transparent">{t.hero.titleHighlight}</span>
         </motion.h1>
 
         <motion.div
@@ -370,7 +297,7 @@ export default function Home() {
           className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-6"
         >
           <ShieldCheck className="w-4 h-4" />
-          Official Remax Distributor
+          {t.hero.badge}
         </motion.div>
 
         <motion.p
@@ -379,7 +306,7 @@ export default function Home() {
           transition={{ duration: 0.6, delay: 0.25 }}
           className="relative text-lg text-gray-600 mb-10 max-w-xl leading-relaxed"
         >
-          Premium smart pens, immersive Remax audio, and essential accessories. We bring you the highest quality tech, guaranteed original.
+          {t.hero.paragraph}
         </motion.p>
 
         <motion.div
@@ -389,9 +316,9 @@ export default function Home() {
           className="relative flex flex-col items-center gap-6"
         >
           <a href="#products" className="bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-primary/90 transition-all flex items-center gap-2 shadow-lg shadow-primary/20">
-            Shop Collection <ArrowRight className="w-4 h-4" />
+            {t.hero.cta} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
           </a>
-          <p className="text-sm font-medium text-gray-400" dir="rtl">مختصين بأعلى جودة أقلام ذكية</p>
+          <p className="text-sm font-medium text-gray-400">{t.hero.tagline}</p>
         </motion.div>
       </section>
 
@@ -399,8 +326,8 @@ export default function Home() {
       <section id="products" className="py-24 bg-gray-50 border-y border-gray-100 px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 font-display">Remax Audio Series</h2>
-            <p className="text-gray-500 max-w-2xl mx-auto">Experience pristine sound quality with our curated selection of original Remax headphones and earbuds. Tap any product to explore it interactively.</p>
+            <h2 className="text-4xl font-bold mb-4 font-display">{t.audio.title}</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto">{t.audio.subtitle}</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -420,8 +347,8 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl font-bold mb-4 font-display">Smart Pens & Essentials</h2>
-            <p className="text-gray-500 max-w-2xl mx-auto">Our flagship specialty. Precision smart pens, tablet accessories, and tablets to power how you work and create. Tap a product to rotate and inspect it.</p>
+            <h2 className="text-4xl font-bold mb-4 font-display">{t.gear.title}</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto">{t.gear.subtitle}</p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -440,12 +367,12 @@ export default function Home() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-4xl font-bold mb-6 font-display">Everything You Need.</h2>
-            <p className="text-gray-600 mb-10 text-lg">From our flagship smart pens to high-performance laptops, find the gear that fits your workflow.</p>
+            <h2 className="text-4xl font-bold mb-6 font-display">{t.categories.title}</h2>
+            <p className="text-gray-600 mb-10 text-lg">{t.categories.subtitle}</p>
             <div className="grid sm:grid-cols-2 gap-6">
-              {categories.map((cat, i) => (
+              {categoryItems.map((cat, i) => (
                 <motion.div
-                  key={i}
+                  key={cat.key}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -453,10 +380,10 @@ export default function Home() {
                   className="p-6 rounded-2xl bg-gray-50 border border-gray-100 hover:border-primary/30 transition-colors"
                 >
                   <div className="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-primary mb-4">
-                    {cat.icon}
+                    {categoryIcons[cat.key]}
                   </div>
-                  <h4 className="font-bold mb-2">{cat.name}</h4>
-                  <p className="text-sm text-gray-500">{cat.desc}</p>
+                  <h4 className="font-bold mb-2">{cat.name[lang]}</h4>
+                  <p className="text-sm text-gray-500">{cat.desc[lang]}</p>
                 </motion.div>
               ))}
             </div>
@@ -475,8 +402,8 @@ export default function Home() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
               <div className="text-white">
-                <h3 className="text-2xl font-bold mb-2">Original Quality.</h3>
-                <p className="text-white/80">Every product is guaranteed genuine.</p>
+                <h3 className="text-2xl font-bold mb-2">{t.categories.cardTitle}</h3>
+                <p className="text-white/80">{t.categories.cardSubtitle}</p>
               </div>
             </div>
           </motion.div>
@@ -493,28 +420,24 @@ export default function Home() {
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-6">
               <Globe className="w-4 h-4" />
-              The Brand
+              {t.aboutRemax.tag}
             </div>
-            <h2 className="text-4xl font-bold mb-6 font-display">About Remax</h2>
+            <h2 className="text-4xl font-bold mb-6 font-display">{t.aboutRemax.title}</h2>
             <p className="text-gray-600 text-lg leading-relaxed mb-6">
-              Remax is a globally recognized brand specializing in premium consumer electronics and mobile accessories. For over a decade, Remax has earned the trust of millions worldwide with a relentless focus on quality, innovative design, and dependable performance.
+              {t.aboutRemax.para1}
             </p>
             <p className="text-gray-600 leading-relaxed mb-10">
-              As the <span className="font-semibold text-gray-900">Official Remax Distributor in Jordan</span>, Stuff.Jo brings the full, authentic Remax catalog directly to you — every headphone, earbud, and accessory verified genuine and backed by real warranty support.
+              {t.aboutRemax.para2Pre}<span className="font-semibold text-gray-900">{t.aboutRemax.para2Bold}</span>{t.aboutRemax.para2Post}
             </p>
             <div className="grid grid-cols-3 gap-4">
-              {[
-                { num: "10+", label: "Years Trusted" },
-                { num: "100%", label: "Original Products" },
-                { num: "Global", label: "Recognized Brand" },
-              ].map((stat, i) => (
+              {t.aboutRemax.stats.map((stat, i) => (
                 <motion.div
                   key={i}
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.1 + i * 0.1 }}
-                  className="text-center md:text-left"
+                  className="text-center ltr:md:text-left rtl:md:text-right"
                 >
                   <div className="text-3xl font-bold text-primary font-display">{stat.num}</div>
                   <div className="text-sm text-gray-500 mt-1">{stat.label}</div>
@@ -532,12 +455,12 @@ export default function Home() {
           >
             <div className="rounded-3xl bg-gradient-to-br from-primary to-[#FF8C1F] p-10 text-white shadow-2xl shadow-primary/20">
               <Award className="w-12 h-12 mb-6 opacity-90" />
-              <h3 className="text-2xl font-bold mb-4">Authorized. Authentic. Assured.</h3>
+              <h3 className="text-2xl font-bold mb-4">{t.aboutRemax.assuredTitle}</h3>
               <p className="text-white/90 leading-relaxed mb-8">
-                Buying from an official distributor means no counterfeits, no compromises — just genuine Remax products with full support behind every purchase.
+                {t.aboutRemax.assuredPara}
               </p>
               <div className="space-y-3">
-                {["Verified genuine inventory", "Official warranty coverage", "Direct distributor pricing"].map((item, i) => (
+                {t.aboutRemax.assuredList.map((item, i) => (
                   <div key={i} className="flex items-center gap-3">
                     <CheckCircle className="w-5 h-5 shrink-0" />
                     <span className="font-medium">{item}</span>
@@ -553,13 +476,9 @@ export default function Home() {
       <section id="about" className="py-24 bg-gray-900 text-white px-6">
         <div className="max-w-7xl mx-auto text-center">
           <img src={`${import.meta.env.BASE_URL}logo-mark.png`} alt="Mark" className="w-16 h-16 mx-auto mb-8 opacity-50" />
-          <h2 className="text-4xl font-bold mb-12 font-display">Why Choose Stuff.Jo?</h2>
-          <div className="grid md:grid-cols-3 gap-8 text-left">
-            {[
-              { title: "Official Distributor", desc: "We are the authorized Remax distributor in Jordan. Buy with confidence." },
-              { title: "100% Original Products", desc: "No fakes, no compromises. Every item we sell is verified authentic." },
-              { title: "Premium Support", desc: "Real warranty coverage and customer service that cares about your experience." },
-            ].map((item, i) => (
+          <h2 className="text-4xl font-bold mb-12 font-display">{t.why.title}</h2>
+          <div className="grid md:grid-cols-3 gap-8 ltr:text-left rtl:text-right">
+            {t.why.items.map((item, i) => (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
@@ -586,16 +505,16 @@ export default function Home() {
           className="max-w-7xl mx-auto flex flex-col items-center text-center"
         >
           <img src={`${import.meta.env.BASE_URL}logo-stacked.png`} alt="Stuff.Jo" className="h-20 object-contain mb-8" />
-          <h2 className="text-2xl font-bold mb-2">Join 9,500+ Followers</h2>
-          <p className="text-gray-500 mb-8">Follow us on Instagram for the latest drops and deals.</p>
+          <h2 className="text-2xl font-bold mb-2">{t.footer.followers}</h2>
+          <p className="text-gray-500 mb-8">{t.footer.followSub}</p>
           <a href="https://instagram.com/stuffsjo" target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-gradient-to-tr from-[#FF5A1F] to-[#FF8C1F] text-white px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-primary/30 transition-all mb-16">
             <Instagram className="w-5 h-5" />
             @stuffsjo
           </a>
           
           <div className="w-full flex flex-col md:flex-row items-center justify-between pt-8 border-t border-gray-100 text-sm text-gray-400 font-medium">
-            <p>© {new Date().getFullYear()} Stuff.Jo. All rights reserved.</p>
-            <p className="mt-4 md:mt-0" dir="rtl">مختصين بأعلى جودة أقلام ذكية</p>
+            <p>© {new Date().getFullYear()} Stuff.Jo. {t.footer.rights}</p>
+            <p className="mt-4 md:mt-0">{t.footer.tagline}</p>
           </div>
         </motion.div>
       </footer>
