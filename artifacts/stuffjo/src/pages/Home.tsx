@@ -310,12 +310,21 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
+          <motion.img
+            src={`${import.meta.env.BASE_URL}logo-stacked.png`}
+            alt="Stuff.Jo"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="h-24 md:h-28 object-contain mb-8"
+          />
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-6">
             <ShieldCheck className="w-4 h-4" />
             Official Remax Distributor
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold leading-[1.1] mb-6 font-display">
-            Elevate Your <br/> <span className="text-primary">Digital Life.</span>
+          <h1 className="text-5xl md:text-7xl font-extrabold leading-[1.05] mb-6 font-display tracking-tight">
+            Elevate Your <br/>
+            <span className="bg-gradient-to-r from-[#FF5A1F] to-[#FF8C1F] bg-clip-text text-transparent">Digital Life.</span>
           </h1>
           <p className="text-lg text-gray-600 mb-8 max-w-md leading-relaxed">
             Premium smart pens, immersive Remax audio, and essential accessories. We bring you the highest quality tech, guaranteed original.
