@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
-import { ShieldCheck, PenTool, Headphones, MonitorSmartphone, Tablet, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Move3d, Languages } from 'lucide-react';
-import { useLanguage, products, gearProducts, categoryItems, type Product } from '@/i18n';
+import { ShieldCheck, PenTool, Headphones, Mouse, Ear, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Move3d, Languages } from 'lucide-react';
+import { useLanguage, smartPenProducts, audioProducts, mouseProducts, airpodsProducts, categoryItems, type Product } from '@/i18n';
 
 const categoryIcons: Record<string, React.ReactNode> = {
   pens: <PenTool className="w-6 h-6" />,
   audio: <Headphones className="w-6 h-6" />,
-  tablet: <Tablet className="w-6 h-6" />,
-  laptops: <MonitorSmartphone className="w-6 h-6" />,
+  mice: <Mouse className="w-6 h-6" />,
+  airpods: <Ear className="w-6 h-6" />,
 };
 
 function ProductCard({ product, index, dark, onOpen }: { product: Product; index: number; dark?: boolean; onOpen: () => void }) {
@@ -247,9 +247,10 @@ export default function Home() {
           <img src={`${import.meta.env.BASE_URL}logo-horizontal.png`} alt="Stuff.Jo" className="h-8 object-contain" />
           <div className="hidden md:flex items-center gap-8 text-sm font-medium">
             <a href="#home" className="hover:text-primary transition-colors">{t.nav.home}</a>
-            <a href="#products" className="hover:text-primary transition-colors">{t.nav.audio}</a>
-            <a href="#gear" className="hover:text-primary transition-colors">{t.nav.smartPens}</a>
-            <a href="#categories" className="hover:text-primary transition-colors">{t.nav.categories}</a>
+            <a href="#pens" className="hover:text-primary transition-colors">{t.nav.smartPens}</a>
+            <a href="#audio" className="hover:text-primary transition-colors">{t.nav.audio}</a>
+            <a href="#mice" className="hover:text-primary transition-colors">{t.nav.mice}</a>
+            <a href="#airpods" className="hover:text-primary transition-colors">{t.nav.airpods}</a>
             <a href="#about-remax" className="hover:text-primary transition-colors">{t.nav.aboutRemax}</a>
             <a href="#about" className="hover:text-primary transition-colors">{t.nav.whyUs}</a>
           </div>
@@ -317,31 +318,15 @@ export default function Home() {
           transition={{ duration: 0.6, delay: 0.35 }}
           className="relative flex flex-col items-center gap-6"
         >
-          <a href="#products" className="bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-primary/90 transition-all flex items-center gap-2 shadow-lg shadow-primary/20">
+          <a href="#pens" className="bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-primary/90 transition-all flex items-center gap-2 shadow-lg shadow-primary/20">
             {t.hero.cta} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
           </a>
           <p className="text-sm font-medium text-gray-400">{t.hero.tagline}</p>
         </motion.div>
       </section>
 
-      {/* Featured Products */}
-      <section id="products" className="py-24 bg-gray-50 border-y border-gray-100 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 font-display">{t.audio.title}</h2>
-            <p className="text-gray-500 max-w-2xl mx-auto">{t.audio.subtitle}</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {products.map((product, i) => (
-              <ProductCard key={i} product={product} index={i} onOpen={() => setSelected(product)} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Smart Pens & Essentials */}
-      <section id="gear" className="py-24 px-6">
+      {/* Smart Pens */}
+      <section id="pens" className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -349,13 +334,76 @@ export default function Home() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-4xl font-bold mb-4 font-display">{t.gear.title}</h2>
-            <p className="text-gray-500 max-w-2xl mx-auto">{t.gear.subtitle}</p>
+            <h2 className="text-4xl font-bold mb-4 font-display">{t.sections.smartPens.title}</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto">{t.sections.smartPens.subtitle}</p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {gearProducts.map((product, i) => (
+            {smartPenProducts.map((product, i) => (
               <ProductCard key={i} product={product} index={i} dark onOpen={() => setSelected(product)} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Remax Audio */}
+      <section id="audio" className="py-24 bg-gray-50 border-y border-gray-100 px-6">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl font-bold mb-4 font-display">{t.sections.audio.title}</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto">{t.sections.audio.subtitle}</p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {audioProducts.map((product, i) => (
+              <ProductCard key={i} product={product} index={i} onOpen={() => setSelected(product)} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Laser Mice */}
+      <section id="mice" className="py-24 px-6">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl font-bold mb-4 font-display">{t.sections.mice.title}</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto">{t.sections.mice.subtitle}</p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {mouseProducts.map((product, i) => (
+              <ProductCard key={i} product={product} index={i} dark onOpen={() => setSelected(product)} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* AirPods & Earbuds */}
+      <section id="airpods" className="py-24 bg-gray-50 border-y border-gray-100 px-6">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl font-bold mb-4 font-display">{t.sections.airpods.title}</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto">{t.sections.airpods.subtitle}</p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {airpodsProducts.map((product, i) => (
+              <ProductCard key={i} product={product} index={i} onOpen={() => setSelected(product)} />
             ))}
           </div>
         </div>

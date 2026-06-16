@@ -57,74 +57,9 @@ export type Product = {
   specs: { label: Bi; value: Bi }[];
 };
 
-export const products: Product[] = [
-  {
-    name: "Nova-X (RB-705HB)",
-    category: { en: "Wireless Over-Ear Headphones", ar: "سماعات رأس لاسلكية" },
-    desc: {
-      en: "Deep bass, all-day comfort, foldable design.",
-      ar: "باس عميق، راحة طوال اليوم، تصميم قابل للطي.",
-    },
-    img: `${import.meta.env.BASE_URL}products/nova-x.jpg`,
-    features: [
-      { en: "Deep bass tuned drivers", ar: "محركات صوت مضبوطة لباس عميق" },
-      { en: "Foldable travel design", ar: "تصميم قابل للطي للسفر" },
-      { en: "Plush memory-foam cushions", ar: "وسائد إسفنجية مريحة" },
-      { en: "Wireless + wired modes", ar: "وضع لاسلكي وسلكي" },
-    ],
-    specs: [
-      { label: { en: "Type", ar: "النوع" }, value: { en: "Over-Ear", ar: "على الأذن" } },
-      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.0", ar: "بلوتوث 5.0" } },
-      { label: { en: "Battery", ar: "البطارية" }, value: { en: "Up to 20h", ar: "حتى 20 ساعة" } },
-      { label: { en: "Warranty", ar: "الضمان" }, value: { en: "Official Remax", ar: "ريماكس الرسمي" } },
-    ],
-  },
-  {
-    name: "Phantom-X (RB-602HB)",
-    category: { en: "Premium Over-Ear Headphones", ar: "سماعات رأس فاخرة" },
-    desc: {
-      en: "Metallic finish, immersive sound, premium build.",
-      ar: "تشطيب معدني، صوت غامر، تصنيع فاخر.",
-    },
-    img: `${import.meta.env.BASE_URL}products/phantom-x.jpg`,
-    features: [
-      { en: "Premium metallic finish", ar: "تشطيب معدني فاخر" },
-      { en: "Immersive surround sound", ar: "صوت محيطي غامر" },
-      { en: "Reinforced headband", ar: "إطار رأس معزّز" },
-      { en: "Low-latency mode", ar: "وضع زمن استجابة منخفض" },
-    ],
-    specs: [
-      { label: { en: "Type", ar: "النوع" }, value: { en: "Over-Ear", ar: "على الأذن" } },
-      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.1", ar: "بلوتوث 5.1" } },
-      { label: { en: "Battery", ar: "البطارية" }, value: { en: "Up to 25h", ar: "حتى 25 ساعة" } },
-      { label: { en: "Warranty", ar: "الضمان" }, value: { en: "Official Remax", ar: "ريماكس الرسمي" } },
-    ],
-  },
-  {
-    name: "Wave-i (TWS-10i)",
-    category: { en: "True Wireless Earbuds", ar: "سماعات أذن لاسلكية بالكامل" },
-    desc: {
-      en: "Bluetooth 5.1, 10m range, 13mm drivers.",
-      ar: "بلوتوث 5.1، مدى 10 أمتار، محركات 13 ملم.",
-    },
-    img: `${import.meta.env.BASE_URL}products/wave-i.jpg`,
-    specImg: `${import.meta.env.BASE_URL}products/wave-i-detail.jpg`,
-    features: [
-      { en: "13mm dynamic drivers", ar: "محركات ديناميكية 13 ملم" },
-      { en: "10m wireless range", ar: "مدى لاسلكي 10 أمتار" },
-      { en: "Touch controls", ar: "تحكم باللمس" },
-      { en: "Compact charging case", ar: "علبة شحن مدمجة" },
-    ],
-    specs: [
-      { label: { en: "Type", ar: "النوع" }, value: { en: "True Wireless", ar: "لاسلكي بالكامل" } },
-      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.1", ar: "بلوتوث 5.1" } },
-      { label: { en: "Range", ar: "المدى" }, value: { en: "Up to 10m", ar: "حتى 10 أمتار" } },
-      { label: { en: "Warranty", ar: "الضمان" }, value: { en: "Official Remax", ar: "ريماكس الرسمي" } },
-    ],
-  },
-];
+const warranty = { label: { en: "Warranty", ar: "الضمان" }, value: { en: "Official Remax", ar: "ريماكس الرسمي" } };
 
-export const gearProducts: Product[] = [
+export const smartPenProducts: Product[] = [
   {
     name: "Precision Smart Pen",
     category: { en: "Stylus for iPad & Tablets", ar: "قلم للآيباد والأجهزة اللوحية" },
@@ -147,45 +82,244 @@ export const gearProducts: Product[] = [
     ],
   },
   {
-    name: "Folio Keyboard Case",
-    category: { en: "iPad & Tablet Accessory", ar: "ملحق للآيباد والأجهزة اللوحية" },
+    name: "Glide Stylus Pro",
+    category: { en: "Stylus for iPad & Tablets", ar: "قلم للآيباد والأجهزة اللوحية" },
     desc: {
-      en: "Magnetic keyboard cover with adjustable stand.",
-      ar: "غطاء لوحة مفاتيح مغناطيسي مع حامل قابل للتعديل.",
+      en: "Ultra-precise tip, tilt support, fast magnetic charge.",
+      ar: "سن فائق الدقة، دعم الإمالة، شحن مغناطيسي سريع.",
     },
-    img: `${import.meta.env.BASE_URL}products/ipad-case.png`,
+    img: `${import.meta.env.BASE_URL}products/smart-pen-2.png`,
     features: [
-      { en: "Magnetic attach keyboard", ar: "لوحة مفاتيح بتثبيت مغناطيسي" },
-      { en: "Adjustable viewing stand", ar: "حامل عرض قابل للتعديل" },
-      { en: "Full-protection folio", ar: "حافظة حماية كاملة" },
-      { en: "Responsive key travel", ar: "استجابة مفاتيح سريعة" },
+      { en: "1024 pressure levels", ar: "1024 مستوى ضغط" },
+      { en: "Tilt & shading support", ar: "دعم الإمالة والتظليل" },
+      { en: "Magnetic wireless charge", ar: "شحن لاسلكي مغناطيسي" },
+      { en: "Up to 12h battery", ar: "بطارية حتى 12 ساعة" },
     ],
     specs: [
-      { label: { en: "Type", ar: "النوع" }, value: { en: "Keyboard Case", ar: "حافظة بلوحة مفاتيح" } },
-      { label: { en: "Attach", ar: "التثبيت" }, value: { en: "Magnetic", ar: "مغناطيسي" } },
-      { label: { en: "Stand", ar: "الحامل" }, value: { en: "Adjustable", ar: "قابل للتعديل" } },
-      { label: { en: "Material", ar: "المادة" }, value: { en: "Premium PU", ar: "جلد PU فاخر" } },
+      { label: { en: "Compatibility", ar: "التوافق" }, value: { en: "iPad & Tablets", ar: "آيباد وأجهزة لوحية" } },
+      { label: { en: "Charging", ar: "الشحن" }, value: { en: "Magnetic", ar: "مغناطيسي" } },
+      { label: { en: "Pressure", ar: "الضغط" }, value: { en: "1024 levels", ar: "1024 مستوى" } },
+      { label: { en: "Tip", ar: "السن" }, value: { en: "Fine 1.5mm", ar: "دقيق 1.5 ملم" } },
     ],
   },
   {
-    name: "Pro Tablet",
-    category: { en: "Tablets", ar: "أجهزة لوحية" },
+    name: "Sketch Stylus",
+    category: { en: "Stylus for iPad & Tablets", ar: "قلم للآيباد والأجهزة اللوحية" },
     desc: {
-      en: "Vivid display, all-day battery, slim aluminum body.",
-      ar: "شاشة زاهية، بطارية طوال اليوم، هيكل ألمنيوم نحيف.",
+      en: "Lightweight matte body built for note-taking.",
+      ar: "هيكل مطفي خفيف مصمم لتدوين الملاحظات.",
     },
-    img: `${import.meta.env.BASE_URL}products/tablet.png`,
+    img: `${import.meta.env.BASE_URL}products/smart-pen-3.png`,
     features: [
-      { en: "Vivid high-res display", ar: "شاشة عالية الدقة زاهية" },
-      { en: "All-day battery life", ar: "بطارية تدوم طوال اليوم" },
-      { en: "Slim aluminum body", ar: "هيكل ألمنيوم نحيف" },
-      { en: "Stylus-ready surface", ar: "سطح جاهز للقلم" },
+      { en: "Palm rejection", ar: "رفض راحة اليد" },
+      { en: "Instant pairing", ar: "اقتران فوري" },
+      { en: "USB-C fast charge", ar: "شحن سريع USB-C" },
+      { en: "Replaceable fine tip", ar: "سن دقيق قابل للاستبدال" },
     ],
     specs: [
-      { label: { en: "Display", ar: "الشاشة" }, value: { en: "High-Res", ar: "عالية الدقة" } },
-      { label: { en: "Battery", ar: "البطارية" }, value: { en: "All-day", ar: "طوال اليوم" } },
-      { label: { en: "Body", ar: "الهيكل" }, value: { en: "Aluminum", ar: "ألمنيوم" } },
-      { label: { en: "Stylus", ar: "القلم" }, value: { en: "Supported", ar: "مدعوم" } },
+      { label: { en: "Compatibility", ar: "التوافق" }, value: { en: "iPad & Tablets", ar: "آيباد وأجهزة لوحية" } },
+      { label: { en: "Charging", ar: "الشحن" }, value: { en: "USB-C", ar: "USB-C" } },
+      { label: { en: "Weight", ar: "الوزن" }, value: { en: "14g", ar: "14 غرام" } },
+      { label: { en: "Tip", ar: "السن" }, value: { en: "Replaceable", ar: "قابل للاستبدال" } },
+    ],
+  },
+];
+
+export const audioProducts: Product[] = [
+  {
+    name: "Nova-X (RB-705HB)",
+    category: { en: "Wireless Over-Ear Headphones", ar: "سماعات رأس لاسلكية" },
+    desc: {
+      en: "Deep bass, all-day comfort, foldable design.",
+      ar: "باس عميق، راحة طوال اليوم، تصميم قابل للطي.",
+    },
+    img: `${import.meta.env.BASE_URL}products/nova-x.jpg`,
+    features: [
+      { en: "Deep bass tuned drivers", ar: "محركات صوت مضبوطة لباس عميق" },
+      { en: "Foldable travel design", ar: "تصميم قابل للطي للسفر" },
+      { en: "Plush memory-foam cushions", ar: "وسائد إسفنجية مريحة" },
+      { en: "Wireless + wired modes", ar: "وضع لاسلكي وسلكي" },
+    ],
+    specs: [
+      { label: { en: "Type", ar: "النوع" }, value: { en: "Over-Ear", ar: "على الأذن" } },
+      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.0", ar: "بلوتوث 5.0" } },
+      { label: { en: "Battery", ar: "البطارية" }, value: { en: "Up to 20h", ar: "حتى 20 ساعة" } },
+      warranty,
+    ],
+  },
+  {
+    name: "Phantom-X (RB-602HB)",
+    category: { en: "Premium Over-Ear Headphones", ar: "سماعات رأس فاخرة" },
+    desc: {
+      en: "Metallic finish, immersive sound, premium build.",
+      ar: "تشطيب معدني، صوت غامر، تصنيع فاخر.",
+    },
+    img: `${import.meta.env.BASE_URL}products/phantom-x.jpg`,
+    features: [
+      { en: "Premium metallic finish", ar: "تشطيب معدني فاخر" },
+      { en: "Immersive surround sound", ar: "صوت محيطي غامر" },
+      { en: "Reinforced headband", ar: "إطار رأس معزّز" },
+      { en: "Low-latency mode", ar: "وضع زمن استجابة منخفض" },
+    ],
+    specs: [
+      { label: { en: "Type", ar: "النوع" }, value: { en: "Over-Ear", ar: "على الأذن" } },
+      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.1", ar: "بلوتوث 5.1" } },
+      { label: { en: "Battery", ar: "البطارية" }, value: { en: "Up to 25h", ar: "حتى 25 ساعة" } },
+      warranty,
+    ],
+  },
+  {
+    name: "Boom Mini",
+    category: { en: "Portable Bluetooth Speaker", ar: "مكبر صوت بلوتوث محمول" },
+    desc: {
+      en: "Punchy 360° sound in a pocket size.",
+      ar: "صوت 360° قوي بحجم الجيب.",
+    },
+    img: `${import.meta.env.BASE_URL}products/speaker.png`,
+    features: [
+      { en: "360° surround sound", ar: "صوت محيطي 360°" },
+      { en: "IPX5 water resistant", ar: "مقاوم للماء IPX5" },
+      { en: "Up to 12h playtime", ar: "تشغيل حتى 12 ساعة" },
+      { en: "Built-in mic", ar: "ميكروفون مدمج" },
+    ],
+    specs: [
+      { label: { en: "Type", ar: "النوع" }, value: { en: "Speaker", ar: "مكبر صوت" } },
+      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.2", ar: "بلوتوث 5.2" } },
+      { label: { en: "Battery", ar: "البطارية" }, value: { en: "Up to 12h", ar: "حتى 12 ساعة" } },
+      warranty,
+    ],
+  },
+];
+
+export const mouseProducts: Product[] = [
+  {
+    name: "Strike Wireless Mouse",
+    category: { en: "Wireless Laser Mouse", ar: "ماوس ليزر لاسلكي" },
+    desc: {
+      en: "High-precision laser tracking with RGB glow.",
+      ar: "تتبع ليزري عالي الدقة مع إضاءة RGB.",
+    },
+    img: `${import.meta.env.BASE_URL}products/mouse-1.png`,
+    features: [
+      { en: "Up to 4800 DPI laser", ar: "ليزر حتى 4800 نقطة لكل بوصة" },
+      { en: "RGB lighting", ar: "إضاءة RGB" },
+      { en: "Ergonomic grip", ar: "قبضة مريحة" },
+      { en: "2.4G wireless", ar: "لاسلكي 2.4G" },
+    ],
+    specs: [
+      { label: { en: "Sensor", ar: "المستشعر" }, value: { en: "Laser", ar: "ليزر" } },
+      { label: { en: "DPI", ar: "الدقة" }, value: { en: "Up to 4800", ar: "حتى 4800" } },
+      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "2.4G Wireless", ar: "لاسلكي 2.4G" } },
+      { label: { en: "Buttons", ar: "الأزرار" }, value: { en: "7", ar: "7" } },
+    ],
+  },
+  {
+    name: "Glide Slim Mouse",
+    category: { en: "Wireless Laser Mouse", ar: "ماوس ليزر لاسلكي" },
+    desc: {
+      en: "Slim, silent clicks, all-day comfort.",
+      ar: "نحيف، نقرات صامتة، راحة طوال اليوم.",
+    },
+    img: `${import.meta.env.BASE_URL}products/mouse-2.png`,
+    features: [
+      { en: "Silent click switches", ar: "مفاتيح نقر صامتة" },
+      { en: "Slim ergonomic shape", ar: "شكل نحيف مريح" },
+      { en: "Precision laser sensor", ar: "مستشعر ليزر دقيق" },
+      { en: "Dual-mode wireless", ar: "لاسلكي مزدوج الوضع" },
+    ],
+    specs: [
+      { label: { en: "Sensor", ar: "المستشعر" }, value: { en: "Laser", ar: "ليزر" } },
+      { label: { en: "DPI", ar: "الدقة" }, value: { en: "Up to 2400", ar: "حتى 2400" } },
+      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "BT + 2.4G", ar: "بلوتوث + 2.4G" } },
+      { label: { en: "Battery", ar: "البطارية" }, value: { en: "Up to 6 months", ar: "حتى 6 أشهر" } },
+    ],
+  },
+  {
+    name: "Pocket Travel Mouse",
+    category: { en: "Wireless Laser Mouse", ar: "ماوس ليزر لاسلكي" },
+    desc: {
+      en: "Compact travel mouse with crisp tracking.",
+      ar: "ماوس سفر مدمج بتتبع دقيق.",
+    },
+    img: `${import.meta.env.BASE_URL}products/mouse-3.png`,
+    features: [
+      { en: "Compact travel size", ar: "حجم سفر مدمج" },
+      { en: "Precise laser tracking", ar: "تتبع ليزري دقيق" },
+      { en: "LED status strip", ar: "شريط حالة LED" },
+      { en: "Plug-and-play", ar: "وصّل وشغّل" },
+    ],
+    specs: [
+      { label: { en: "Sensor", ar: "المستشعر" }, value: { en: "Laser", ar: "ليزر" } },
+      { label: { en: "DPI", ar: "الدقة" }, value: { en: "Up to 1600", ar: "حتى 1600" } },
+      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "2.4G Wireless", ar: "لاسلكي 2.4G" } },
+      { label: { en: "Weight", ar: "الوزن" }, value: { en: "65g", ar: "65 غرام" } },
+    ],
+  },
+];
+
+export const airpodsProducts: Product[] = [
+  {
+    name: "Wave-i (TWS-10i)",
+    category: { en: "True Wireless Earbuds", ar: "سماعات أذن لاسلكية بالكامل" },
+    desc: {
+      en: "Bluetooth 5.1, 10m range, 13mm drivers.",
+      ar: "بلوتوث 5.1، مدى 10 أمتار، محركات 13 ملم.",
+    },
+    img: `${import.meta.env.BASE_URL}products/wave-i.jpg`,
+    specImg: `${import.meta.env.BASE_URL}products/wave-i-detail.jpg`,
+    features: [
+      { en: "13mm dynamic drivers", ar: "محركات ديناميكية 13 ملم" },
+      { en: "10m wireless range", ar: "مدى لاسلكي 10 أمتار" },
+      { en: "Touch controls", ar: "تحكم باللمس" },
+      { en: "Compact charging case", ar: "علبة شحن مدمجة" },
+    ],
+    specs: [
+      { label: { en: "Type", ar: "النوع" }, value: { en: "True Wireless", ar: "لاسلكي بالكامل" } },
+      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.1", ar: "بلوتوث 5.1" } },
+      { label: { en: "Range", ar: "المدى" }, value: { en: "Up to 10m", ar: "حتى 10 أمتار" } },
+      warranty,
+    ],
+  },
+  {
+    name: "Air Buds Pro",
+    category: { en: "True Wireless Earbuds", ar: "سماعات أذن لاسلكية بالكامل" },
+    desc: {
+      en: "Crisp audio, snug fit, wireless charging case.",
+      ar: "صوت نقي، تثبيت مريح، علبة شحن لاسلكية.",
+    },
+    img: `${import.meta.env.BASE_URL}products/airpods-1.png`,
+    features: [
+      { en: "Active noise isolation", ar: "عزل ضوضاء نشط" },
+      { en: "Wireless charging case", ar: "علبة شحن لاسلكية" },
+      { en: "Touch controls", ar: "تحكم باللمس" },
+      { en: "Up to 24h with case", ar: "حتى 24 ساعة مع العلبة" },
+    ],
+    specs: [
+      { label: { en: "Type", ar: "النوع" }, value: { en: "True Wireless", ar: "لاسلكي بالكامل" } },
+      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.3", ar: "بلوتوث 5.3" } },
+      { label: { en: "Battery", ar: "البطارية" }, value: { en: "Up to 24h", ar: "حتى 24 ساعة" } },
+      warranty,
+    ],
+  },
+  {
+    name: "Air Buds Lite",
+    category: { en: "True Wireless Earbuds", ar: "سماعات أذن لاسلكية بالكامل" },
+    desc: {
+      en: "Lightweight stem buds with all-day battery.",
+      ar: "سماعات خفيفة بتصميم ساق وبطارية طوال اليوم.",
+    },
+    img: `${import.meta.env.BASE_URL}products/airpods-2.png`,
+    features: [
+      { en: "Lightweight stem design", ar: "تصميم ساق خفيف" },
+      { en: "Clear call mic", ar: "ميكروفون مكالمات نقي" },
+      { en: "Fast USB-C charge", ar: "شحن سريع USB-C" },
+      { en: "Auto ear detection", ar: "كشف تلقائي للأذن" },
+    ],
+    specs: [
+      { label: { en: "Type", ar: "النوع" }, value: { en: "True Wireless", ar: "لاسلكي بالكامل" } },
+      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.1", ar: "بلوتوث 5.1" } },
+      { label: { en: "Battery", ar: "البطارية" }, value: { en: "Up to 20h", ar: "حتى 20 ساعة" } },
+      warranty,
     ],
   },
 ];
@@ -199,17 +333,17 @@ export const categoryItems: { key: string; name: Bi; desc: Bi }[] = [
   {
     key: "audio",
     name: { en: "Remax Audio", ar: "صوتيات ريماكس" },
-    desc: { en: "Original headphones & earbuds", ar: "سماعات رأس وأذن أصلية" },
+    desc: { en: "Original headphones & speakers", ar: "سماعات ومكبرات صوت أصلية" },
   },
   {
-    key: "tablet",
-    name: { en: "Tablet Accessories", ar: "ملحقات الأجهزة اللوحية" },
-    desc: { en: "Cases, covers, and screen protectors", ar: "حافظات وأغطية وواقيات شاشة" },
+    key: "mice",
+    name: { en: "Laser Mice", ar: "ماوسات الليزر" },
+    desc: { en: "Precision wireless laser mice", ar: "ماوسات ليزر لاسلكية دقيقة" },
   },
   {
-    key: "laptops",
-    name: { en: "Laptops & More", ar: "لابتوبات وأكثر" },
-    desc: { en: "Premium computing essentials", ar: "أساسيات حوسبة فاخرة" },
+    key: "airpods",
+    name: { en: "AirPods & Earbuds", ar: "سماعات الأذن" },
+    desc: { en: "True wireless sound, all day", ar: "صوت لاسلكي طوال اليوم" },
   },
 ];
 
@@ -217,9 +351,10 @@ export const strings = {
   en: {
     nav: {
       home: "Home",
-      audio: "Audio",
       smartPens: "Smart Pens",
-      categories: "Categories",
+      audio: "Audio",
+      mice: "Laser Mice",
+      airpods: "AirPods",
       aboutRemax: "About Remax",
       whyUs: "Why Us",
       switchLabel: "العربية",
@@ -233,20 +368,32 @@ export const strings = {
       cta: "Shop Collection",
       tagline: "Specialists in the highest quality smart pens",
     },
-    audio: {
-      title: "Remax Audio Series",
-      subtitle:
-        "Experience pristine sound quality with our curated selection of original Remax headphones and earbuds. Tap any product to explore it interactively.",
-    },
-    gear: {
-      title: "Smart Pens & Essentials",
-      subtitle:
-        "Our flagship specialty. Precision smart pens, tablet accessories, and tablets to power how you work and create. Tap a product to rotate and inspect it.",
+    sections: {
+      smartPens: {
+        title: "Smart Pens",
+        subtitle:
+          "Our flagship specialty — precision smart pens and styluses to power how you work and create. Tap a product to rotate and inspect it.",
+      },
+      audio: {
+        title: "Remax Audio",
+        subtitle:
+          "Experience pristine sound with our curated selection of original Remax headphones and speakers. Tap any product to explore it interactively.",
+      },
+      mice: {
+        title: "Laser Mice",
+        subtitle:
+          "Precision wireless laser mice built for work and play. Tap a product to rotate and inspect it.",
+      },
+      airpods: {
+        title: "AirPods & Earbuds",
+        subtitle:
+          "True wireless earbuds with immersive sound and all-day battery. Tap any product to explore it interactively.",
+      },
     },
     categories: {
       title: "Everything You Need.",
       subtitle:
-        "From our flagship smart pens to high-performance laptops, find the gear that fits your workflow.",
+        "From our flagship smart pens to laser mice and true wireless earbuds, find the gear that fits your workflow.",
       cardTitle: "Original Quality.",
       cardSubtitle: "Every product is guaranteed genuine.",
     },
@@ -306,9 +453,10 @@ export const strings = {
   ar: {
     nav: {
       home: "الرئيسية",
-      audio: "الصوتيات",
       smartPens: "الأقلام الذكية",
-      categories: "الفئات",
+      audio: "الصوتيات",
+      mice: "ماوسات الليزر",
+      airpods: "سماعات الأذن",
       aboutRemax: "عن ريماكس",
       whyUs: "لماذا نحن",
       switchLabel: "English",
@@ -322,20 +470,32 @@ export const strings = {
       cta: "تسوّق المجموعة",
       tagline: "مختصين بأعلى جودة أقلام ذكية",
     },
-    audio: {
-      title: "سلسلة ريماكس الصوتية",
-      subtitle:
-        "استمتع بجودة صوت نقية مع تشكيلتنا المختارة من سماعات ريماكس الأصلية. اضغط على أي منتج لاستكشافه تفاعلياً.",
-    },
-    gear: {
-      title: "الأقلام الذكية والأساسيات",
-      subtitle:
-        "تخصصنا الأبرز. أقلام ذكية دقيقة، وملحقات للأجهزة اللوحية، وأجهزة لوحية لتعزيز طريقة عملك وإبداعك. اضغط على منتج لتدويره وفحصه.",
+    sections: {
+      smartPens: {
+        title: "الأقلام الذكية",
+        subtitle:
+          "تخصصنا الأبرز — أقلام ذكية دقيقة لتعزيز طريقة عملك وإبداعك. اضغط على منتج لتدويره وفحصه.",
+      },
+      audio: {
+        title: "صوتيات ريماكس",
+        subtitle:
+          "استمتع بصوت نقي مع تشكيلتنا المختارة من سماعات ريماكس الأصلية ومكبرات الصوت. اضغط على أي منتج لاستكشافه تفاعلياً.",
+      },
+      mice: {
+        title: "ماوسات الليزر",
+        subtitle:
+          "ماوسات ليزر لاسلكية دقيقة مصممة للعمل واللعب. اضغط على منتج لتدويره وفحصه.",
+      },
+      airpods: {
+        title: "سماعات الأذن اللاسلكية",
+        subtitle:
+          "سماعات أذن لاسلكية بالكامل بصوت غامر وبطارية طوال اليوم. اضغط على أي منتج لاستكشافه تفاعلياً.",
+      },
     },
     categories: {
       title: "كل ما تحتاجه.",
       subtitle:
-        "من أقلامنا الذكية الرائدة إلى أجهزة اللابتوب عالية الأداء، اعثر على ما يناسب أسلوب عملك.",
+        "من أقلامنا الذكية الرائدة إلى ماوسات الليزر وسماعات الأذن اللاسلكية، اعثر على ما يناسب أسلوب عملك.",
       cardTitle: "جودة أصلية.",
       cardSubtitle: "كل منتج مضمون الأصالة.",
     },
