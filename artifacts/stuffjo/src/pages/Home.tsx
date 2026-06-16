@@ -276,13 +276,10 @@ export default function Home() {
           src={`${import.meta.env.BASE_URL}stuff-logo.png`}
           alt="Stuff.Jo"
           initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1, y: [0, -14, 0] }}
-          transition={{
-            opacity: { duration: 0.7 },
-            scale: { duration: 0.7 },
-            y: { duration: 4, repeat: Infinity, ease: "easeInOut" },
-          }}
-          className="relative w-72 md:w-96 object-contain drop-shadow-2xl mb-10"
+          animate={{ opacity: 1, scale: 1 }}
+          whileHover={{ scale: 1.12 }}
+          transition={{ opacity: { duration: 0.7 }, scale: { duration: 0.4, ease: "easeOut" } }}
+          className="relative h-40 md:h-52 w-auto object-contain mb-10 cursor-pointer"
         />
 
         <motion.h1
