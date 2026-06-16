@@ -1,13 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
-import { ShieldCheck, PenTool, Headphones, Mouse, Ear, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Move3d, Languages } from 'lucide-react';
-import { useLanguage, smartPenProducts, audioProducts, mouseProducts, airpodsProducts, categoryItems, type Product } from '@/i18n';
+import { ShieldCheck, PenTool, Headphones, Mouse, Ear, BatteryCharging, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Move3d, Languages } from 'lucide-react';
+import { useLanguage, smartPenProducts, audioProducts, mouseProducts, airpodsProducts, powerbankProducts, categoryItems, type Product } from '@/i18n';
 
 const categoryIcons: Record<string, React.ReactNode> = {
   pens: <PenTool className="w-6 h-6" />,
   audio: <Headphones className="w-6 h-6" />,
   mice: <Mouse className="w-6 h-6" />,
   airpods: <Ear className="w-6 h-6" />,
+  power: <BatteryCharging className="w-6 h-6" />,
 };
 
 function ProductCard({ product, index, dark, onOpen }: { product: Product; index: number; dark?: boolean; onOpen: () => void }) {
@@ -251,6 +252,7 @@ export default function Home() {
             <a href="#audio" className="hover:text-primary transition-colors">{t.nav.audio}</a>
             <a href="#mice" className="hover:text-primary transition-colors">{t.nav.mice}</a>
             <a href="#airpods" className="hover:text-primary transition-colors">{t.nav.airpods}</a>
+            <a href="#power" className="hover:text-primary transition-colors">{t.nav.power}</a>
             <a href="#about-remax" className="hover:text-primary transition-colors">{t.nav.aboutRemax}</a>
             <a href="#about" className="hover:text-primary transition-colors">{t.nav.whyUs}</a>
           </div>
@@ -404,6 +406,27 @@ export default function Home() {
           <div className="grid md:grid-cols-3 gap-8">
             {airpodsProducts.map((product, i) => (
               <ProductCard key={i} product={product} index={i} onOpen={() => setSelected(product)} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Power Banks */}
+      <section id="power" className="py-24 px-6">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl font-bold mb-4 font-display">{t.sections.power.title}</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto">{t.sections.power.subtitle}</p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {powerbankProducts.map((product, i) => (
+              <ProductCard key={i} product={product} index={i} dark onOpen={() => setSelected(product)} />
             ))}
           </div>
         </div>

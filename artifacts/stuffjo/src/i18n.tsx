@@ -324,6 +324,72 @@ export const airpodsProducts: Product[] = [
   },
 ];
 
+export const powerbankProducts: Product[] = [
+  {
+    name: "Power Slim 10K",
+    category: { en: "Portable Power Bank", ar: "بطارية محمولة" },
+    desc: {
+      en: "Slim 10,000mAh pack with a live battery display.",
+      ar: "بطارية نحيفة 10,000 مللي أمبير مع شاشة عرض مباشرة.",
+    },
+    img: `${import.meta.env.BASE_URL}products/powerbank-1.png`,
+    features: [
+      { en: "10,000mAh capacity", ar: "سعة 10,000 مللي أمبير" },
+      { en: "Digital battery display", ar: "شاشة بطارية رقمية" },
+      { en: "Fast USB-C input/output", ar: "إدخال/إخراج USB-C سريع" },
+      { en: "Slim pocket design", ar: "تصميم نحيف للجيب" },
+    ],
+    specs: [
+      { label: { en: "Capacity", ar: "السعة" }, value: { en: "10,000mAh", ar: "10,000 مللي أمبير" } },
+      { label: { en: "Output", ar: "الإخراج" }, value: { en: "USB-C + USB-A", ar: "USB-C + USB-A" } },
+      { label: { en: "Fast Charge", ar: "الشحن السريع" }, value: { en: "Up to 22.5W", ar: "حتى 22.5 واط" } },
+      warranty,
+    ],
+  },
+  {
+    name: "Mag Power Wireless",
+    category: { en: "Magnetic Wireless Power Bank", ar: "بطارية لاسلكية مغناطيسية" },
+    desc: {
+      en: "Magnetic snap-on wireless charging, cable-free.",
+      ar: "شحن لاسلكي مغناطيسي بالالتصاق، بدون كابل.",
+    },
+    img: `${import.meta.env.BASE_URL}products/powerbank-2.png`,
+    features: [
+      { en: "Magnetic snap-on", ar: "التصاق مغناطيسي" },
+      { en: "15W wireless charging", ar: "شحن لاسلكي 15 واط" },
+      { en: "Pass-through charging", ar: "شحن أثناء الاستخدام" },
+      { en: "Compact & lightweight", ar: "مدمجة وخفيفة" },
+    ],
+    specs: [
+      { label: { en: "Capacity", ar: "السعة" }, value: { en: "5,000mAh", ar: "5,000 مللي أمبير" } },
+      { label: { en: "Wireless", ar: "اللاسلكي" }, value: { en: "Up to 15W", ar: "حتى 15 واط" } },
+      { label: { en: "Mount", ar: "التثبيت" }, value: { en: "Magnetic", ar: "مغناطيسي" } },
+      warranty,
+    ],
+  },
+  {
+    name: "Power Max 20K",
+    category: { en: "High-Capacity Power Bank", ar: "بطارية عالية السعة" },
+    desc: {
+      en: "20,000mAh with built-in cable and dual ports.",
+      ar: "20,000 مللي أمبير بكابل مدمج ومنفذين.",
+    },
+    img: `${import.meta.env.BASE_URL}products/powerbank-3.png`,
+    features: [
+      { en: "20,000mAh capacity", ar: "سعة 20,000 مللي أمبير" },
+      { en: "Built-in charging cable", ar: "كابل شحن مدمج" },
+      { en: "Dual-device charging", ar: "شحن جهازين معاً" },
+      { en: "Fast PD charging", ar: "شحن سريع PD" },
+    ],
+    specs: [
+      { label: { en: "Capacity", ar: "السعة" }, value: { en: "20,000mAh", ar: "20,000 مللي أمبير" } },
+      { label: { en: "Ports", ar: "المنافذ" }, value: { en: "2 + Cable", ar: "2 + كابل" } },
+      { label: { en: "Fast Charge", ar: "الشحن السريع" }, value: { en: "Up to 30W", ar: "حتى 30 واط" } },
+      warranty,
+    ],
+  },
+];
+
 export const categoryItems: { key: string; name: Bi; desc: Bi }[] = [
   {
     key: "pens",
@@ -345,6 +411,11 @@ export const categoryItems: { key: string; name: Bi; desc: Bi }[] = [
     name: { en: "AirPods & Earbuds", ar: "سماعات الأذن" },
     desc: { en: "True wireless sound, all day", ar: "صوت لاسلكي طوال اليوم" },
   },
+  {
+    key: "power",
+    name: { en: "Power Banks", ar: "بطاريات محمولة" },
+    desc: { en: "Fast, reliable charging on the go", ar: "شحن سريع وموثوق أثناء التنقل" },
+  },
 ];
 
 export const strings = {
@@ -355,6 +426,7 @@ export const strings = {
       audio: "Audio",
       mice: "Laser Mice",
       airpods: "AirPods",
+      power: "Power Banks",
       aboutRemax: "About Remax",
       whyUs: "Why Us",
       switchLabel: "العربية",
@@ -388,6 +460,11 @@ export const strings = {
         title: "AirPods & Earbuds",
         subtitle:
           "True wireless earbuds with immersive sound and all-day battery. Tap any product to explore it interactively.",
+      },
+      power: {
+        title: "Power Banks",
+        subtitle:
+          "Stay charged anywhere with fast, reliable portable power. Tap a product to rotate and inspect it.",
       },
     },
     categories: {
@@ -457,6 +534,7 @@ export const strings = {
       audio: "الصوتيات",
       mice: "ماوسات الليزر",
       airpods: "سماعات الأذن",
+      power: "البطاريات المحمولة",
       aboutRemax: "عن ريماكس",
       whyUs: "لماذا نحن",
       switchLabel: "English",
@@ -490,6 +568,11 @@ export const strings = {
         title: "سماعات الأذن اللاسلكية",
         subtitle:
           "سماعات أذن لاسلكية بالكامل بصوت غامر وبطارية طوال اليوم. اضغط على أي منتج لاستكشافه تفاعلياً.",
+      },
+      power: {
+        title: "البطاريات المحمولة",
+        subtitle:
+          "ابقَ مشحوناً أينما كنت بطاقة محمولة سريعة وموثوقة. اضغط على منتج لتدويره وفحصه.",
       },
     },
     categories: {

@@ -66,3 +66,21 @@ id = "UQi0YquQoyvAJyvjNDK3y"
 uri = "file://artifacts/stuffjo/public/products/airpods-2.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "DF9zMdECx-ZxBJKfsqOxa"
+uri = "file://artifacts/stuffjo/public/products/powerbank-1.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "879Q1DfAJDWl_UeHwCbUW"
+uri = "file://artifacts/stuffjo/public/products/powerbank-2.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "4wN1Jf0u0F_pRpyMI4qRr"
+uri = "file://artifacts/stuffjo/public/products/powerbank-3.png"
+type = "image"
+title = "generated_image"
