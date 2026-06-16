@@ -245,7 +245,7 @@ export default function Home() {
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <img src={`${import.meta.env.BASE_URL}logo-horizontal.png`} alt="Stuff.Jo" className="h-8 object-contain" />
+          <img src={`${import.meta.env.BASE_URL}stuff-logo.png`} alt="Stuff.Jo" className="h-8 object-contain" />
           <div className="hidden md:flex items-center gap-8 text-sm font-medium">
             <a href="#home" className="hover:text-primary transition-colors">{t.nav.home}</a>
             <a href="#pens" className="hover:text-primary transition-colors">{t.nav.smartPens}</a>
@@ -273,7 +273,7 @@ export default function Home() {
         <div className="absolute top-10 right-1/4 w-40 h-40 bg-[#FF8C1F]/20 rounded-full blur-3xl pointer-events-none" />
 
         <motion.img
-          src={`${import.meta.env.BASE_URL}logo-icon.png`}
+          src={`${import.meta.env.BASE_URL}stuff-logo.png`}
           alt="Stuff.Jo"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1, y: [0, -14, 0] }}
@@ -548,7 +548,7 @@ export default function Home() {
       {/* Trust Section */}
       <section id="about" className="py-24 bg-gray-900 text-white px-6">
         <div className="max-w-7xl mx-auto text-center">
-          <img src={`${import.meta.env.BASE_URL}logo-mark.png`} alt="Mark" className="w-16 h-16 mx-auto mb-8 opacity-50" />
+          <img src={`${import.meta.env.BASE_URL}stuff-logo.png`} alt="Mark" className="w-16 h-16 mx-auto mb-8 opacity-50" />
           <h2 className="text-4xl font-bold mb-12 font-display">{t.why.title}</h2>
           <div className="grid md:grid-cols-3 gap-8 ltr:text-left rtl:text-right">
             {t.why.items.map((item, i) => (
@@ -577,7 +577,7 @@ export default function Home() {
           viewport={{ once: true }}
           className="max-w-7xl mx-auto flex flex-col items-center text-center"
         >
-          <img src={`${import.meta.env.BASE_URL}logo-stacked.png`} alt="Stuff.Jo" className="h-20 object-contain mb-8" />
+          <img src={`${import.meta.env.BASE_URL}stuff-logo.png`} alt="Stuff.Jo" className="h-20 object-contain mb-8" />
           <h2 className="text-2xl font-bold mb-2">{t.footer.followers}</h2>
           <p className="text-gray-500 mb-8">{t.footer.followSub}</p>
           <a href="https://instagram.com/stuffsjo" target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-gradient-to-tr from-[#FF5A1F] to-[#FF8C1F] text-white px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-primary/30 transition-all mb-16">

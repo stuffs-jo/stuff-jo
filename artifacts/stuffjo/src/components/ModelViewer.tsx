@@ -73,7 +73,7 @@ function Fallback() {
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-6 p-8 text-center">
       <img
-        src={`${import.meta.env.BASE_URL}logo-mark.png`}
+        src={`${import.meta.env.BASE_URL}stuff-logo.png`}
         alt="Stuff.Jo"
         className="w-24 h-24 object-contain opacity-90"
       />
