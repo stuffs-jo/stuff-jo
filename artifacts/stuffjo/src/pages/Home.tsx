@@ -351,7 +351,7 @@ export default function Home() {
         </motion.div>
 
         <motion.img
-          src={`${import.meta.env.BASE_URL}logo-stacked.png`}
+          src={`${import.meta.env.BASE_URL}logo-icon.png`}
           alt="Stuff.Jo"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1, y: [0, -14, 0] }}
@@ -360,7 +360,7 @@ export default function Home() {
             scale: { duration: 0.7 },
             y: { duration: 4, repeat: Infinity, ease: "easeInOut" },
           }}
-          className="relative w-64 md:w-80 object-contain drop-shadow-2xl mb-10"
+          className="relative w-48 md:w-60 object-contain drop-shadow-2xl mb-10"
         />
 
         <motion.h1
