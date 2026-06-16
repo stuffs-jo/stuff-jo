@@ -80,15 +80,16 @@ function InteractiveImage({ src, alt }: { src: string; alt: string }) {
     rotateX.set(clamp(rotateX.get() - dy * 0.6, -45, 45));
     last.current = { x: e.clientX, y: e.clientY };
   };
-  const onUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    dragging.current = false;
-    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
-  };
   const reset = () => {
     animate(rotateX, -8, { type: "spring", stiffness: 120, damping: 14 });
     animate(rotateY, 0, { type: "spring", stiffness: 120, damping: 14 });
     animate(scale, 1, { duration: 0.3 });
     setHint(true);
+  };
+  const onUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragging.current = false;
+    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
+    reset();
   };
 
   return (
