@@ -216,6 +216,7 @@ export const categoryItems: { key: string; name: Bi; desc: Bi }[] = [
 export const strings = {
   en: {
     nav: {
+      home: "Home",
       audio: "Audio",
       smartPens: "Smart Pens",
       categories: "Categories",
@@ -304,6 +305,7 @@ export const strings = {
   },
   ar: {
     nav: {
+      home: "الرئيسية",
       audio: "الصوتيات",
       smartPens: "الأقلام الذكية",
       categories: "الفئات",

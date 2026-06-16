@@ -246,6 +246,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <img src={`${import.meta.env.BASE_URL}logo-horizontal.png`} alt="Stuff.Jo" className="h-8 object-contain" />
           <div className="hidden md:flex items-center gap-8 text-sm font-medium">
+            <a href="#home" className="hover:text-primary transition-colors">{t.nav.home}</a>
             <a href="#products" className="hover:text-primary transition-colors">{t.nav.audio}</a>
             <a href="#gear" className="hover:text-primary transition-colors">{t.nav.smartPens}</a>
             <a href="#categories" className="hover:text-primary transition-colors">{t.nav.categories}</a>
@@ -263,7 +264,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 px-6 max-w-4xl mx-auto flex flex-col items-center text-center min-h-[92vh] justify-center">
+      <section id="home" className="relative pt-32 pb-20 px-6 max-w-4xl mx-auto flex flex-col items-center text-center min-h-[92vh] justify-center">
         {/* Decorative glow */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[28rem] h-[28rem] bg-primary/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-10 right-1/4 w-40 h-40 bg-[#FF8C1F]/20 rounded-full blur-3xl pointer-events-none" />
