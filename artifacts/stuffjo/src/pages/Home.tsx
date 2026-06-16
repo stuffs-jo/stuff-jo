@@ -360,7 +360,7 @@ export default function Home() {
             scale: { duration: 0.7 },
             y: { duration: 4, repeat: Infinity, ease: "easeInOut" },
           }}
-          className="relative w-48 md:w-60 object-contain drop-shadow-2xl mb-10"
+          className="relative w-72 md:w-96 object-contain drop-shadow-2xl mb-10"
         />
 
         <motion.h1
