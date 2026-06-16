@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
-import { ShieldCheck, PenTool, Headphones, MonitorSmartphone, Tablet, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles } from 'lucide-react';
+import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
+import { ShieldCheck, PenTool, Headphones, MonitorSmartphone, Tablet, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Move3d } from 'lucide-react';
 
 type Product = {
   name: string;
@@ -149,37 +149,69 @@ function ProductCard({ product, index, dark, onOpen }: { product: Product; index
 }
 
 function InteractiveImage({ src, alt }: { src: string; alt: string }) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const rotateX = useTransform(y, [-0.5, 0.5], [18, -18]);
-  const rotateY = useTransform(x, [-0.5, 0.5], [-18, 18]);
+  const rotateX = useMotionValue(-8);
+  const rotateY = useMotionValue(0);
+  const scale = useMotionValue(1);
+  const dragging = useRef(false);
+  const last = useRef({ x: 0, y: 0 });
+  const [hint, setHint] = useState(true);
 
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    x.set((e.clientX - rect.left) / rect.width - 0.5);
-    y.set((e.clientY - rect.top) / rect.height - 0.5);
+  const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+
+  const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragging.current = true;
+    last.current = { x: e.clientX, y: e.clientY };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setHint(false);
+  };
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragging.current) return;
+    const dx = e.clientX - last.current.x;
+    const dy = e.clientY - last.current.y;
+    rotateY.set(clamp(rotateY.get() + dx * 0.6, -60, 60));
+    rotateX.set(clamp(rotateX.get() - dy * 0.6, -45, 45));
+    last.current = { x: e.clientX, y: e.clientY };
+  };
+  const onUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragging.current = false;
+    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
   };
   const reset = () => {
-    x.set(0);
-    y.set(0);
+    animate(rotateX, -8, { type: "spring", stiffness: 120, damping: 14 });
+    animate(rotateY, 0, { type: "spring", stiffness: 120, damping: 14 });
+    animate(scale, 1, { duration: 0.3 });
+    setHint(true);
   };
 
   return (
     <div
-      onMouseMove={handleMove}
-      onMouseLeave={reset}
-      style={{ perspective: 1000 }}
-      className="aspect-square w-full bg-gray-50 rounded-2xl flex items-center justify-center p-10 relative overflow-hidden"
+      style={{ perspective: 1100 }}
+      onPointerDown={onDown}
+      onPointerMove={onMove}
+      onPointerUp={onUp}
+      onPointerCancel={onUp}
+      onDoubleClick={reset}
+      className="aspect-square w-full flex items-center justify-center p-6 relative select-none touch-none cursor-grab active:cursor-grabbing"
     >
       <motion.img
         src={src}
         alt={alt}
-        style={{ rotateX, rotateY }}
-        className="w-full h-full object-contain mix-blend-multiply drop-shadow-2xl will-change-transform"
+        draggable={false}
+        style={{ rotateX, rotateY, scale, transformStyle: "preserve-3d" }}
+        className="w-full h-full object-contain mix-blend-multiply drop-shadow-2xl will-change-transform pointer-events-none"
       />
-      <span className="absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] uppercase tracking-widest text-gray-400 font-semibold pointer-events-none">
-        Move cursor to rotate
-      </span>
+      <AnimatePresence>
+        {hint && (
+          <motion.span
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[11px] uppercase tracking-widest text-gray-400 font-semibold pointer-events-none flex items-center gap-1.5"
+          >
+            <Move3d className="w-3.5 h-3.5" /> Drag to rotate
+          </motion.span>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
