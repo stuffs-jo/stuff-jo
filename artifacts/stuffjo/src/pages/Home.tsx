@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
-import { ShieldCheck, PenTool, Headphones, Mouse, Ear, BatteryCharging, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Move3d, Languages } from 'lucide-react';
+import { ShieldCheck, PenTool, Headphones, Mouse, Ear, BatteryCharging, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Languages } from 'lucide-react';
 import { useLanguage, smartPenProducts, audioProducts, mouseProducts, airpodsProducts, powerbankProducts, categoryItems, type Product } from '@/i18n';
 
 const categoryIcons: Record<string, React.ReactNode> = {
@@ -57,71 +57,42 @@ function ProductCard({ product, index, dark, onOpen }: { product: Product; index
 }
 
 function InteractiveImage({ src, alt }: { src: string; alt: string }) {
-  const { t } = useLanguage();
   const rotateX = useMotionValue(-8);
   const rotateY = useMotionValue(0);
   const scale = useMotionValue(1);
-  const dragging = useRef(false);
-  const last = useRef({ x: 0, y: 0 });
-  const [hint, setHint] = useState(true);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+    const dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+    rotateY.set(dx * 22);
+    rotateX.set(-dy * 18);
+    animate(scale, 1.06, { duration: 0.2 });
+  };
 
-  const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    dragging.current = true;
-    last.current = { x: e.clientX, y: e.clientY };
-    e.currentTarget.setPointerCapture(e.pointerId);
-    setHint(false);
-  };
-  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragging.current) return;
-    const dx = e.clientX - last.current.x;
-    const dy = e.clientY - last.current.y;
-    rotateY.set(clamp(rotateY.get() + dx * 0.6, -60, 60));
-    rotateX.set(clamp(rotateX.get() - dy * 0.6, -45, 45));
-    last.current = { x: e.clientX, y: e.clientY };
-  };
-  const reset = () => {
+  const onLeave = () => {
     animate(rotateX, -8, { type: "spring", stiffness: 120, damping: 14 });
     animate(rotateY, 0, { type: "spring", stiffness: 120, damping: 14 });
     animate(scale, 1, { duration: 0.3 });
-    setHint(true);
-  };
-  const onUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    dragging.current = false;
-    try { e.currentTarget.releasePointerCapture(e.pointerId); } catch {}
-    reset();
   };
 
   return (
     <div
+      ref={containerRef}
       style={{ perspective: 1100 }}
-      onPointerDown={onDown}
-      onPointerMove={onMove}
-      onPointerUp={onUp}
-      onPointerCancel={onUp}
-      onDoubleClick={reset}
-      className="aspect-square w-full flex items-center justify-center p-6 relative select-none touch-none cursor-grab active:cursor-grabbing"
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      className="aspect-square w-full flex items-center justify-center p-6 relative select-none"
     >
       <motion.img
         src={src}
         alt={alt}
         draggable={false}
-        style={{ rotateX, rotateY, scale, transformStyle: "preserve-3d" }}
-        className="w-full h-full object-contain mix-blend-multiply drop-shadow-2xl will-change-transform pointer-events-none"
+        style={{ rotateX, rotateY, scale, transformStyle: "preserve-3d", filter: 'drop-shadow(0 8px 32px rgba(0,0,0,0.18)) drop-shadow(0 2px 8px rgba(0,0,0,0.10))' }}
+        className="w-full h-full object-contain mix-blend-multiply will-change-transform pointer-events-none"
       />
-      <AnimatePresence>
-        {hint && (
-          <motion.span
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="absolute bottom-2 left-1/2 -translate-x-1/2 text-[11px] uppercase tracking-widest text-gray-400 font-semibold pointer-events-none flex items-center gap-1.5"
-          >
-            <Move3d className="w-3.5 h-3.5" /> {t.product.dragToRotate}
-          </motion.span>
-        )}
-      </AnimatePresence>
     </div>
   );
 }
