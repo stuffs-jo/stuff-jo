@@ -340,16 +340,6 @@ export default function Home() {
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[28rem] h-[28rem] bg-primary/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-10 right-1/4 w-40 h-40 bg-[#FF8C1F]/20 rounded-full blur-3xl pointer-events-none" />
 
-        <motion.div
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-10"
-        >
-          <ShieldCheck className="w-4 h-4" />
-          Official Remax Distributor
-        </motion.div>
-
         <motion.img
           src={`${import.meta.env.BASE_URL}logo-icon.png`}
           alt="Stuff.Jo"
@@ -372,6 +362,16 @@ export default function Home() {
           Elevate Your{' '}
           <span className="bg-gradient-to-r from-[#FF5A1F] to-[#FF8C1F] bg-clip-text text-transparent">Digital Life.</span>
         </motion.h1>
+
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-6"
+        >
+          <ShieldCheck className="w-4 h-4" />
+          Official Remax Distributor
+        </motion.div>
 
         <motion.p
           initial={{ opacity: 0, y: 20 }}
