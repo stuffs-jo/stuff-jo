@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "uREkqMNf-lTqYHiNJ6rI4"
+uri = "file://artifacts/stuffjo/public/products/ipad-case.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Ils_fjXfyd2pzshsrlC7A"
+uri = "file://artifacts/stuffjo/public/products/tablet.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "4CiG_4_Jzt45JFwrtB5Kv"
+uri = "file://artifacts/stuffjo/public/products/smart-pen.png"
+type = "image"
+title = "generated_image"

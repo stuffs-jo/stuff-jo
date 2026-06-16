@@ -25,6 +25,27 @@ const products = [
   }
 ];
 
+const gearProducts = [
+  {
+    name: "Precision Smart Pen",
+    category: "Stylus for iPad & Tablets",
+    desc: "Palm rejection, tilt sensitivity, magnetic charging.",
+    img: `${import.meta.env.BASE_URL}products/smart-pen.png`,
+  },
+  {
+    name: "Folio Keyboard Case",
+    category: "iPad & Tablet Accessory",
+    desc: "Magnetic keyboard cover with adjustable stand.",
+    img: `${import.meta.env.BASE_URL}products/ipad-case.png`,
+  },
+  {
+    name: "Pro Tablet",
+    category: "Tablets",
+    desc: "Vivid display, all-day battery, slim aluminum body.",
+    img: `${import.meta.env.BASE_URL}products/tablet.png`,
+  },
+];
+
 const categories = [
   { name: "Smart Pens", icon: <PenTool className="w-6 h-6" />, desc: "Highest-quality stylus for iPad & tablets" },
   { name: "Remax Audio", icon: <Headphones className="w-6 h-6" />, desc: "Original headphones & earbuds" },
@@ -40,7 +61,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <img src={`${import.meta.env.BASE_URL}logo-horizontal.png`} alt="Stuff.Jo" className="h-8 object-contain" />
           <div className="hidden md:flex items-center space-x-8 text-sm font-medium">
-            <a href="#products" className="hover:text-primary transition-colors">Products</a>
+            <a href="#products" className="hover:text-primary transition-colors">Audio</a>
+            <a href="#gear" className="hover:text-primary transition-colors">Smart Pens</a>
             <a href="#categories" className="hover:text-primary transition-colors">Categories</a>
             <a href="#about" className="hover:text-primary transition-colors">About Us</a>
           </div>
@@ -122,25 +144,84 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Smart Pens & Essentials */}
+      <section id="gear" className="py-24 px-6">
+        <div className="max-w-7xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl font-bold mb-4 font-display">Smart Pens & Essentials</h2>
+            <p className="text-gray-500 max-w-2xl mx-auto">Our flagship specialty. Precision smart pens, tablet accessories, and tablets to power how you work and create.</p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {gearProducts.map((product, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-gray-50 rounded-3xl p-6 border border-gray-100 hover:border-primary/30 hover:shadow-xl hover:shadow-gray-200/40 transition-all group"
+              >
+                <div className="aspect-square bg-white rounded-2xl mb-6 overflow-hidden relative flex items-center justify-center p-8">
+                  <img 
+                    src={product.img} 
+                    alt={product.name} 
+                    className="w-full h-full object-contain mix-blend-multiply group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="text-xs font-bold text-primary mb-2 uppercase tracking-wider">{product.category}</div>
+                <h3 className="text-xl font-bold mb-2">{product.name}</h3>
+                <p className="text-sm text-gray-500 mb-6">{product.desc}</p>
+                <button className="w-full py-3 rounded-xl bg-gray-900 text-white font-medium hover:bg-primary transition-colors">
+                  View Details
+                </button>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Categories */}
       <section id="categories" className="py-24 px-6 max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-16 items-center">
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
             <h2 className="text-4xl font-bold mb-6 font-display">Everything You Need.</h2>
             <p className="text-gray-600 mb-10 text-lg">From our flagship smart pens to high-performance laptops, find the gear that fits your workflow.</p>
             <div className="grid sm:grid-cols-2 gap-6">
               {categories.map((cat, i) => (
-                <div key={i} className="p-6 rounded-2xl bg-gray-50 border border-gray-100 hover:border-primary/30 transition-colors">
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                  className="p-6 rounded-2xl bg-gray-50 border border-gray-100 hover:border-primary/30 transition-colors"
+                >
                   <div className="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-primary mb-4">
                     {cat.icon}
                   </div>
                   <h4 className="font-bold mb-2">{cat.name}</h4>
                   <p className="text-sm text-gray-500">{cat.desc}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
-          <div className="relative rounded-3xl overflow-hidden shadow-2xl h-[600px] bg-gray-100">
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="relative rounded-3xl overflow-hidden shadow-2xl h-[600px] bg-gray-100"
+          >
             <img 
               src={`${import.meta.env.BASE_URL}products/wave-i-detail.jpg`} 
               alt="Wave-i Details" 
@@ -152,7 +233,7 @@ export default function Home() {
                 <p className="text-white/80">Every product is guaranteed genuine.</p>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -162,28 +243,36 @@ export default function Home() {
           <img src={`${import.meta.env.BASE_URL}logo-mark.png`} alt="Mark" className="w-16 h-16 mx-auto mb-8 opacity-50" />
           <h2 className="text-4xl font-bold mb-12 font-display">Why Choose Stuff.Jo?</h2>
           <div className="grid md:grid-cols-3 gap-8 text-left">
-            <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <CheckCircle className="w-8 h-8 text-primary mb-6" />
-              <h3 className="text-xl font-bold mb-3">Official Distributor</h3>
-              <p className="text-gray-400">We are the authorized Remax distributor in Jordan. Buy with confidence.</p>
-            </div>
-            <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <CheckCircle className="w-8 h-8 text-primary mb-6" />
-              <h3 className="text-xl font-bold mb-3">100% Original Products</h3>
-              <p className="text-gray-400">No fakes, no compromises. Every item we sell is verified authentic.</p>
-            </div>
-            <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm">
-              <CheckCircle className="w-8 h-8 text-primary mb-6" />
-              <h3 className="text-xl font-bold mb-3">Premium Support</h3>
-              <p className="text-gray-400">Real warranty coverage and customer service that cares about your experience.</p>
-            </div>
+            {[
+              { title: "Official Distributor", desc: "We are the authorized Remax distributor in Jordan. Buy with confidence." },
+              { title: "100% Original Products", desc: "No fakes, no compromises. Every item we sell is verified authentic." },
+              { title: "Premium Support", desc: "Real warranty coverage and customer service that cares about your experience." },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm"
+              >
+                <CheckCircle className="w-8 h-8 text-primary mb-6" />
+                <h3 className="text-xl font-bold mb-3">{item.title}</h3>
+                <p className="text-gray-400">{item.desc}</p>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Footer */}
       <footer className="bg-white pt-20 pb-10 px-6 border-t border-gray-100">
-        <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="max-w-7xl mx-auto flex flex-col items-center text-center"
+        >
           <img src={`${import.meta.env.BASE_URL}logo-stacked.png`} alt="Stuff.Jo" className="h-20 object-contain mb-8" />
           <h2 className="text-2xl font-bold mb-2">Join 9,500+ Followers</h2>
           <p className="text-gray-500 mb-8">Follow us on Instagram for the latest drops and deals.</p>
@@ -196,7 +285,7 @@ export default function Home() {
             <p>© {new Date().getFullYear()} Stuff.Jo. All rights reserved.</p>
             <p className="mt-4 md:mt-0" dir="rtl">مختصين بأعلى جودة أقلام ذكية</p>
           </div>
-        </div>
+        </motion.div>
       </footer>
     </div>
   );
