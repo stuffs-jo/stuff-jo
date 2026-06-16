@@ -251,7 +251,7 @@ export default function Home() {
           whileHover={{ scale: 1.12 }}
           transition={{ opacity: { duration: 0.7 }, scale: { duration: 0.4, ease: "easeOut" } }}
           style={{ filter: 'drop-shadow(0 0 32px rgba(255,90,31,0.55)) drop-shadow(0 0 12px rgba(255,90,31,0.35))' }}
-          className="relative h-40 md:h-52 w-auto object-contain mb-10 cursor-pointer"
+          className="relative h-56 md:h-72 w-auto object-contain mb-10 cursor-pointer"
         />
 
         <motion.h1
