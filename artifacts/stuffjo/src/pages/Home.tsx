@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
 import { ShieldCheck, PenTool, Headphones, MonitorSmartphone, Tablet, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles } from 'lucide-react';
-import ModelViewer from '@/components/ModelViewer';
 
 type Product = {
   name: string;
@@ -310,14 +309,6 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <motion.img
-            src={`${import.meta.env.BASE_URL}logo-stacked.png`}
-            alt="Stuff.Jo"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="h-24 md:h-28 object-contain mb-8"
-          />
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-6">
             <ShieldCheck className="w-4 h-4" />
             Official Remax Distributor
@@ -341,8 +332,17 @@ export default function Home() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2 }}
+          className="relative flex items-center justify-center min-h-[420px]"
         >
-          <ModelViewer />
+          <div className="absolute w-72 h-72 md:w-96 md:h-96 bg-primary/20 rounded-full blur-3xl" />
+          <div className="absolute top-10 right-10 w-32 h-32 bg-[#FF8C1F]/30 rounded-full blur-2xl" />
+          <motion.img
+            src={`${import.meta.env.BASE_URL}logo-stacked.png`}
+            alt="Stuff.Jo"
+            animate={{ y: [0, -16, 0] }}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+            className="relative w-full max-w-md object-contain drop-shadow-2xl"
+          />
         </motion.div>
       </section>
 
