@@ -1,0 +1,1 @@
+- [R3F WebGL in headless](r3f-headless-webgl.md) — screenshot tool can't create WebGL; degrade R3F Canvas with pre-detection + error boundary, don't trust the dev overlay.
