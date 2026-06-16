@@ -335,46 +335,63 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center min-h-[90vh]">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
+      <section className="relative pt-32 pb-20 px-6 max-w-4xl mx-auto flex flex-col items-center text-center min-h-[92vh] justify-center">
+        {/* Decorative glow */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[28rem] h-[28rem] bg-primary/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-10 right-1/4 w-40 h-40 bg-[#FF8C1F]/20 rounded-full blur-3xl pointer-events-none" />
+
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
+          className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-10"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-6">
-            <ShieldCheck className="w-4 h-4" />
-            Official Remax Distributor
-          </div>
-          <h1 className="text-5xl md:text-7xl font-extrabold leading-[1.05] mb-6 font-display tracking-tight">
-            Elevate Your <br/>
-            <span className="bg-gradient-to-r from-[#FF5A1F] to-[#FF8C1F] bg-clip-text text-transparent">Digital Life.</span>
-          </h1>
-          <p className="text-lg text-gray-600 mb-8 max-w-md leading-relaxed">
-            Premium smart pens, immersive Remax audio, and essential accessories. We bring you the highest quality tech, guaranteed original.
-          </p>
-          <div className="flex flex-wrap gap-4">
-            <a href="#products" className="bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-primary/90 transition-all flex items-center gap-2 shadow-lg shadow-primary/20">
-              Shop Collection <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-          <p className="mt-8 text-sm font-medium text-gray-400" dir="rtl">مختصين بأعلى جودة أقلام ذكية</p>
+          <ShieldCheck className="w-4 h-4" />
+          Official Remax Distributor
         </motion.div>
-        
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="relative flex items-center justify-center min-h-[420px]"
+
+        <motion.img
+          src={`${import.meta.env.BASE_URL}logo-stacked.png`}
+          alt="Stuff.Jo"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1, y: [0, -14, 0] }}
+          transition={{
+            opacity: { duration: 0.7 },
+            scale: { duration: 0.7 },
+            y: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+          }}
+          className="relative w-64 md:w-80 object-contain drop-shadow-2xl mb-10"
+        />
+
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="relative text-5xl md:text-7xl font-extrabold leading-[1.05] mb-6 font-display tracking-tight"
         >
-          <div className="absolute w-72 h-72 md:w-96 md:h-96 bg-primary/20 rounded-full blur-3xl" />
-          <div className="absolute top-10 right-10 w-32 h-32 bg-[#FF8C1F]/30 rounded-full blur-2xl" />
-          <motion.img
-            src={`${import.meta.env.BASE_URL}logo-stacked.png`}
-            alt="Stuff.Jo"
-            animate={{ y: [0, -16, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="relative w-full max-w-md object-contain drop-shadow-2xl"
-          />
+          Elevate Your{' '}
+          <span className="bg-gradient-to-r from-[#FF5A1F] to-[#FF8C1F] bg-clip-text text-transparent">Digital Life.</span>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.25 }}
+          className="relative text-lg text-gray-600 mb-10 max-w-xl leading-relaxed"
+        >
+          Premium smart pens, immersive Remax audio, and essential accessories. We bring you the highest quality tech, guaranteed original.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.35 }}
+          className="relative flex flex-col items-center gap-6"
+        >
+          <a href="#products" className="bg-primary text-white px-8 py-4 rounded-full font-semibold hover:bg-primary/90 transition-all flex items-center gap-2 shadow-lg shadow-primary/20">
+            Shop Collection <ArrowRight className="w-4 h-4" />
+          </a>
+          <p className="text-sm font-medium text-gray-400" dir="rtl">مختصين بأعلى جودة أقلام ذكية</p>
         </motion.div>
       </section>
 
