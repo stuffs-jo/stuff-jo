@@ -49,6 +49,7 @@ type Bi = { en: string; ar: string };
 
 export type Product = {
   name: string;
+  price: number;
   category: Bi;
   desc: Bi;
   img: string;
@@ -62,6 +63,7 @@ const warranty = { label: { en: "Warranty", ar: "الضمان" }, value: { en: "
 export const smartPenProducts: Product[] = [
   {
     name: "Precision Smart Pen",
+    price: 15,
     category: { en: "Stylus for iPad & Tablets", ar: "قلم للآيباد والأجهزة اللوحية" },
     desc: {
       en: "Palm rejection, tilt sensitivity, magnetic charging.",
@@ -83,6 +85,7 @@ export const smartPenProducts: Product[] = [
   },
   {
     name: "Glide Stylus Pro",
+    price: 18,
     category: { en: "Stylus for iPad & Tablets", ar: "قلم للآيباد والأجهزة اللوحية" },
     desc: {
       en: "Ultra-precise tip, tilt support, fast magnetic charge.",
@@ -104,6 +107,7 @@ export const smartPenProducts: Product[] = [
   },
   {
     name: "Sketch Stylus",
+    price: 12,
     category: { en: "Stylus for iPad & Tablets", ar: "قلم للآيباد والأجهزة اللوحية" },
     desc: {
       en: "Lightweight matte body built for note-taking.",
@@ -128,6 +132,7 @@ export const smartPenProducts: Product[] = [
 export const audioProducts: Product[] = [
   {
     name: "Nova-X (RB-705HB)",
+    price: 25,
     category: { en: "Wireless Over-Ear Headphones", ar: "سماعات رأس لاسلكية" },
     desc: {
       en: "Deep bass, all-day comfort, foldable design.",
@@ -149,6 +154,7 @@ export const audioProducts: Product[] = [
   },
   {
     name: "Phantom-X (RB-602HB)",
+    price: 20,
     category: { en: "Premium Over-Ear Headphones", ar: "سماعات رأس فاخرة" },
     desc: {
       en: "Metallic finish, immersive sound, premium build.",
@@ -170,6 +176,7 @@ export const audioProducts: Product[] = [
   },
   {
     name: "Boom Mini",
+    price: 15,
     category: { en: "Portable Bluetooth Speaker", ar: "مكبر صوت بلوتوث محمول" },
     desc: {
       en: "Punchy 360° sound in a pocket size.",
@@ -194,6 +201,7 @@ export const audioProducts: Product[] = [
 export const mouseProducts: Product[] = [
   {
     name: "Strike Wireless Mouse",
+    price: 10,
     category: { en: "Wireless Laser Mouse", ar: "ماوس ليزر لاسلكي" },
     desc: {
       en: "High-precision laser tracking with RGB glow.",
@@ -215,6 +223,7 @@ export const mouseProducts: Product[] = [
   },
   {
     name: "Glide Slim Mouse",
+    price: 9,
     category: { en: "Wireless Laser Mouse", ar: "ماوس ليزر لاسلكي" },
     desc: {
       en: "Slim, silent clicks, all-day comfort.",
@@ -236,6 +245,7 @@ export const mouseProducts: Product[] = [
   },
   {
     name: "Pocket Travel Mouse",
+    price: 7,
     category: { en: "Wireless Laser Mouse", ar: "ماوس ليزر لاسلكي" },
     desc: {
       en: "Compact travel mouse with crisp tracking.",
@@ -260,6 +270,7 @@ export const mouseProducts: Product[] = [
 export const airpodsProducts: Product[] = [
   {
     name: "Wave-i (TWS-10i)",
+    price: 22,
     category: { en: "True Wireless Earbuds", ar: "سماعات أذن لاسلكية بالكامل" },
     desc: {
       en: "Bluetooth 5.1, 10m range, 13mm drivers.",
@@ -282,6 +293,7 @@ export const airpodsProducts: Product[] = [
   },
   {
     name: "Air Buds Pro",
+    price: 30,
     category: { en: "True Wireless Earbuds", ar: "سماعات أذن لاسلكية بالكامل" },
     desc: {
       en: "Crisp audio, snug fit, wireless charging case.",
@@ -303,6 +315,7 @@ export const airpodsProducts: Product[] = [
   },
   {
     name: "Air Buds Lite",
+    price: 16,
     category: { en: "True Wireless Earbuds", ar: "سماعات أذن لاسلكية بالكامل" },
     desc: {
       en: "Lightweight stem buds with all-day battery.",
@@ -327,6 +340,7 @@ export const airpodsProducts: Product[] = [
 export const powerbankProducts: Product[] = [
   {
     name: "Power Slim 10K",
+    price: 14,
     category: { en: "Portable Power Bank", ar: "بطارية محمولة" },
     desc: {
       en: "Slim 10,000mAh pack with a live battery display.",
@@ -348,6 +362,7 @@ export const powerbankProducts: Product[] = [
   },
   {
     name: "Mag Power Wireless",
+    price: 19,
     category: { en: "Magnetic Wireless Power Bank", ar: "بطارية لاسلكية مغناطيسية" },
     desc: {
       en: "Magnetic snap-on wireless charging, cable-free.",
@@ -369,6 +384,7 @@ export const powerbankProducts: Product[] = [
   },
   {
     name: "Power Max 20K",
+    price: 24,
     category: { en: "High-Capacity Power Bank", ar: "بطارية عالية السعة" },
     desc: {
       en: "20,000mAh with built-in cable and dual ports.",
@@ -526,6 +542,23 @@ export const strings = {
       orderViaInstagram: "Order via Instagram",
       close: "Close",
     },
+    cart: {
+      currency: "JOD",
+      add: "Add to Cart",
+      added: "Added",
+      title: "Your Cart",
+      empty: "Your cart is empty.",
+      emptyHint: "Browse our products and add your favorites.",
+      remove: "Remove",
+      subtotal: "Subtotal",
+      total: "Total",
+      checkout: "Checkout via WhatsApp",
+      clear: "Clear cart",
+      itemsOne: "item",
+      itemsMany: "items",
+      whatsappIntro: "Hello Stuff.Jo, I'd like to order:",
+      whatsappTotal: "Total",
+    },
   },
   ar: {
     nav: {
@@ -633,6 +666,23 @@ export const strings = {
       dragToRotate: "اسحب للتدوير",
       orderViaInstagram: "اطلب عبر إنستغرام",
       close: "إغلاق",
+    },
+    cart: {
+      currency: "دينار",
+      add: "أضف إلى السلة",
+      added: "تمت الإضافة",
+      title: "سلتك",
+      empty: "سلتك فارغة.",
+      emptyHint: "تصفّح منتجاتنا وأضف ما يعجبك.",
+      remove: "إزالة",
+      subtotal: "المجموع الفرعي",
+      total: "الإجمالي",
+      checkout: "إتمام الطلب عبر واتساب",
+      clear: "إفراغ السلة",
+      itemsOne: "منتج",
+      itemsMany: "منتجات",
+      whatsappIntro: "مرحباً Stuff.Jo، أرغب بطلب:",
+      whatsappTotal: "الإجمالي",
     },
   },
 } as const;
