@@ -807,10 +807,20 @@ export default function Home() {
           <img src={`${import.meta.env.BASE_URL}stuff-logo.png`} alt="Stuff.Jo" className="h-20 object-contain mb-8" />
           <h2 className="text-2xl font-bold mb-2">{t.footer.followers}</h2>
           <p className="text-gray-500 mb-8">{t.footer.followSub}</p>
-          <a href="https://instagram.com/stuffsjo" target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-gradient-to-tr from-[#FF5A1F] to-[#FF8C1F] text-white px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-primary/30 transition-all mb-16">
-            <Instagram className="w-5 h-5" />
-            @stuffsjo
-          </a>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+            <a href="https://instagram.com/stuffsjo" target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-gradient-to-tr from-[#FF5A1F] to-[#FF8C1F] text-white px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-primary/30 transition-all">
+              <Instagram className="w-5 h-5" />
+              @stuffsjo
+            </a>
+            <a href="https://wa.me/962798542135" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-[#25D366] text-white px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-[#25D366]/30 transition-all">
+              <MessageCircle className="w-5 h-5" />
+              {t.contact.whatsapp}
+            </a>
+            <a href="tel:+962798542135" className="flex items-center gap-2 bg-gray-900 text-white px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-gray-900/30 transition-all">
+              <Phone className="w-5 h-5" />
+              <span dir="ltr">+962 79 854 2135</span>
+            </a>
+          </div>
           
           <div className="w-full flex flex-col md:flex-row items-center justify-between pt-8 border-t border-gray-100 text-sm text-gray-400 font-medium">
             <p>© {new Date().getFullYear()} Stuff.Jo. {t.footer.rights}</p>
