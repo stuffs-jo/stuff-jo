@@ -655,92 +655,10 @@ export const categoryItems: { key: string; name: Bi; desc: Bi }[] = [
   },
 ];
 
-export const megaMenu: { title: Bi; items: { label: Bi; href?: string }[] }[] = [
-  {
-    title: { en: "Power & Cables", ar: "الطاقة والكابلات" },
-    items: [
-      { label: { en: "Power Banks", ar: "بطاريات محمولة" }, href: "#power" },
-      { label: { en: "Adapter", ar: "محوّل" }, href: "#chargers" },
-      { label: { en: "Wireless Chargers", ar: "شواحن لاسلكية" }, href: "#chargers" },
-      { label: { en: "Power Station", ar: "محطة طاقة" }, href: "#power" },
-      { label: { en: "Converters", ar: "محوّلات" }, href: "#chargers" },
-      { label: { en: "Cables", ar: "كابلات" }, href: "#accessories" },
-      { label: { en: "Hubs", ar: "موزّعات" }, href: "#accessories" },
-      { label: { en: "Car Charger", ar: "شاحن سيارة" }, href: "#chargers" },
-      { label: { en: "Power Strip", ar: "مشترك كهرباء" }, href: "#chargers" },
-      { label: { en: "Smart Watch Charger", ar: "شاحن ساعة ذكية" }, href: "#chargers" },
-    ],
-  },
-  {
-    title: { en: "Stands & Holders", ar: "الحوامل والمثبتات" },
-    items: [
-      { label: { en: "Car Holders", ar: "حوامل سيارة" }, href: "#holder" },
-      { label: { en: "Laptop Stands", ar: "حوامل لابتوب" }, href: "#office" },
-      { label: { en: "Desk Stands", ar: "حوامل مكتب" }, href: "#holder" },
-      { label: { en: "Grip-Stand", ar: "حامل قبضة" }, href: "#holder" },
-    ],
-  },
-  {
-    title: { en: "Audio & Wearables", ar: "الصوت والأجهزة القابلة للارتداء" },
-    items: [
-      { label: { en: "Earbuds", ar: "سماعات أذن" }, href: "#audio" },
-      { label: { en: "Headsets", ar: "سماعات رأس" }, href: "#audio" },
-      { label: { en: "Speakers", ar: "مكبرات صوت" }, href: "#audio" },
-      { label: { en: "Microphone", ar: "ميكروفون" }, href: "#mics" },
-    ],
-  },
-  {
-    title: { en: "Bags & Sleeves", ar: "الحقائب والأغلفة" },
-    items: [
-      { label: { en: "Laptop Bags", ar: "حقائب لابتوب" } },
-      { label: { en: "Laptop Sleeves", ar: "أغلفة لابتوب" } },
-      { label: { en: "Backpacks", ar: "حقائب ظهر" } },
-      { label: { en: "Pouches", ar: "جرابات" } },
-      { label: { en: "Cross Bag", ar: "حقيبة كروس" } },
-    ],
-  },
-  {
-    title: { en: "Protection", ar: "الحماية" },
-    items: [
-      { label: { en: "Screen Protectors", ar: "واقيات شاشة" }, href: "#accessories" },
-      { label: { en: "Cases", ar: "أغطية" }, href: "#accessories" },
-    ],
-  },
-  {
-    title: { en: "Home Appliance", ar: "الأجهزة المنزلية" },
-    items: [
-      { label: { en: "Vacuum", ar: "مكنسة" } },
-      { label: { en: "DoorBell", ar: "جرس باب" } },
-      { label: { en: "Security Camera", ar: "كاميرا مراقبة" } },
-      { label: { en: "Smart Scale", ar: "ميزان ذكي" } },
-      { label: { en: "Car Accessories", ar: "إكسسوارات سيارة" } },
-    ],
-  },
-  {
-    title: { en: "Smart Watches", ar: "الساعات الذكية" },
-    items: [
-      { label: { en: "Apple", ar: "آبل" } },
-      { label: { en: "Huawei", ar: "هواوي" } },
-      { label: { en: "Joyroom", ar: "جوي روم" } },
-    ],
-  },
-  {
-    title: { en: "Tech Accessories", ar: "إكسسوارات تقنية" },
-    items: [
-      { label: { en: "Storage", ar: "تخزين" }, href: "#accessories" },
-      { label: { en: "Selfie Stick", ar: "عصا سيلفي" }, href: "#accessories" },
-      { label: { en: "Trackers", ar: "أجهزة تتبّع" }, href: "#accessories" },
-      { label: { en: "Stylus Pen", ar: "قلم ذكي" }, href: "#pens" },
-      { label: { en: "Mouse & Keyboard", ar: "ماوس ولوحة مفاتيح" }, href: "#accessories" },
-    ],
-  },
-];
-
 export const strings = {
   en: {
     nav: {
       home: "Home",
-      shopByCategory: "Shop By Category",
       audio: "Audio",
       smartPens: "Smart Pencil",
       phoneHolder: "Phone Holder",
@@ -920,7 +838,6 @@ export const strings = {
   ar: {
     nav: {
       home: "الرئيسية",
-      shopByCategory: "تسوّق حسب الفئة",
       audio: "الصوتيات",
       smartPens: "القلم الذكي",
       phoneHolder: "حوامل الهاتف",

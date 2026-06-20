@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
 import { ShieldCheck, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Languages, ShoppingCart, Plus, Minus, Trash2, ChevronDown, MessageCircle, Phone } from 'lucide-react';
-import { useLanguage, megaMenu, smartPenProducts, audioProducts, phoneHolderProducts, microphoneProducts, powerbankProducts, chargerProducts, officeProducts, accessoryProducts, type Product } from '@/i18n';
+import { useLanguage, smartPenProducts, audioProducts, phoneHolderProducts, microphoneProducts, powerbankProducts, chargerProducts, officeProducts, accessoryProducts, type Product } from '@/i18n';
 import { useCart, buildWhatsappUrl } from '@/cart';
 
 function ProductCard({ product, index, dark, onOpen }: { product: Product; index: number; dark?: boolean; onOpen: () => void }) {
@@ -219,73 +219,6 @@ function LangToggle({ className = "" }: { className?: string }) {
       <Languages className="w-4 h-4" />
       {t.nav.switchLabel}
     </button>
-  );
-}
-
-function MegaMenu() {
-  const { t, lang } = useLanguage();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    function onDocClick(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    }
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
-    }
-    document.addEventListener("mousedown", onDocClick);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDocClick);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, []);
-
-  return (
-    <div ref={ref} className="relative">
-      <button
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className={`flex items-center gap-1.5 hover:text-primary transition-colors ${open ? "text-primary" : ""}`}
-      >
-        {t.nav.shopByCategory}
-        <ChevronDown className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`} />
-      </button>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
-            className="fixed left-0 right-0 top-20 bg-white border-b border-gray-100 shadow-xl max-h-[calc(100vh-5rem)] overflow-y-auto"
-          >
-            <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-9">
-              {megaMenu.map((group, gi) => (
-                <div key={gi}>
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-primary mb-4">{group.title[lang]}</h3>
-                  <ul className="space-y-2.5">
-                    {group.items.map((item, ii) => (
-                      <li key={ii}>
-                        <a
-                          href={item.href || undefined}
-                          onClick={() => setOpen(false)}
-                          className={`text-sm text-gray-600 hover:text-primary transition-colors ${item.href ? "cursor-pointer" : "cursor-default hover:text-gray-600"}`}
-                        >
-                          {item.label[lang]}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
   );
 }
 
@@ -524,7 +457,14 @@ export default function Home() {
               <img src={`${import.meta.env.BASE_URL}stuff-logo.png`} alt="Stuff.Jo" className="h-12 object-contain transition-transform hover:scale-105" />
             </a>
             <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-              <MegaMenu />
+              <a href="#audio" className="hover:text-primary transition-colors">{t.nav.audio}</a>
+              <a href="#pens" className="hover:text-primary transition-colors">{t.nav.smartPens}</a>
+              <a href="#holder" className="hover:text-primary transition-colors">{t.nav.phoneHolder}</a>
+              <a href="#mics" className="hover:text-primary transition-colors">{t.nav.microphones}</a>
+              <a href="#power" className="hover:text-primary transition-colors">{t.nav.power}</a>
+              <a href="#chargers" className="hover:text-primary transition-colors">{t.nav.chargers}</a>
+              <a href="#office" className="hover:text-primary transition-colors">{t.nav.office}</a>
+              <a href="#accessories" className="hover:text-primary transition-colors">{t.nav.accessories}</a>
               <a href="#about-remax" className="hover:text-primary transition-colors">{t.nav.aboutRemax}</a>
               <a href="#about" className="hover:text-primary transition-colors">{t.nav.whyUs}</a>
               <a href="#faq" className="hover:text-primary transition-colors">{t.nav.faq}</a>
