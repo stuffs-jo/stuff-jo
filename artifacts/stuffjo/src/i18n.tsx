@@ -446,6 +446,7 @@ export const strings = {
       aboutRemax: "About Remax",
       whyUs: "Why Us",
       faq: "FAQ",
+      contact: "Contact Us",
       switchLabel: "العربية",
     },
     hero: {
@@ -574,6 +575,16 @@ export const strings = {
         },
       ],
     },
+    contact: {
+      tag: "Get In Touch",
+      title: "Contact Us",
+      subtitle: "Have a question or ready to order? Reach us on any of these channels.",
+      instagram: "Instagram",
+      instagramHandle: "@stuffsjo",
+      whatsapp: "WhatsApp",
+      whatsappAction: "Chat with us",
+      phone: "Call Us",
+    },
     cart: {
       currency: "JOD",
       add: "Add to Cart",
@@ -603,6 +614,7 @@ export const strings = {
       aboutRemax: "عن ريماكس",
       whyUs: "لماذا نحن",
       faq: "الأسئلة الشائعة",
+      contact: "تواصل معنا",
       switchLabel: "English",
     },
     hero: {
@@ -730,6 +742,16 @@ export const strings = {
           a: "نعم. إذا لم يكن هناك ما يناسبك، تواصل معنا عبر واتساب وسنساعدك في الاستبدال أو الإرجاع بأسرع وقت.",
         },
       ],
+    },
+    contact: {
+      tag: "تواصل معنا",
+      title: "تواصل معنا",
+      subtitle: "لديك سؤال أو جاهز للطلب؟ تواصل معنا عبر أي من هذه القنوات.",
+      instagram: "إنستغرام",
+      instagramHandle: "@stuffsjo",
+      whatsapp: "واتساب",
+      whatsappAction: "تحدّث معنا",
+      phone: "اتصل بنا",
     },
     cart: {
       currency: "دينار",
