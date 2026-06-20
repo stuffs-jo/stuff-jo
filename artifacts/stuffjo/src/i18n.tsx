@@ -655,6 +655,17 @@ export const categoryItems: { key: string; name: Bi; desc: Bi }[] = [
   },
 ];
 
+export const categories: { slug: string; sectionKey: string; navKey: string; products: Product[] }[] = [
+  { slug: "audio", sectionKey: "audio", navKey: "audio", products: audioProducts },
+  { slug: "pens", sectionKey: "smartPens", navKey: "smartPens", products: smartPenProducts },
+  { slug: "holder", sectionKey: "phoneHolder", navKey: "phoneHolder", products: phoneHolderProducts },
+  { slug: "mics", sectionKey: "microphones", navKey: "microphones", products: microphoneProducts },
+  { slug: "power", sectionKey: "power", navKey: "power", products: powerbankProducts },
+  { slug: "chargers", sectionKey: "chargers", navKey: "chargers", products: chargerProducts },
+  { slug: "office", sectionKey: "office", navKey: "office", products: officeProducts },
+  { slug: "accessories", sectionKey: "accessories", navKey: "accessories", products: accessoryProducts },
+];
+
 export const strings = {
   en: {
     nav: {
@@ -682,6 +693,11 @@ export const strings = {
         "Premium smart pens, immersive Remax audio, and essential accessories. We bring you the highest quality tech, guaranteed original.",
       cta: "Shop Collection",
       tagline: "Specialists in the highest quality smart pens",
+    },
+    categoryGrid: {
+      title: "Browse Our Categories",
+      subtitle: "Explore each collection on its own dedicated page.",
+      browse: "Browse",
     },
     sections: {
       smartPens: {
@@ -862,6 +878,11 @@ export const strings = {
         "أقلام ذكية فاخرة، وصوت ريماكس الغامر، وملحقات أساسية. نوفّر لك أعلى جودة من التقنية، أصلية ومضمونة.",
       cta: "تسوّق المجموعة",
       tagline: "مختصين بأعلى جودة أقلام ذكية",
+    },
+    categoryGrid: {
+      title: "تصفّح فئاتنا",
+      subtitle: "استكشف كل مجموعة في صفحتها المخصصة.",
+      browse: "تصفّح",
     },
     sections: {
       smartPens: {
