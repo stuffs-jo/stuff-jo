@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
 import { Link } from 'wouter';
-import { CheckCircle, Instagram, X, Sparkles, Languages, ShoppingCart, Plus, Minus, Trash2, ChevronDown, MessageCircle } from 'lucide-react';
+import { CheckCircle, Instagram, X, Sparkles, Languages, ShoppingCart, Plus, Minus, Trash2, ChevronDown, MessageCircle, Menu } from 'lucide-react';
 import { useLanguage, categories, type Product } from '@/i18n';
 import { useCart, buildWhatsappUrl } from '@/cart';
 
@@ -436,12 +436,30 @@ export function CartDrawer() {
 export function Header() {
   const { t } = useLanguage();
   const base = import.meta.env.BASE_URL;
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const nav = t.nav as Record<string, string>;
+  const catLinks = categories.map((c) => ({ label: nav[c.navKey], slug: c.slug }));
+  const sectionLinks = [
+    { label: t.nav.faq, href: `${base}#faq` },
+    { label: t.nav.aboutRemax, href: `${base}#about-remax` },
+    { label: t.nav.whyUs, href: `${base}#about` },
+    { label: t.nav.contact, href: `${base}#contact` },
+  ];
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
   return (
     <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         <div className="flex items-center gap-8">
           <Link href="/" aria-label={t.nav.home} className="shrink-0">
-            <img src={`${base}stuff-logo.png`} alt="Stuff.Jo" className="h-12 object-contain transition-transform hover:scale-105" />
+            <img src={`${base}stuff-logo.png`} alt="Stuff.Jo" className="h-10 md:h-12 object-contain transition-transform hover:scale-105" />
           </Link>
           <div className="hidden md:flex items-center gap-8 text-sm font-medium">
             <CategoryMenu />
@@ -451,11 +469,71 @@ export function Header() {
             <a href={`${base}#contact`} className="hover:text-primary transition-colors">{t.nav.contact}</a>
           </div>
         </div>
-        <div className="flex items-center gap-3">
-          <LangToggle />
+        <div className="flex items-center gap-2 md:gap-3">
+          <LangToggle className="hidden sm:flex" />
           <CartButton />
+          <button
+            onClick={() => setMobileOpen((o) => !o)}
+            aria-label={mobileOpen ? t.product.close : t.nav.shopByCategory}
+            aria-expanded={mobileOpen}
+            className="md:hidden flex items-center justify-center w-11 h-11 rounded-full border border-gray-200 hover:border-primary hover:text-primary transition-colors"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
       </div>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileOpen(false)}
+              className="md:hidden fixed inset-0 top-20 bg-black/40 backdrop-blur-sm z-40"
+            />
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="md:hidden absolute top-full left-0 right-0 bg-white border-b border-gray-100 shadow-xl z-50 max-h-[calc(100vh-5rem)] overflow-y-auto"
+            >
+              <div className="px-6 py-6">
+                <p className="text-xs font-bold text-primary uppercase tracking-wider mb-3">{t.nav.shopByCategory}</p>
+                <div className="grid grid-cols-2 gap-2 mb-6">
+                  {catLinks.map((c) => (
+                    <Link
+                      key={c.slug}
+                      href={`/category/${c.slug}`}
+                      onClick={() => setMobileOpen(false)}
+                      className="rounded-xl bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-primary transition-colors"
+                    >
+                      {c.label}
+                    </Link>
+                  ))}
+                </div>
+                <div className="flex flex-col border-t border-gray-100 pt-4">
+                  {sectionLinks.map((s) => (
+                    <a
+                      key={s.href}
+                      href={s.href}
+                      onClick={() => setMobileOpen(false)}
+                      className="py-3 text-base font-medium text-gray-700 hover:text-primary transition-colors"
+                    >
+                      {s.label}
+                    </a>
+                  ))}
+                </div>
+                <div className="sm:hidden pt-4 border-t border-gray-100 mt-2">
+                  <LangToggle className="w-full justify-center" />
+                </div>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }
