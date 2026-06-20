@@ -84,3 +84,93 @@ id = "4wN1Jf0u0F_pRpyMI4qRr"
 uri = "file://artifacts/stuffjo/public/products/powerbank-3.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "3y_oTUizOokIwLOOfFG6L"
+uri = "file://artifacts/stuffjo/public/products/holder-1.png"
+type = "image"
+title = "car phone mount"
+
+[[generated]]
+id = "mVjUhy4mG6OqWyAjN0KA_"
+uri = "file://artifacts/stuffjo/public/products/holder-2.png"
+type = "image"
+title = "desk phone stand"
+
+[[generated]]
+id = "uGtVqM2_1iomk2hHIGhwo"
+uri = "file://artifacts/stuffjo/public/products/holder-3.png"
+type = "image"
+title = "gooseneck phone holder"
+
+[[generated]]
+id = "VUHX6DeANx4GNKcZPGFKe"
+uri = "file://artifacts/stuffjo/public/products/mic-1.png"
+type = "image"
+title = "lavalier mic"
+
+[[generated]]
+id = "5Hq578T7vnF6mAGjWPnv2"
+uri = "file://artifacts/stuffjo/public/products/mic-2.png"
+type = "image"
+title = "usb condenser mic"
+
+[[generated]]
+id = "845fGuuIEidxgjSbXqfnx"
+uri = "file://artifacts/stuffjo/public/products/mic-3.png"
+type = "image"
+title = "wireless dual mic"
+
+[[generated]]
+id = "wchkVN7qX7gXYtzCqvV_z"
+uri = "file://artifacts/stuffjo/public/products/charger-1.png"
+type = "image"
+title = "usb-c wall charger"
+
+[[generated]]
+id = "6sqWuGdow3mq_tv5OkuzB"
+uri = "file://artifacts/stuffjo/public/products/charger-2.png"
+type = "image"
+title = "3 in 1 wireless charger"
+
+[[generated]]
+id = "TPYJVR1iMLsKyVV-aPvXU"
+uri = "file://artifacts/stuffjo/public/products/charger-3.png"
+type = "image"
+title = "gan 65w charger"
+
+[[generated]]
+id = "je6PWEwIVqGucNR6yBrGQ"
+uri = "file://artifacts/stuffjo/public/products/office-1.png"
+type = "image"
+title = "laptop stand"
+
+[[generated]]
+id = "TZ8Ilu0vgjanB0fKAxzun"
+uri = "file://artifacts/stuffjo/public/products/office-2.png"
+type = "image"
+title = "desk organizer"
+
+[[generated]]
+id = "TD74de47uijLTShREnwSt"
+uri = "file://artifacts/stuffjo/public/products/office-3.png"
+type = "image"
+title = "led desk lamp"
+
+[[generated]]
+id = "sQg08KZeDREUYA6vtAjvd"
+uri = "file://artifacts/stuffjo/public/products/acc-1.png"
+type = "image"
+title = "usb-c cable"
+
+[[generated]]
+id = "NkkR5A2duJ65r65TXHgkO"
+uri = "file://artifacts/stuffjo/public/products/acc-2.png"
+type = "image"
+title = "phone grip ring"
+
+[[generated]]
+id = "SD1MVeVlEsDM45JEAAPYp"
+uri = "file://artifacts/stuffjo/public/products/acc-3.png"
+type = "image"
+title = "cable clips"

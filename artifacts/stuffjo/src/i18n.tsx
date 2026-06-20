@@ -198,140 +198,346 @@ export const audioProducts: Product[] = [
   },
 ];
 
-export const mouseProducts: Product[] = [
+export const phoneHolderProducts: Product[] = [
   {
-    name: "Strike Wireless Mouse",
+    name: "Magnetic Car Mount",
+    price: 8,
+    category: { en: "Car Phone Holder", ar: "حامل هاتف للسيارة" },
+    desc: {
+      en: "Strong magnetic grip for safe hands-free driving.",
+      ar: "تثبيت مغناطيسي قوي لقيادة آمنة دون استخدام اليدين.",
+    },
+    img: `${import.meta.env.BASE_URL}products/holder-1.png`,
+    features: [
+      { en: "Strong N52 magnets", ar: "مغناطيس N52 قوي" },
+      { en: "360° rotation", ar: "دوران 360°" },
+      { en: "Vent & dashboard mount", ar: "تثبيت على الفتحة ولوحة القيادة" },
+      { en: "One-hand operation", ar: "تشغيل بيد واحدة" },
+    ],
+    specs: [
+      { label: { en: "Mount", ar: "التثبيت" }, value: { en: "Magnetic", ar: "مغناطيسي" } },
+      { label: { en: "Rotation", ar: "الدوران" }, value: { en: "360°", ar: "360°" } },
+      { label: { en: "Fit", ar: "التوافق" }, value: { en: "All phones", ar: "كل الهواتف" } },
+      warranty,
+    ],
+  },
+  {
+    name: "Desk Phone Stand",
+    price: 6,
+    category: { en: "Adjustable Desk Stand", ar: "حامل مكتبي قابل للتعديل" },
+    desc: {
+      en: "Aluminum stand with adjustable viewing angle.",
+      ar: "حامل ألمنيوم بزاوية مشاهدة قابلة للتعديل.",
+    },
+    img: `${import.meta.env.BASE_URL}products/holder-2.png`,
+    features: [
+      { en: "Anodized aluminum body", ar: "هيكل ألمنيوم مؤكسد" },
+      { en: "Adjustable angle", ar: "زاوية قابلة للتعديل" },
+      { en: "Anti-slip pads", ar: "وسائد مانعة للانزلاق" },
+      { en: "Foldable & portable", ar: "قابل للطي ومحمول" },
+    ],
+    specs: [
+      { label: { en: "Material", ar: "المادة" }, value: { en: "Aluminum", ar: "ألمنيوم" } },
+      { label: { en: "Angle", ar: "الزاوية" }, value: { en: "Adjustable", ar: "قابلة للتعديل" } },
+      { label: { en: "Fit", ar: "التوافق" }, value: { en: "Phones & tablets", ar: "هواتف وأجهزة لوحية" } },
+      warranty,
+    ],
+  },
+  {
+    name: "Gooseneck Bed Holder",
     price: 10,
-    category: { en: "Wireless Laser Mouse", ar: "ماوس ليزر لاسلكي" },
+    category: { en: "Flexible Phone Holder", ar: "حامل هاتف مرن" },
     desc: {
-      en: "High-precision laser tracking with RGB glow.",
-      ar: "تتبع ليزري عالي الدقة مع إضاءة RGB.",
+      en: "Flexible long-arm clamp for bed and desk.",
+      ar: "ذراع مرن طويل مع مشبك للسرير والمكتب.",
     },
-    img: `${import.meta.env.BASE_URL}products/mouse-1.png`,
+    img: `${import.meta.env.BASE_URL}products/holder-3.png`,
     features: [
-      { en: "Up to 4800 DPI laser", ar: "ليزر حتى 4800 نقطة لكل بوصة" },
-      { en: "RGB lighting", ar: "إضاءة RGB" },
-      { en: "Ergonomic grip", ar: "قبضة مريحة" },
-      { en: "2.4G wireless", ar: "لاسلكي 2.4G" },
+      { en: "Flexible gooseneck arm", ar: "ذراع مرن قابل للثني" },
+      { en: "Sturdy clamp base", ar: "قاعدة مشبك متينة" },
+      { en: "360° adjustable", ar: "قابل للتعديل 360°" },
+      { en: "Secure phone grip", ar: "تثبيت آمن للهاتف" },
     ],
     specs: [
-      { label: { en: "Sensor", ar: "المستشعر" }, value: { en: "Laser", ar: "ليزر" } },
-      { label: { en: "DPI", ar: "الدقة" }, value: { en: "Up to 4800", ar: "حتى 4800" } },
-      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "2.4G Wireless", ar: "لاسلكي 2.4G" } },
-      { label: { en: "Buttons", ar: "الأزرار" }, value: { en: "7", ar: "7" } },
-    ],
-  },
-  {
-    name: "Glide Slim Mouse",
-    price: 9,
-    category: { en: "Wireless Laser Mouse", ar: "ماوس ليزر لاسلكي" },
-    desc: {
-      en: "Slim, silent clicks, all-day comfort.",
-      ar: "نحيف، نقرات صامتة، راحة طوال اليوم.",
-    },
-    img: `${import.meta.env.BASE_URL}products/mouse-2.png`,
-    features: [
-      { en: "Silent click switches", ar: "مفاتيح نقر صامتة" },
-      { en: "Slim ergonomic shape", ar: "شكل نحيف مريح" },
-      { en: "Precision laser sensor", ar: "مستشعر ليزر دقيق" },
-      { en: "Dual-mode wireless", ar: "لاسلكي مزدوج الوضع" },
-    ],
-    specs: [
-      { label: { en: "Sensor", ar: "المستشعر" }, value: { en: "Laser", ar: "ليزر" } },
-      { label: { en: "DPI", ar: "الدقة" }, value: { en: "Up to 2400", ar: "حتى 2400" } },
-      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "BT + 2.4G", ar: "بلوتوث + 2.4G" } },
-      { label: { en: "Battery", ar: "البطارية" }, value: { en: "Up to 6 months", ar: "حتى 6 أشهر" } },
-    ],
-  },
-  {
-    name: "Pocket Travel Mouse",
-    price: 7,
-    category: { en: "Wireless Laser Mouse", ar: "ماوس ليزر لاسلكي" },
-    desc: {
-      en: "Compact travel mouse with crisp tracking.",
-      ar: "ماوس سفر مدمج بتتبع دقيق.",
-    },
-    img: `${import.meta.env.BASE_URL}products/mouse-3.png`,
-    features: [
-      { en: "Compact travel size", ar: "حجم سفر مدمج" },
-      { en: "Precise laser tracking", ar: "تتبع ليزري دقيق" },
-      { en: "LED status strip", ar: "شريط حالة LED" },
-      { en: "Plug-and-play", ar: "وصّل وشغّل" },
-    ],
-    specs: [
-      { label: { en: "Sensor", ar: "المستشعر" }, value: { en: "Laser", ar: "ليزر" } },
-      { label: { en: "DPI", ar: "الدقة" }, value: { en: "Up to 1600", ar: "حتى 1600" } },
-      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "2.4G Wireless", ar: "لاسلكي 2.4G" } },
-      { label: { en: "Weight", ar: "الوزن" }, value: { en: "65g", ar: "65 غرام" } },
+      { label: { en: "Arm", ar: "الذراع" }, value: { en: "Flexible", ar: "مرن" } },
+      { label: { en: "Mount", ar: "التثبيت" }, value: { en: "Clamp", ar: "مشبك" } },
+      { label: { en: "Fit", ar: "التوافق" }, value: { en: "All phones", ar: "كل الهواتف" } },
+      warranty,
     ],
   },
 ];
 
-export const airpodsProducts: Product[] = [
+export const microphoneProducts: Product[] = [
   {
-    name: "Wave-i (TWS-10i)",
-    price: 22,
-    category: { en: "True Wireless Earbuds", ar: "سماعات أذن لاسلكية بالكامل" },
+    name: "Lavalier Clip Mic",
+    price: 12,
+    category: { en: "Clip-on Lapel Microphone", ar: "ميكروفون لاصق للياقة" },
     desc: {
-      en: "Bluetooth 5.1, 10m range, 13mm drivers.",
-      ar: "بلوتوث 5.1، مدى 10 أمتار، محركات 13 ملم.",
+      en: "Crisp clip-on mic for clear recordings on the go.",
+      ar: "ميكروفون لاصق نقي لتسجيلات واضحة أثناء التنقل.",
     },
-    img: `${import.meta.env.BASE_URL}products/wave-i.jpg`,
-    specImg: `${import.meta.env.BASE_URL}products/wave-i-detail.jpg`,
+    img: `${import.meta.env.BASE_URL}products/mic-1.png`,
     features: [
-      { en: "13mm dynamic drivers", ar: "محركات ديناميكية 13 ملم" },
-      { en: "10m wireless range", ar: "مدى لاسلكي 10 أمتار" },
-      { en: "Touch controls", ar: "تحكم باللمس" },
-      { en: "Compact charging case", ar: "علبة شحن مدمجة" },
+      { en: "Omnidirectional capsule", ar: "كبسولة متعددة الاتجاهات" },
+      { en: "Noise-reducing foam", ar: "إسفنج مقلل للضوضاء" },
+      { en: "Long tangle-free cable", ar: "كابل طويل بدون تشابك" },
+      { en: "Plug-and-play", ar: "وصّل وشغّل" },
     ],
     specs: [
-      { label: { en: "Type", ar: "النوع" }, value: { en: "True Wireless", ar: "لاسلكي بالكامل" } },
-      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.1", ar: "بلوتوث 5.1" } },
-      { label: { en: "Range", ar: "المدى" }, value: { en: "Up to 10m", ar: "حتى 10 أمتار" } },
+      { label: { en: "Type", ar: "النوع" }, value: { en: "Lavalier", ar: "لاصق" } },
+      { label: { en: "Pattern", ar: "النمط" }, value: { en: "Omnidirectional", ar: "متعدد الاتجاهات" } },
+      { label: { en: "Connector", ar: "الموصل" }, value: { en: "3.5mm / USB-C", ar: "3.5 ملم / USB-C" } },
       warranty,
     ],
   },
   {
-    name: "Air Buds Pro",
+    name: "USB Condenser Mic",
     price: 30,
-    category: { en: "True Wireless Earbuds", ar: "سماعات أذن لاسلكية بالكامل" },
+    category: { en: "Desktop Studio Microphone", ar: "ميكروفون استوديو مكتبي" },
     desc: {
-      en: "Crisp audio, snug fit, wireless charging case.",
-      ar: "صوت نقي، تثبيت مريح، علبة شحن لاسلكية.",
+      en: "Studio-grade USB mic with desktop stand.",
+      ar: "ميكروفون USB بجودة استوديو مع حامل مكتبي.",
     },
-    img: `${import.meta.env.BASE_URL}products/airpods-1.png`,
+    img: `${import.meta.env.BASE_URL}products/mic-2.png`,
     features: [
-      { en: "Active noise isolation", ar: "عزل ضوضاء نشط" },
-      { en: "Wireless charging case", ar: "علبة شحن لاسلكية" },
-      { en: "Touch controls", ar: "تحكم باللمس" },
-      { en: "Up to 24h with case", ar: "حتى 24 ساعة مع العلبة" },
+      { en: "Cardioid condenser capsule", ar: "كبسولة مكثف كارديويد" },
+      { en: "Plug-and-play USB", ar: "USB وصّل وشغّل" },
+      { en: "Sturdy tripod stand", ar: "حامل ثلاثي متين" },
+      { en: "Clear vocal pickup", ar: "التقاط صوت نقي" },
     ],
     specs: [
-      { label: { en: "Type", ar: "النوع" }, value: { en: "True Wireless", ar: "لاسلكي بالكامل" } },
-      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.3", ar: "بلوتوث 5.3" } },
-      { label: { en: "Battery", ar: "البطارية" }, value: { en: "Up to 24h", ar: "حتى 24 ساعة" } },
+      { label: { en: "Type", ar: "النوع" }, value: { en: "Condenser", ar: "مكثف" } },
+      { label: { en: "Pattern", ar: "النمط" }, value: { en: "Cardioid", ar: "كارديويد" } },
+      { label: { en: "Connector", ar: "الموصل" }, value: { en: "USB", ar: "USB" } },
       warranty,
     ],
   },
   {
-    name: "Air Buds Lite",
-    price: 16,
-    category: { en: "True Wireless Earbuds", ar: "سماعات أذن لاسلكية بالكامل" },
+    name: "Wireless Dual Mic",
+    price: 25,
+    category: { en: "Wireless Microphone System", ar: "نظام ميكروفون لاسلكي" },
     desc: {
-      en: "Lightweight stem buds with all-day battery.",
-      ar: "سماعات خفيفة بتصميم ساق وبطارية طوال اليوم.",
+      en: "Two clip transmitters with one plug-in receiver.",
+      ar: "جهازا إرسال لاصقان مع مستقبل واحد.",
     },
-    img: `${import.meta.env.BASE_URL}products/airpods-2.png`,
+    img: `${import.meta.env.BASE_URL}products/mic-3.png`,
     features: [
-      { en: "Lightweight stem design", ar: "تصميم ساق خفيف" },
-      { en: "Clear call mic", ar: "ميكروفون مكالمات نقي" },
-      { en: "Fast USB-C charge", ar: "شحن سريع USB-C" },
-      { en: "Auto ear detection", ar: "كشف تلقائي للأذن" },
+      { en: "Dual wireless transmitters", ar: "جهازا إرسال لاسلكيان" },
+      { en: "Plug-in receiver", ar: "مستقبل قابل للتوصيل" },
+      { en: "Noise cancellation", ar: "إلغاء الضوضاء" },
+      { en: "All-day battery", ar: "بطارية طوال اليوم" },
     ],
     specs: [
-      { label: { en: "Type", ar: "النوع" }, value: { en: "True Wireless", ar: "لاسلكي بالكامل" } },
-      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.1", ar: "بلوتوث 5.1" } },
-      { label: { en: "Battery", ar: "البطارية" }, value: { en: "Up to 20h", ar: "حتى 20 ساعة" } },
+      { label: { en: "Type", ar: "النوع" }, value: { en: "Wireless", ar: "لاسلكي" } },
+      { label: { en: "Channels", ar: "القنوات" }, value: { en: "Dual", ar: "مزدوج" } },
+      { label: { en: "Connector", ar: "الموصل" }, value: { en: "USB-C / Lightning", ar: "USB-C / لايتنينغ" } },
+      warranty,
+    ],
+  },
+];
+
+export const chargerProducts: Product[] = [
+  {
+    name: "20W USB-C Charger",
+    price: 10,
+    category: { en: "Fast Wall Charger", ar: "شاحن حائط سريع" },
+    desc: {
+      en: "Compact 20W fast charge for phones and tablets.",
+      ar: "شحن سريع مدمج 20 واط للهواتف والأجهزة اللوحية.",
+    },
+    img: `${import.meta.env.BASE_URL}products/charger-1.png`,
+    features: [
+      { en: "20W Power Delivery", ar: "20 واط Power Delivery" },
+      { en: "Compact travel size", ar: "حجم سفر مدمج" },
+      { en: "Overcurrent protection", ar: "حماية من التيار الزائد" },
+      { en: "USB-C output", ar: "مخرج USB-C" },
+    ],
+    specs: [
+      { label: { en: "Output", ar: "المخرج" }, value: { en: "20W", ar: "20 واط" } },
+      { label: { en: "Port", ar: "المنفذ" }, value: { en: "USB-C", ar: "USB-C" } },
+      { label: { en: "Protocol", ar: "البروتوكول" }, value: { en: "PD / QC", ar: "PD / QC" } },
+      warranty,
+    ],
+  },
+  {
+    name: "3-in-1 Wireless Charger",
+    price: 22,
+    category: { en: "Wireless Charging Station", ar: "محطة شحن لاسلكية" },
+    desc: {
+      en: "Charge phone, watch and earbuds together.",
+      ar: "اشحن الهاتف والساعة والسماعات معاً.",
+    },
+    img: `${import.meta.env.BASE_URL}products/charger-2.png`,
+    features: [
+      { en: "Three devices at once", ar: "ثلاثة أجهزة دفعة واحدة" },
+      { en: "Fast wireless charging", ar: "شحن لاسلكي سريع" },
+      { en: "Foreign object detection", ar: "كشف الأجسام الغريبة" },
+      { en: "Compact desktop design", ar: "تصميم مكتبي مدمج" },
+    ],
+    specs: [
+      { label: { en: "Devices", ar: "الأجهزة" }, value: { en: "3", ar: "3" } },
+      { label: { en: "Type", ar: "النوع" }, value: { en: "Wireless", ar: "لاسلكي" } },
+      { label: { en: "Output", ar: "المخرج" }, value: { en: "Up to 15W", ar: "حتى 15 واط" } },
+      warranty,
+    ],
+  },
+  {
+    name: "GaN 65W Charger",
+    price: 28,
+    category: { en: "Multi-Port GaN Charger", ar: "شاحن GaN متعدد المنافذ" },
+    desc: {
+      en: "Power a laptop and phones from one compact brick.",
+      ar: "اشحن لابتوب وهواتف من قطعة واحدة مدمجة.",
+    },
+    img: `${import.meta.env.BASE_URL}products/charger-3.png`,
+    features: [
+      { en: "65W GaN technology", ar: "تقنية GaN 65 واط" },
+      { en: "Multiple ports", ar: "منافذ متعددة" },
+      { en: "Charges laptops", ar: "يشحن أجهزة اللابتوب" },
+      { en: "Compact & cool-running", ar: "مدمج وبارد التشغيل" },
+    ],
+    specs: [
+      { label: { en: "Output", ar: "المخرج" }, value: { en: "65W", ar: "65 واط" } },
+      { label: { en: "Ports", ar: "المنافذ" }, value: { en: "USB-C + USB-A", ar: "USB-C + USB-A" } },
+      { label: { en: "Tech", ar: "التقنية" }, value: { en: "GaN", ar: "GaN" } },
+      warranty,
+    ],
+  },
+];
+
+export const officeProducts: Product[] = [
+  {
+    name: "Aluminum Laptop Stand",
+    price: 18,
+    category: { en: "Ergonomic Laptop Riser", ar: "حامل لابتوب مريح" },
+    desc: {
+      en: "Raise your laptop to eye level for better posture.",
+      ar: "ارفع لابتوبك لمستوى النظر لجلسة صحية أفضل.",
+    },
+    img: `${import.meta.env.BASE_URL}products/office-1.png`,
+    features: [
+      { en: "Sturdy aluminum build", ar: "هيكل ألمنيوم متين" },
+      { en: "Ventilated cooling design", ar: "تصميم تهوية للتبريد" },
+      { en: "Foldable & portable", ar: "قابل للطي ومحمول" },
+      { en: "Anti-slip silicone", ar: "سيليكون مانع للانزلاق" },
+    ],
+    specs: [
+      { label: { en: "Material", ar: "المادة" }, value: { en: "Aluminum", ar: "ألمنيوم" } },
+      { label: { en: "Fit", ar: "التوافق" }, value: { en: "Up to 17\"", ar: "حتى 17 بوصة" } },
+      { label: { en: "Foldable", ar: "قابل للطي" }, value: { en: "Yes", ar: "نعم" } },
+      warranty,
+    ],
+  },
+  {
+    name: "Desk Organizer",
+    price: 9,
+    category: { en: "Desktop Storage Caddy", ar: "منظم مكتبي" },
+    desc: {
+      en: "Keep pens, notes and tools neatly in reach.",
+      ar: "نظّم الأقلام والملاحظات والأدوات في متناول يدك.",
+    },
+    img: `${import.meta.env.BASE_URL}products/office-2.png`,
+    features: [
+      { en: "Multiple compartments", ar: "أقسام متعددة" },
+      { en: "Durable matte finish", ar: "تشطيب مطفي متين" },
+      { en: "Compact footprint", ar: "مساحة صغيرة" },
+      { en: "Stable weighted base", ar: "قاعدة ثابتة موزونة" },
+    ],
+    specs: [
+      { label: { en: "Material", ar: "المادة" }, value: { en: "Metal mesh", ar: "شبك معدني" } },
+      { label: { en: "Compartments", ar: "الأقسام" }, value: { en: "Multiple", ar: "متعددة" } },
+      { label: { en: "Use", ar: "الاستخدام" }, value: { en: "Desk", ar: "مكتب" } },
+      warranty,
+    ],
+  },
+  {
+    name: "LED Desk Lamp",
+    price: 15,
+    category: { en: "Adjustable Desk Lamp", ar: "مصباح مكتبي قابل للتعديل" },
+    desc: {
+      en: "Eye-friendly light with adjustable brightness.",
+      ar: "إضاءة مريحة للعين مع سطوع قابل للتعديل.",
+    },
+    img: `${import.meta.env.BASE_URL}products/office-3.png`,
+    features: [
+      { en: "Adjustable brightness", ar: "سطوع قابل للتعديل" },
+      { en: "Flicker-free light", ar: "إضاءة بدون وميض" },
+      { en: "USB powered", ar: "يعمل بمنفذ USB" },
+      { en: "Slim modern arm", ar: "ذراع نحيف عصري" },
+    ],
+    specs: [
+      { label: { en: "Light", ar: "الإضاءة" }, value: { en: "LED", ar: "LED" } },
+      { label: { en: "Brightness", ar: "السطوع" }, value: { en: "Adjustable", ar: "قابل للتعديل" } },
+      { label: { en: "Power", ar: "الطاقة" }, value: { en: "USB", ar: "USB" } },
+      warranty,
+    ],
+  },
+];
+
+export const accessoryProducts: Product[] = [
+  {
+    name: "Braided USB-C Cable",
+    price: 5,
+    category: { en: "Fast Charging Cable", ar: "كابل شحن سريع" },
+    desc: {
+      en: "Durable braided cable for fast charge and sync.",
+      ar: "كابل مضفّر متين للشحن السريع والمزامنة.",
+    },
+    img: `${import.meta.env.BASE_URL}products/acc-1.png`,
+    features: [
+      { en: "Tangle-free nylon braid", ar: "ضفيرة نايلون بدون تشابك" },
+      { en: "Fast charge support", ar: "دعم الشحن السريع" },
+      { en: "Reinforced connectors", ar: "موصلات معزّزة" },
+      { en: "High-speed data sync", ar: "مزامنة بيانات سريعة" },
+    ],
+    specs: [
+      { label: { en: "Connector", ar: "الموصل" }, value: { en: "USB-C", ar: "USB-C" } },
+      { label: { en: "Length", ar: "الطول" }, value: { en: "1.2m", ar: "1.2 متر" } },
+      { label: { en: "Build", ar: "التصنيع" }, value: { en: "Braided", ar: "مضفّر" } },
+      warranty,
+    ],
+  },
+  {
+    name: "Phone Grip Ring",
+    price: 4,
+    category: { en: "Phone Ring Holder", ar: "حلقة مسك للهاتف" },
+    desc: {
+      en: "Secure grip and kickstand in one slim ring.",
+      ar: "مسك آمن وحامل في حلقة نحيفة واحدة.",
+    },
+    img: `${import.meta.env.BASE_URL}products/acc-2.png`,
+    features: [
+      { en: "360° rotating ring", ar: "حلقة دوارة 360°" },
+      { en: "Built-in kickstand", ar: "حامل مدمج" },
+      { en: "Strong adhesive base", ar: "قاعدة لاصقة قوية" },
+      { en: "Slim low-profile design", ar: "تصميم نحيف منخفض" },
+    ],
+    specs: [
+      { label: { en: "Rotation", ar: "الدوران" }, value: { en: "360°", ar: "360°" } },
+      { label: { en: "Stand", ar: "الحامل" }, value: { en: "Yes", ar: "نعم" } },
+      { label: { en: "Mount", ar: "التثبيت" }, value: { en: "Adhesive", ar: "لاصق" } },
+      warranty,
+    ],
+  },
+  {
+    name: "Cable Organizer Clips",
+    price: 3,
+    category: { en: "Cable Management Clips", ar: "مشابك تنظيم الكابلات" },
+    desc: {
+      en: "Keep desk cables tidy and within reach.",
+      ar: "حافظ على كابلات مكتبك مرتبة وفي متناول اليد.",
+    },
+    img: `${import.meta.env.BASE_URL}products/acc-3.png`,
+    features: [
+      { en: "Adhesive mounting", ar: "تثبيت لاصق" },
+      { en: "Multiple cable slots", ar: "فتحات كابلات متعددة" },
+      { en: "Reusable design", ar: "تصميم قابل لإعادة الاستخدام" },
+      { en: "Set of several clips", ar: "مجموعة من عدة مشابك" },
+    ],
+    specs: [
+      { label: { en: "Mount", ar: "التثبيت" }, value: { en: "Adhesive", ar: "لاصق" } },
+      { label: { en: "Slots", ar: "الفتحات" }, value: { en: "Multiple", ar: "متعددة" } },
+      { label: { en: "Use", ar: "الاستخدام" }, value: { en: "Desk & home", ar: "المكتب والمنزل" } },
       warranty,
     ],
   },
@@ -408,29 +614,44 @@ export const powerbankProducts: Product[] = [
 
 export const categoryItems: { key: string; name: Bi; desc: Bi }[] = [
   {
-    key: "pens",
-    name: { en: "Smart Pens", ar: "الأقلام الذكية" },
-    desc: { en: "Highest-quality stylus for iPad & tablets", ar: "أقلام عالية الجودة للآيباد والأجهزة اللوحية" },
-  },
-  {
     key: "audio",
     name: { en: "Remax Audio", ar: "صوتيات ريماكس" },
     desc: { en: "Original headphones & speakers", ar: "سماعات ومكبرات صوت أصلية" },
   },
   {
-    key: "mice",
-    name: { en: "Laser Mice", ar: "ماوسات الليزر" },
-    desc: { en: "Precision wireless laser mice", ar: "ماوسات ليزر لاسلكية دقيقة" },
+    key: "pens",
+    name: { en: "Smart Pencil", ar: "القلم الذكي" },
+    desc: { en: "Highest-quality stylus for iPad & tablets", ar: "أقلام عالية الجودة للآيباد والأجهزة اللوحية" },
   },
   {
-    key: "airpods",
-    name: { en: "AirPods & Earbuds", ar: "سماعات الأذن" },
-    desc: { en: "True wireless sound, all day", ar: "صوت لاسلكي طوال اليوم" },
+    key: "holder",
+    name: { en: "Phone Holders", ar: "حوامل الهاتف" },
+    desc: { en: "Mounts & stands for car and desk", ar: "حوامل ومثبتات للسيارة والمكتب" },
+  },
+  {
+    key: "mics",
+    name: { en: "Microphones", ar: "الميكروفونات" },
+    desc: { en: "Clip-on, desktop & wireless mics", ar: "ميكروفونات لاصقة ومكتبية ولاسلكية" },
   },
   {
     key: "power",
     name: { en: "Power Banks", ar: "بطاريات محمولة" },
     desc: { en: "Fast, reliable charging on the go", ar: "شحن سريع وموثوق أثناء التنقل" },
+  },
+  {
+    key: "chargers",
+    name: { en: "Chargers", ar: "الشواحن" },
+    desc: { en: "Wall, wireless & multi-port chargers", ar: "شواحن حائط ولاسلكية ومتعددة المنافذ" },
+  },
+  {
+    key: "office",
+    name: { en: "Office", ar: "المكتب" },
+    desc: { en: "Desk essentials for work", ar: "أساسيات المكتب للعمل" },
+  },
+  {
+    key: "accessories",
+    name: { en: "Accessories", ar: "الإكسسوارات" },
+    desc: { en: "Cables, grips & everyday add-ons", ar: "كابلات ومماسك وإضافات يومية" },
   },
 ];
 
@@ -438,11 +659,14 @@ export const strings = {
   en: {
     nav: {
       home: "Home",
-      smartPens: "Smart Pens",
       audio: "Audio",
-      mice: "Laser Mice",
-      airpods: "AirPods",
+      smartPens: "Smart Pencil",
+      phoneHolder: "Phone Holder",
+      microphones: "Microphones",
       power: "Power Banks",
+      chargers: "Chargers",
+      office: "Office",
+      accessories: "Accessories",
       aboutRemax: "About Remax",
       whyUs: "Why Us",
       faq: "FAQ",
@@ -469,28 +693,36 @@ export const strings = {
         subtitle:
           "Experience pristine sound with our curated selection of original Remax headphones and speakers. Tap any product to explore it interactively.",
       },
-      mice: {
-        title: "Laser Mice",
+      phoneHolder: {
+        title: "Phone Holders",
         subtitle:
-          "Precision wireless laser mice built for work and play. Tap a product to rotate and inspect it.",
+          "Secure mounts and stands for car, desk and bedside. Tap a product to rotate and inspect it.",
       },
-      airpods: {
-        title: "AirPods & Earbuds",
+      microphones: {
+        title: "Microphones",
         subtitle:
-          "True wireless earbuds with immersive sound and all-day battery. Tap any product to explore it interactively.",
+          "Clip-on, desktop and wireless mics for crisp, clear sound. Tap any product to explore it interactively.",
       },
       power: {
         title: "Power Banks",
         subtitle:
           "Stay charged anywhere with fast, reliable portable power. Tap a product to rotate and inspect it.",
       },
-    },
-    categories: {
-      title: "Everything You Need.",
-      subtitle:
-        "From our flagship smart pens to laser mice and true wireless earbuds, find the gear that fits your workflow.",
-      cardTitle: "Original Quality.",
-      cardSubtitle: "Every product is guaranteed genuine.",
+      chargers: {
+        title: "Chargers",
+        subtitle:
+          "Fast wall, wireless and multi-port chargers for every device. Tap a product to rotate and inspect it.",
+      },
+      office: {
+        title: "Office",
+        subtitle:
+          "Desk essentials to keep you organized and comfortable. Tap any product to explore it interactively.",
+      },
+      accessories: {
+        title: "Accessories",
+        subtitle:
+          "Cables, grips and everyday add-ons that complete your setup. Tap a product to rotate and inspect it.",
+      },
     },
     aboutRemax: {
       tag: "The Brand",
@@ -606,11 +838,14 @@ export const strings = {
   ar: {
     nav: {
       home: "الرئيسية",
-      smartPens: "الأقلام الذكية",
       audio: "الصوتيات",
-      mice: "ماوسات الليزر",
-      airpods: "سماعات الأذن",
+      smartPens: "القلم الذكي",
+      phoneHolder: "حوامل الهاتف",
+      microphones: "الميكروفونات",
       power: "البطاريات المحمولة",
+      chargers: "الشواحن",
+      office: "المكتب",
+      accessories: "الإكسسوارات",
       aboutRemax: "عن ريماكس",
       whyUs: "لماذا نحن",
       faq: "الأسئلة الشائعة",
@@ -637,28 +872,36 @@ export const strings = {
         subtitle:
           "استمتع بصوت نقي مع تشكيلتنا المختارة من سماعات ريماكس الأصلية ومكبرات الصوت. اضغط على أي منتج لاستكشافه تفاعلياً.",
       },
-      mice: {
-        title: "ماوسات الليزر",
+      phoneHolder: {
+        title: "حوامل الهاتف",
         subtitle:
-          "ماوسات ليزر لاسلكية دقيقة مصممة للعمل واللعب. اضغط على منتج لتدويره وفحصه.",
+          "حوامل ومثبتات آمنة للسيارة والمكتب وجانب السرير. اضغط على منتج لتدويره وفحصه.",
       },
-      airpods: {
-        title: "سماعات الأذن اللاسلكية",
+      microphones: {
+        title: "الميكروفونات",
         subtitle:
-          "سماعات أذن لاسلكية بالكامل بصوت غامر وبطارية طوال اليوم. اضغط على أي منتج لاستكشافه تفاعلياً.",
+          "ميكروفونات لاصقة ومكتبية ولاسلكية لصوت نقي وواضح. اضغط على أي منتج لاستكشافه تفاعلياً.",
       },
       power: {
         title: "البطاريات المحمولة",
         subtitle:
           "ابقَ مشحوناً أينما كنت بطاقة محمولة سريعة وموثوقة. اضغط على منتج لتدويره وفحصه.",
       },
-    },
-    categories: {
-      title: "كل ما تحتاجه.",
-      subtitle:
-        "من أقلامنا الذكية الرائدة إلى ماوسات الليزر وسماعات الأذن اللاسلكية، اعثر على ما يناسب أسلوب عملك.",
-      cardTitle: "جودة أصلية.",
-      cardSubtitle: "كل منتج مضمون الأصالة.",
+      chargers: {
+        title: "الشواحن",
+        subtitle:
+          "شواحن حائط سريعة ولاسلكية ومتعددة المنافذ لكل جهاز. اضغط على منتج لتدويره وفحصه.",
+      },
+      office: {
+        title: "المكتب",
+        subtitle:
+          "أساسيات المكتب لتبقى منظماً ومرتاحاً. اضغط على أي منتج لاستكشافه تفاعلياً.",
+      },
+      accessories: {
+        title: "الإكسسوارات",
+        subtitle:
+          "كابلات ومماسك وإضافات يومية تكمل أدواتك. اضغط على منتج لتدويره وفحصه.",
+      },
     },
     aboutRemax: {
       tag: "العلامة التجارية",
