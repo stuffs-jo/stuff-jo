@@ -445,6 +445,7 @@ export const strings = {
       power: "Power Banks",
       aboutRemax: "About Remax",
       whyUs: "Why Us",
+      faq: "FAQ",
       switchLabel: "العربية",
     },
     hero: {
@@ -542,6 +543,37 @@ export const strings = {
       orderViaInstagram: "Order via Instagram",
       close: "Close",
     },
+    faq: {
+      tag: "Help Center",
+      title: "Frequently Asked Questions",
+      subtitle: "Everything you need to know about ordering, authenticity, and support.",
+      items: [
+        {
+          q: "Are your products original Remax?",
+          a: "Yes. As the Official Remax Distributor in Jordan, every item we sell is 100% genuine and sourced directly from Remax — no counterfeits, ever.",
+        },
+        {
+          q: "How do I place an order?",
+          a: "Add the products you want to your cart, then tap Checkout via WhatsApp. Your order and total are sent to us on WhatsApp, and we'll confirm the details with you.",
+        },
+        {
+          q: "Do you deliver across Jordan?",
+          a: "Yes, we deliver to all governorates across Jordan. Delivery times and fees are confirmed with you on WhatsApp when you place your order.",
+        },
+        {
+          q: "What payment methods do you accept?",
+          a: "We currently arrange payment directly through WhatsApp, including cash on delivery. Just message us and we'll guide you through it.",
+        },
+        {
+          q: "Is there a warranty?",
+          a: "All products come with official Remax warranty coverage and our full support, so you're protected after every purchase.",
+        },
+        {
+          q: "Can I exchange or return a product?",
+          a: "Yes. If something isn't right, contact us on WhatsApp and we'll help you with an exchange or return as quickly as possible.",
+        },
+      ],
+    },
     cart: {
       currency: "JOD",
       add: "Add to Cart",
@@ -570,6 +602,7 @@ export const strings = {
       power: "البطاريات المحمولة",
       aboutRemax: "عن ريماكس",
       whyUs: "لماذا نحن",
+      faq: "الأسئلة الشائعة",
       switchLabel: "English",
     },
     hero: {
@@ -666,6 +699,37 @@ export const strings = {
       dragToRotate: "اسحب للتدوير",
       orderViaInstagram: "اطلب عبر إنستغرام",
       close: "إغلاق",
+    },
+    faq: {
+      tag: "مركز المساعدة",
+      title: "الأسئلة الشائعة",
+      subtitle: "كل ما تحتاج معرفته عن الطلب والأصالة والدعم.",
+      items: [
+        {
+          q: "هل منتجاتكم ريماكس أصلية؟",
+          a: "نعم. بصفتنا الموزّع الرسمي لريماكس في الأردن، كل منتج نبيعه أصلي 100% ويأتي مباشرة من ريماكس — بدون أي تقليد إطلاقاً.",
+        },
+        {
+          q: "كيف أقوم بالطلب؟",
+          a: "أضف المنتجات التي تريدها إلى السلة، ثم اضغط إتمام الطلب عبر واتساب. سيصلنا طلبك والإجمالي على واتساب وسنؤكّد التفاصيل معك.",
+        },
+        {
+          q: "هل توصلون إلى جميع مناطق الأردن؟",
+          a: "نعم، نوصل إلى جميع محافظات المملكة. يتم تأكيد أوقات ورسوم التوصيل معك عبر واتساب عند الطلب.",
+        },
+        {
+          q: "ما هي طرق الدفع المتاحة؟",
+          a: "نرتّب الدفع حالياً مباشرة عبر واتساب، بما في ذلك الدفع عند الاستلام. راسلنا وسنرشدك خلال العملية.",
+        },
+        {
+          q: "هل يوجد ضمان؟",
+          a: "جميع المنتجات تأتي بضمان ريماكس الرسمي ودعمنا الكامل، لتكون مطمئناً بعد كل عملية شراء.",
+        },
+        {
+          q: "هل يمكنني الاستبدال أو الإرجاع؟",
+          a: "نعم. إذا لم يكن هناك ما يناسبك، تواصل معنا عبر واتساب وسنساعدك في الاستبدال أو الإرجاع بأسرع وقت.",
+        },
+      ],
     },
     cart: {
       currency: "دينار",

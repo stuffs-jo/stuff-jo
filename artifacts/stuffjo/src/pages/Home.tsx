@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
-import { ShieldCheck, Mouse, Ear, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Languages, ShoppingCart, Plus, Minus, Trash2 } from 'lucide-react';
+import { ShieldCheck, Mouse, Ear, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Languages, ShoppingCart, Plus, Minus, Trash2, ChevronDown } from 'lucide-react';
 import { useLanguage, smartPenProducts, audioProducts, mouseProducts, airpodsProducts, powerbankProducts, type Product } from '@/i18n';
 import { useCart, buildWhatsappUrl } from '@/cart';
 
@@ -372,6 +372,75 @@ function CartDrawer() {
   );
 }
 
+function FaqItem({ q, a, isOpen, onToggle, idx }: { q: string; a: string; isOpen: boolean; onToggle: () => void; idx: number }) {
+  const btnId = `faq-q-${idx}`;
+  const panelId = `faq-a-${idx}`;
+  return (
+    <div className="border border-gray-200 rounded-2xl overflow-hidden bg-white">
+      <h3>
+        <button
+          id={btnId}
+          onClick={onToggle}
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          className="w-full flex items-center justify-between gap-4 p-6 ltr:text-left rtl:text-right hover:bg-gray-50 transition-colors font-bold text-base md:text-lg"
+        >
+          <span>{q}</span>
+          <ChevronDown className={`w-5 h-5 shrink-0 text-primary transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
+        </button>
+      </h3>
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            id={panelId}
+            role="region"
+            aria-labelledby={btnId}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="overflow-hidden"
+          >
+            <p className="px-6 pb-6 text-gray-600 leading-relaxed">{a}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function FaqSection() {
+  const { t } = useLanguage();
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <section id="faq" className="py-24 px-6 max-w-3xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="text-center mb-12"
+      >
+        <span className="inline-block text-sm font-bold text-primary uppercase tracking-wider mb-3">{t.faq.tag}</span>
+        <h2 className="text-4xl font-bold mb-4 font-display">{t.faq.title}</h2>
+        <p className="text-gray-600 text-lg">{t.faq.subtitle}</p>
+      </motion.div>
+      <div className="space-y-4">
+        {t.faq.items.map((item, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.05 }}
+          >
+            <FaqItem idx={i} q={item.q} a={item.a} isOpen={open === i} onToggle={() => setOpen(open === i ? null : i)} />
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   const { lang, t } = useLanguage();
   const [selected, setSelected] = useState<Product | null>(null);
@@ -391,6 +460,7 @@ export default function Home() {
             <a href="#power" className="hover:text-primary transition-colors">{t.nav.power}</a>
             <a href="#about-remax" className="hover:text-primary transition-colors">{t.nav.aboutRemax}</a>
             <a href="#about" className="hover:text-primary transition-colors">{t.nav.whyUs}</a>
+            <a href="#faq" className="hover:text-primary transition-colors">{t.nav.faq}</a>
           </div>
           <div className="flex items-center gap-3">
             <LangToggle />
@@ -652,6 +722,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* FAQ */}
+      <FaqSection />
 
       {/* Footer */}
       <footer className="bg-white pt-20 pb-10 px-6 border-t border-gray-100">
