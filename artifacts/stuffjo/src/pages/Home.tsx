@@ -526,9 +526,9 @@ export default function Home() {
             </a>
             <div className="hidden md:flex items-center gap-8 text-sm font-medium">
               <CategoryMenu />
-              <a href="#about" className="hover:text-primary transition-colors">{t.nav.whyUs}</a>
-              <a href="#about-remax" className="hover:text-primary transition-colors">{t.nav.aboutRemax}</a>
               <a href="#faq" className="hover:text-primary transition-colors">{t.nav.faq}</a>
+              <a href="#about-remax" className="hover:text-primary transition-colors">{t.nav.aboutRemax}</a>
+              <a href="#about" className="hover:text-primary transition-colors">{t.nav.whyUs}</a>
               <a href="#contact" className="hover:text-primary transition-colors">{t.nav.contact}</a>
             </div>
           </div>
