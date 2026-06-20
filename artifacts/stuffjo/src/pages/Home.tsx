@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
-import { ShieldCheck, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Languages, ShoppingCart, Plus, Minus, Trash2, ChevronDown, MessageCircle, Phone } from 'lucide-react';
+import { ShieldCheck, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Languages, ShoppingCart, Plus, Minus, Trash2, ChevronDown, MessageCircle } from 'lucide-react';
 import { useLanguage, smartPenProducts, audioProducts, phoneHolderProducts, microphoneProducts, powerbankProducts, chargerProducts, officeProducts, accessoryProducts, type Product } from '@/i18n';
 import { useCart, buildWhatsappUrl } from '@/cart';
 
@@ -526,8 +526,8 @@ export default function Home() {
             </a>
             <div className="hidden md:flex items-center gap-8 text-sm font-medium">
               <CategoryMenu />
-              <a href="#about-remax" className="hover:text-primary transition-colors">{t.nav.aboutRemax}</a>
               <a href="#about" className="hover:text-primary transition-colors">{t.nav.whyUs}</a>
+              <a href="#about-remax" className="hover:text-primary transition-colors">{t.nav.aboutRemax}</a>
               <a href="#faq" className="hover:text-primary transition-colors">{t.nav.faq}</a>
               <a href="#contact" className="hover:text-primary transition-colors">{t.nav.contact}</a>
             </div>
@@ -874,10 +874,6 @@ export default function Home() {
             <a href="https://wa.me/962798542135" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-[#25D366] text-white px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-[#25D366]/30 transition-all">
               <MessageCircle className="w-5 h-5" />
               {t.contact.whatsapp}
-            </a>
-            <a href="tel:+962798542135" className="flex items-center gap-2 bg-gray-900 text-white px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-gray-900/30 transition-all">
-              <Phone className="w-5 h-5" />
-              <span dir="ltr">+962 79 854 2135</span>
             </a>
           </div>
           
