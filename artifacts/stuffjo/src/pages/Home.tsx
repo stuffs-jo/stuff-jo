@@ -376,7 +376,7 @@ function FaqItem({ q, a, isOpen, onToggle, idx }: { q: string; a: string; isOpen
   const btnId = `faq-q-${idx}`;
   const panelId = `faq-a-${idx}`;
   return (
-    <div className="border border-gray-200 rounded-2xl overflow-hidden bg-white">
+    <div className={`rounded-2xl overflow-hidden bg-white transition-all duration-300 border ${isOpen ? "border-primary/40 shadow-xl shadow-primary/10" : "border-gray-200 shadow-sm hover:shadow-md hover:-translate-y-0.5"}`}>
       <h3>
         <button
           id={btnId}
@@ -413,7 +413,8 @@ function FaqSection() {
   const { t } = useLanguage();
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="py-24 px-6 max-w-3xl mx-auto">
+    <section id="faq" className="py-24 px-6 bg-gradient-to-b from-gray-50 to-white border-y border-gray-100">
+      <div className="max-w-3xl mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -436,6 +437,7 @@ function FaqSection() {
             <FaqItem idx={i} q={item.q} a={item.a} isOpen={open === i} onToggle={() => setOpen(open === i ? null : i)} />
           </motion.div>
         ))}
+      </div>
       </div>
     </section>
   );
