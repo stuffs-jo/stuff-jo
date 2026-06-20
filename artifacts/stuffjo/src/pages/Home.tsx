@@ -222,6 +222,74 @@ function LangToggle({ className = "" }: { className?: string }) {
   );
 }
 
+function CategoryMenu() {
+  const { t } = useLanguage();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  const categories = [
+    { label: t.nav.audio, href: "#audio" },
+    { label: t.nav.smartPens, href: "#pens" },
+    { label: t.nav.phoneHolder, href: "#holder" },
+    { label: t.nav.microphones, href: "#mics" },
+    { label: t.nav.power, href: "#power" },
+    { label: t.nav.chargers, href: "#chargers" },
+    { label: t.nav.office, href: "#office" },
+    { label: t.nav.accessories, href: "#accessories" },
+  ];
+
+  useEffect(() => {
+    function onDocClick(e: MouseEvent) {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    document.addEventListener("mousedown", onDocClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDocClick);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        className={`flex items-center gap-1.5 hover:text-primary transition-colors ${open ? "text-primary" : ""}`}
+      >
+        {t.nav.shopByCategory}
+        <ChevronDown className={`w-4 h-4 transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            transition={{ duration: 0.16, ease: "easeOut" }}
+            className="absolute start-0 top-full mt-3 w-56 bg-white border border-gray-100 rounded-2xl shadow-xl py-2 z-50"
+          >
+            {categories.map((c) => (
+              <a
+                key={c.href}
+                href={c.href}
+                onClick={() => setOpen(false)}
+                className="block px-5 py-2.5 text-sm text-gray-700 hover:text-primary hover:bg-orange-50 transition-colors"
+              >
+                {c.label}
+              </a>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 function CartButton() {
   const { t } = useLanguage();
   const { count, open } = useCart();
@@ -457,14 +525,7 @@ export default function Home() {
               <img src={`${import.meta.env.BASE_URL}stuff-logo.png`} alt="Stuff.Jo" className="h-12 object-contain transition-transform hover:scale-105" />
             </a>
             <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-              <a href="#audio" className="hover:text-primary transition-colors">{t.nav.audio}</a>
-              <a href="#pens" className="hover:text-primary transition-colors">{t.nav.smartPens}</a>
-              <a href="#holder" className="hover:text-primary transition-colors">{t.nav.phoneHolder}</a>
-              <a href="#mics" className="hover:text-primary transition-colors">{t.nav.microphones}</a>
-              <a href="#power" className="hover:text-primary transition-colors">{t.nav.power}</a>
-              <a href="#chargers" className="hover:text-primary transition-colors">{t.nav.chargers}</a>
-              <a href="#office" className="hover:text-primary transition-colors">{t.nav.office}</a>
-              <a href="#accessories" className="hover:text-primary transition-colors">{t.nav.accessories}</a>
+              <CategoryMenu />
               <a href="#about-remax" className="hover:text-primary transition-colors">{t.nav.aboutRemax}</a>
               <a href="#about" className="hover:text-primary transition-colors">{t.nav.whyUs}</a>
               <a href="#faq" className="hover:text-primary transition-colors">{t.nav.faq}</a>

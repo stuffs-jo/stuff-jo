@@ -659,6 +659,7 @@ export const strings = {
   en: {
     nav: {
       home: "Home",
+      shopByCategory: "Shop By Category",
       audio: "Audio",
       smartPens: "Smart Pencil",
       phoneHolder: "Phone Holder",
@@ -838,6 +839,7 @@ export const strings = {
   ar: {
     nav: {
       home: "الرئيسية",
+      shopByCategory: "تسوّق حسب الفئة",
       audio: "الصوتيات",
       smartPens: "القلم الذكي",
       phoneHolder: "حوامل الهاتف",
