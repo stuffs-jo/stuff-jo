@@ -450,9 +450,10 @@ export default function Home() {
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <img src={`${import.meta.env.BASE_URL}stuff-logo.png`} alt="Stuff.Jo" className="h-8 object-contain" />
+          <a href="#home" aria-label={t.nav.home} className="shrink-0">
+            <img src={`${import.meta.env.BASE_URL}stuff-logo.png`} alt="Stuff.Jo" className="h-8 object-contain transition-transform hover:scale-105" />
+          </a>
           <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-            <a href="#home" className="hover:text-primary transition-colors">{t.nav.home}</a>
             <a href="#pens" className="hover:text-primary transition-colors">{t.nav.smartPens}</a>
             <a href="#audio" className="hover:text-primary transition-colors">{t.nav.audio}</a>
             <a href="#mice" className="hover:text-primary transition-colors">{t.nav.mice}</a>
