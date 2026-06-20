@@ -640,76 +640,6 @@ export default function Home() {
       {/* FAQ */}
       <FaqSection />
 
-      {/* Contact Us */}
-      <section id="contact" className="py-24 px-6 max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <span className="inline-block text-sm font-bold text-primary uppercase tracking-wider mb-3">{t.contact.tag}</span>
-          <h2 className="text-4xl font-bold mb-4 font-display">{t.contact.title}</h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">{t.contact.subtitle}</p>
-        </motion.div>
-        <div className="grid sm:grid-cols-3 gap-6">
-          <motion.a
-            href="https://instagram.com/stuffsjo"
-            target="_blank"
-            rel="noreferrer"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0 }}
-            className="group flex flex-col items-center text-center gap-4 p-8 rounded-3xl border border-gray-200 bg-white hover:border-primary hover:shadow-xl hover:shadow-primary/10 transition-all"
-          >
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#FF5A1F] to-[#FF8C1F] text-white flex items-center justify-center group-hover:scale-110 transition-transform">
-              <Instagram className="w-7 h-7" />
-            </div>
-            <div>
-              <h3 className="font-bold text-lg mb-1">{t.contact.instagram}</h3>
-              <p className="text-gray-500 text-sm" dir="ltr">{t.contact.instagramHandle}</p>
-            </div>
-          </motion.a>
-
-          <motion.a
-            href="https://wa.me/962798542135"
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.08 }}
-            className="group flex flex-col items-center text-center gap-4 p-8 rounded-3xl border border-gray-200 bg-white hover:border-primary hover:shadow-xl hover:shadow-primary/10 transition-all"
-          >
-            <div className="w-14 h-14 rounded-2xl bg-[#25D366] text-white flex items-center justify-center group-hover:scale-110 transition-transform">
-              <MessageCircle className="w-7 h-7" />
-            </div>
-            <div>
-              <h3 className="font-bold text-lg mb-1">{t.contact.whatsapp}</h3>
-              <p className="text-gray-500 text-sm" dir="ltr">+962 79 854 2135</p>
-            </div>
-          </motion.a>
-
-          <motion.a
-            href="tel:+962798542135"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.16 }}
-            className="group flex flex-col items-center text-center gap-4 p-8 rounded-3xl border border-gray-200 bg-white hover:border-primary hover:shadow-xl hover:shadow-primary/10 transition-all"
-          >
-            <div className="w-14 h-14 rounded-2xl bg-gray-900 text-white flex items-center justify-center group-hover:scale-110 transition-transform">
-              <Phone className="w-7 h-7" />
-            </div>
-            <div>
-              <h3 className="font-bold text-lg mb-1">{t.contact.phone}</h3>
-              <p className="text-gray-500 text-sm" dir="ltr">+962 79 854 2135</p>
-            </div>
-          </motion.a>
-        </div>
-      </section>
-
       {/* About Remax */}
       <section id="about-remax" className="py-24 px-6 bg-gray-50 border-y border-gray-100">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
@@ -797,7 +727,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-white pt-20 pb-10 px-6 border-t border-gray-100">
+      <footer id="contact" className="bg-white pt-20 pb-10 px-6 border-t border-gray-100 scroll-mt-20">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
