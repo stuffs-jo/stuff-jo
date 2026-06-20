@@ -1,16 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
-import { ShieldCheck, PenTool, Headphones, Mouse, Ear, BatteryCharging, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Languages, ShoppingCart, Plus, Minus, Trash2 } from 'lucide-react';
-import { useLanguage, smartPenProducts, audioProducts, mouseProducts, airpodsProducts, powerbankProducts, categoryItems, type Product } from '@/i18n';
+import { ShieldCheck, Mouse, Ear, CheckCircle, ArrowRight, Instagram, X, Globe, Award, Sparkles, Languages, ShoppingCart, Plus, Minus, Trash2 } from 'lucide-react';
+import { useLanguage, smartPenProducts, audioProducts, mouseProducts, airpodsProducts, powerbankProducts, type Product } from '@/i18n';
 import { useCart, buildWhatsappUrl } from '@/cart';
-
-const categoryIcons: Record<string, React.ReactNode> = {
-  pens: <PenTool className="w-6 h-6" />,
-  audio: <Headphones className="w-6 h-6" />,
-  mice: <Mouse className="w-6 h-6" />,
-  airpods: <Ear className="w-6 h-6" />,
-  power: <BatteryCharging className="w-6 h-6" />,
-};
 
 function ProductCard({ product, index, dark, onOpen }: { product: Product; index: number; dark?: boolean; onOpen: () => void }) {
   const { lang, t } = useLanguage();
@@ -572,57 +564,6 @@ export default function Home() {
               <ProductCard key={i} product={product} index={i} dark onOpen={() => setSelected(product)} />
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Categories */}
-      <section id="categories" className="py-24 px-6 max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-4xl font-bold mb-6 font-display">{t.categories.title}</h2>
-            <p className="text-gray-600 mb-10 text-lg">{t.categories.subtitle}</p>
-            <div className="grid sm:grid-cols-2 gap-6">
-              {categoryItems.map((cat, i) => (
-                <motion.div
-                  key={cat.key}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  className="p-6 rounded-2xl bg-gray-50 border border-gray-100 hover:border-primary/30 transition-colors"
-                >
-                  <div className="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-primary mb-4">
-                    {categoryIcons[cat.key]}
-                  </div>
-                  <h4 className="font-bold mb-2">{cat.name[lang]}</h4>
-                  <p className="text-sm text-gray-500">{cat.desc[lang]}</p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative rounded-3xl overflow-hidden shadow-2xl h-[600px] bg-gray-100"
-          >
-            <img 
-              src={`${import.meta.env.BASE_URL}products/wave-i-detail.jpg`} 
-              alt="Wave-i Details" 
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
-              <div className="text-white">
-                <h3 className="text-2xl font-bold mb-2">{t.categories.cardTitle}</h3>
-                <p className="text-white/80">{t.categories.cardSubtitle}</p>
-              </div>
-            </div>
-          </motion.div>
         </div>
       </section>
 
