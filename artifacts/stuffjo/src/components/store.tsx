@@ -70,14 +70,23 @@ function InteractiveImage({ src, alt }: { src: string; alt: string }) {
   const scale = useMotionValue(1);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const applyMove = (clientX: number, clientY: number) => {
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const dx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
-    const dy = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+    const dx = (clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+    const dy = (clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
     rotateY.set(dx * 22);
     rotateX.set(-dy * 18);
     animate(scale, 1.06, { duration: 0.2 });
+  };
+
+  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    applyMove(e.clientX, e.clientY);
+  };
+
+  const onTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (touch) applyMove(touch.clientX, touch.clientY);
   };
 
   const onLeave = () => {
@@ -92,6 +101,8 @@ function InteractiveImage({ src, alt }: { src: string; alt: string }) {
       style={{ perspective: 1100 }}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onLeave}
       className="aspect-square w-full flex items-center justify-center p-6 relative select-none"
     >
       <motion.img
@@ -126,13 +137,19 @@ export function ProductModal({ product, onClose }: { product: Product; onClose: 
     };
   }, [onClose]);
 
+  const handleAdd = () => {
+    add(product);
+    onClose();
+    open();
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={onClose}
-      className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
+      className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4 md:p-8"
     >
       <motion.div
         role="dialog"
@@ -144,7 +161,7 @@ export function ProductModal({ product, onClose }: { product: Product; onClose: 
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         transition={{ type: "spring", duration: 0.5 }}
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl relative"
+        className="bg-white sm:rounded-3xl w-full max-w-4xl max-h-[92vh] sm:max-h-[90vh] overflow-hidden shadow-2xl relative flex flex-col rounded-t-3xl"
       >
         <button
           ref={closeRef}
@@ -155,54 +172,67 @@ export function ProductModal({ product, onClose }: { product: Product; onClose: 
           <X className="w-5 h-5" />
         </button>
 
-        <div className="grid md:grid-cols-2 gap-8 p-6 md:p-10">
-          <InteractiveImage src={product.img} alt={product.name} />
+        {/* Scrollable content area */}
+        <div className="flex-1 overflow-y-auto">
+          <div className="grid md:grid-cols-2 gap-6 p-6 md:p-10">
+            <InteractiveImage src={product.img} alt={product.name} />
 
-          <div className="flex flex-col">
-            <div className="text-xs font-bold text-primary mb-2 uppercase tracking-wider">{product.category[lang]}</div>
-            <h3 id={titleId} className="text-3xl font-bold mb-3 font-display">{product.name}</h3>
-            <p id={descId} className="text-gray-600 mb-6 leading-relaxed">{product.desc[lang]}</p>
+            <div className="flex flex-col">
+              <div className="text-xs font-bold text-primary mb-2 uppercase tracking-wider">{product.category[lang]}</div>
+              <h3 id={titleId} className="text-2xl md:text-3xl font-bold mb-3 font-display">{product.name}</h3>
+              <p id={descId} className="text-gray-600 mb-5 leading-relaxed">{product.desc[lang]}</p>
 
-            <div className="space-y-3 mb-8">
-              {product.features.map((f, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.15 + i * 0.06 }}
-                  className="flex items-center gap-3 text-sm text-gray-700"
+              <div className="space-y-3 mb-6">
+                {product.features.map((f, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.15 + i * 0.06 }}
+                    className="flex items-center gap-3 text-sm text-gray-700"
+                  >
+                    <CheckCircle className="w-4 h-4 text-primary shrink-0" />
+                    {f[lang]}
+                  </motion.div>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 mb-6">
+                {product.specs.map((s, i) => (
+                  <div key={i} className="rounded-2xl bg-gray-50 border border-gray-100 p-4">
+                    <div className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">{s.label[lang]}</div>
+                    <div className="font-bold text-gray-900">{s.value[lang]}</div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop-only action row */}
+              <div className="hidden md:flex mt-auto items-center gap-4">
+                <span className="text-2xl font-extrabold whitespace-nowrap">
+                  {product.price} <span className="text-base font-semibold text-gray-400">{t.cart.currency}</span>
+                </span>
+                <button
+                  onClick={handleAdd}
+                  className="flex-1 bg-primary text-white px-6 py-4 rounded-full font-semibold hover:bg-primary/90 transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20"
                 >
-                  <CheckCircle className="w-4 h-4 text-primary shrink-0" />
-                  {f[lang]}
-                </motion.div>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 mb-8">
-              {product.specs.map((s, i) => (
-                <div key={i} className="rounded-2xl bg-gray-50 border border-gray-100 p-4">
-                  <div className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">{s.label[lang]}</div>
-                  <div className="font-bold text-gray-900">{s.value[lang]}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-auto flex items-center gap-4">
-              <span className="text-2xl font-extrabold whitespace-nowrap">
-                {product.price} <span className="text-base font-semibold text-gray-400">{t.cart.currency}</span>
-              </span>
-              <button
-                onClick={() => {
-                  add(product);
-                  onClose();
-                  open();
-                }}
-                className="flex-1 bg-primary text-white px-6 py-4 rounded-full font-semibold hover:bg-primary/90 transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20"
-              >
-                <ShoppingCart className="w-5 h-5" /> {t.cart.add}
-              </button>
+                  <ShoppingCart className="w-5 h-5" /> {t.cart.add}
+                </button>
+              </div>
             </div>
           </div>
+        </div>
+
+        {/* Mobile-only sticky action bar */}
+        <div className="md:hidden border-t border-gray-100 px-6 py-4 bg-white flex items-center gap-4 shrink-0">
+          <span className="text-xl font-extrabold whitespace-nowrap">
+            {product.price} <span className="text-sm font-semibold text-gray-400">{t.cart.currency}</span>
+          </span>
+          <button
+            onClick={handleAdd}
+            className="flex-1 bg-primary text-white px-6 py-3.5 rounded-full font-semibold hover:bg-primary/90 transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20 min-h-[44px]"
+          >
+            <ShoppingCart className="w-5 h-5" /> {t.cart.add}
+          </button>
         </div>
       </motion.div>
     </motion.div>
@@ -317,7 +347,7 @@ export function CartDrawer() {
   };
 
   const side = dir === "rtl" ? "left-0" : "right-0";
-  const offDir = dir === "rtl" ? -1 : 1;
+  const exitX = dir === "rtl" ? "-100%" : "100%";
 
   return (
     <AnimatePresence>
@@ -330,14 +360,14 @@ export function CartDrawer() {
           className="fixed inset-0 z-[110] bg-black/50 backdrop-blur-sm"
         >
           <motion.aside
-            initial={{ x: 480 * offDir }}
+            initial={{ x: exitX }}
             animate={{ x: 0 }}
-            exit={{ x: 480 * offDir }}
+            exit={{ x: exitX }}
             transition={{ type: "spring", stiffness: 320, damping: 34 }}
             onClick={(e) => e.stopPropagation()}
-            className={`absolute top-0 ${side} h-full w-full max-w-md bg-white shadow-2xl flex flex-col`}
+            className={`absolute top-0 ${side} h-full w-full max-w-sm sm:max-w-md bg-white shadow-2xl flex flex-col`}
           >
-            <div className="flex items-center justify-between p-6 border-b border-gray-100">
+            <div className="flex items-center justify-between p-5 sm:p-6 border-b border-gray-100">
               <div className="flex items-center gap-3">
                 <h2 className="text-xl font-bold font-display">{t.cart.title}</h2>
                 {count > 0 && (
@@ -365,10 +395,10 @@ export function CartDrawer() {
               </div>
             ) : (
               <>
-                <div className="flex-1 overflow-y-auto p-6 space-y-4">
+                <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
                   {items.map((item) => (
                     <div key={item.product.name} className="flex gap-4 items-center">
-                      <div className="w-20 h-20 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center p-2 shrink-0">
+                      <div className="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-center p-2 shrink-0" style={{ width: 72, height: 72 }}>
                         <img src={item.product.img} alt={item.product.name} className="w-full h-full object-contain mix-blend-multiply" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -409,14 +439,14 @@ export function CartDrawer() {
                   </button>
                 </div>
 
-                <div className="border-t border-gray-100 p-6 space-y-4">
+                <div className="border-t border-gray-100 p-5 sm:p-6 space-y-4">
                   <div className="flex items-center justify-between text-lg">
                     <span className="font-semibold text-gray-600">{t.cart.total}</span>
                     <span className="font-extrabold">{total} <span className="text-sm font-semibold text-gray-400">{t.cart.currency}</span></span>
                   </div>
                   <button
                     onClick={checkout}
-                    className="w-full bg-primary text-white px-6 py-4 rounded-full font-bold hover:bg-primary/90 transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20"
+                    className="w-full bg-primary text-white px-6 py-4 rounded-full font-bold hover:bg-primary/90 transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20 min-h-[44px]"
                   >
                     <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden="true">
                       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.247-.694.247-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885M20.52 3.449C18.24 1.245 15.24.044 12.045.044 5.463.044.104 5.4.101 11.986c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.581 0 11.94-5.357 11.944-11.945a11.86 11.86 0 00-3.417-8.4" />
@@ -456,7 +486,7 @@ export function Header() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
-      <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
         <div className="flex items-center gap-8">
           <Link href="/" aria-label={t.nav.home} className="shrink-0">
             <img src={`${base}stuff-logo.png`} alt="Stuff.Jo" className="h-10 md:h-12 object-contain transition-transform hover:scale-105" />
@@ -500,7 +530,7 @@ export function Header() {
               transition={{ duration: 0.2, ease: "easeOut" }}
               className="md:hidden absolute top-full left-0 right-0 bg-white border-b border-gray-100 shadow-xl z-50 max-h-[calc(100vh-5rem)] overflow-y-auto"
             >
-              <div className="px-6 py-6">
+              <div className="px-4 sm:px-6 py-6">
                 <p className="text-xs font-bold text-primary uppercase tracking-wider mb-3">{t.nav.shopByCategory}</p>
                 <div className="grid grid-cols-2 gap-2 mb-6">
                   {catLinks.map((c) => (
@@ -508,7 +538,7 @@ export function Header() {
                       key={c.slug}
                       href={`/category/${c.slug}`}
                       onClick={() => setMobileOpen(false)}
-                      className="rounded-xl bg-gray-50 px-4 py-3 text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-primary transition-colors"
+                      className="rounded-xl bg-gray-50 px-3 py-3 text-sm font-semibold text-gray-700 hover:bg-orange-50 hover:text-primary transition-colors break-words leading-snug"
                     >
                       {c.label}
                     </Link>
@@ -542,22 +572,22 @@ export function Footer() {
   const { t } = useLanguage();
   const base = import.meta.env.BASE_URL;
   return (
-    <footer id="contact" className="bg-white pt-20 pb-10 px-6 border-t border-gray-100 scroll-mt-20">
+    <footer id="contact" className="bg-white pt-12 md:pt-20 pb-10 px-4 sm:px-6 border-t border-gray-100 scroll-mt-20">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         className="max-w-7xl mx-auto flex flex-col items-center text-center"
       >
-        <img src={`${base}stuff-logo.png`} alt="Stuff.Jo" className="h-20 object-contain mb-8" />
-        <h2 className="text-2xl font-bold mb-2">{t.footer.followers}</h2>
+        <img src={`${base}stuff-logo.png`} alt="Stuff.Jo" className="h-16 md:h-20 object-contain mb-6 md:mb-8" />
+        <h2 className="text-xl md:text-2xl font-bold mb-2">{t.footer.followers}</h2>
         <p className="text-gray-500 mb-8">{t.contact.subtitle}</p>
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-          <a href="https://instagram.com/stuffsjo" target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-gradient-to-tr from-[#FF5A1F] to-[#FF8C1F] text-white px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-primary/30 transition-all">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12 md:mb-16 w-full sm:w-auto">
+          <a href="https://instagram.com/stuffsjo" target="_blank" rel="noreferrer" className="w-full sm:w-auto flex items-center justify-center gap-2 bg-gradient-to-tr from-[#FF5A1F] to-[#FF8C1F] text-white px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-primary/30 transition-all min-h-[44px]">
             <Instagram className="w-5 h-5" />
             @stuffsjo
           </a>
-          <a href="https://wa.me/962798542135" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-[#25D366] text-white px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-[#25D366]/30 transition-all">
+          <a href="https://wa.me/962798542135" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#25D366] text-white px-8 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-[#25D366]/30 transition-all min-h-[44px]">
             <MessageCircle className="w-5 h-5" />
             {t.contact.whatsapp}
           </a>

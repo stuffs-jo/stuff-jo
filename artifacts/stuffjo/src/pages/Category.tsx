@@ -25,11 +25,11 @@ export default function Category() {
     <div className="min-h-screen bg-white text-gray-900 overflow-hidden font-sans">
       <Header />
 
-      <section className="pt-32 pb-12 px-6">
+      <section className="pt-28 md:pt-32 pb-8 md:pb-12 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-primary transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-primary transition-colors mb-6 md:mb-8"
           >
             <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
             {t.nav.home}
@@ -38,16 +38,16 @@ export default function Category() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-4xl md:text-6xl font-extrabold mb-4 font-display tracking-tight"
+            className="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-4 font-display tracking-tight"
           >
             {section.title}
           </motion.h1>
-          <p className="text-gray-500 max-w-2xl mx-auto text-lg">{section.subtitle}</p>
+          <p className="text-gray-500 max-w-2xl mx-auto text-base md:text-lg">{section.subtitle}</p>
         </div>
       </section>
 
-      <section className="pb-24 px-6">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+      <section className="pb-12 md:pb-24 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-8">
           {cat.products.map((product, i) => (
             <ProductCard key={i} product={product} index={i} onOpen={() => setSelected(product)} />
           ))}
