@@ -81,18 +81,18 @@ export function ProductCard({ product, index, dark, onOpen }: { product: Product
           : "bg-white dark:bg-gray-800 border-gray-100 dark:border-gray-700 shadow-xl shadow-gray-200/40 dark:shadow-none hover:shadow-2xl"
       }`}
     >
-      {product.bestseller && (
-        <div className="absolute top-4 ltr:left-4 rtl:right-4 bg-primary text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
-          {(t as { bestSellers?: { tag?: string } }).bestSellers?.tag ?? "Best Seller"}
-        </div>
-      )}
       <div className={`aspect-square rounded-2xl mb-6 overflow-hidden relative flex items-center justify-center p-8 ${dark ? "bg-white dark:bg-gray-700" : "bg-gray-50 dark:bg-gray-700"}`}>
         <img
           src={product.img}
           alt={product.name}
           className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal group-hover:scale-105 transition-transform duration-500"
         />
-        <div className="absolute top-4 ltr:right-4 rtl:left-4 w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">
+        {product.bestseller && (
+          <div className="absolute top-3 ltr:left-3 rtl:right-3 bg-primary text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md">
+            {(t as { bestSellers?: { tag?: string } }).bestSellers?.tag ?? "Best Seller"}
+          </div>
+        )}
+        <div className="absolute top-3 ltr:right-3 rtl:left-3 w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">
           <Sparkles className="w-4 h-4" />
         </div>
       </div>
