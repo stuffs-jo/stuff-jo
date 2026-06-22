@@ -57,6 +57,7 @@ export function useActiveVisitors() {
 
 /* ─── Flip Card Faces ───────────────────────────────────────────────── */
 function PenFrontFace({ product, bestseller, bestsellerTag }: { product: Product; bestseller?: boolean; bestsellerTag?: string }) {
+  const { lang } = useLanguage();
   return (
     <div
       className="aspect-square rounded-2xl overflow-hidden relative flex items-center justify-center"
@@ -76,6 +77,11 @@ function PenFrontFace({ product, bestseller, bestsellerTag }: { product: Product
       {bestseller && (
         <div className="absolute top-3 ltr:left-3 rtl:right-3 bg-primary text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md">
           {bestsellerTag ?? "Best Seller"}
+        </div>
+      )}
+      {product.tag && (
+        <div className="absolute bottom-3 ltr:left-3 rtl:right-3 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md" style={{ background: "linear-gradient(135deg,#6366f1,#a855f7)" }}>
+          {product.tag[lang]}
         </div>
       )}
       <div className="absolute top-3 ltr:right-3 rtl:left-3 w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">
@@ -133,6 +139,11 @@ export function ProductCard({ product, index, dark, onOpen }: { product: Product
       {product.bestseller && (
         <div className="absolute top-3 ltr:left-3 rtl:right-3 bg-primary text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md">
           {(t as { bestSellers?: { tag?: string } }).bestSellers?.tag ?? "Best Seller"}
+        </div>
+      )}
+      {product.tag && (
+        <div className="absolute bottom-3 ltr:left-3 rtl:right-3 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md" style={{ background: "linear-gradient(135deg,#6366f1,#a855f7)" }}>
+          {product.tag[lang]}
         </div>
       )}
       <div className="absolute top-3 ltr:right-3 rtl:left-3 w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">

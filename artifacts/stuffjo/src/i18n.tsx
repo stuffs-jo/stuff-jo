@@ -57,6 +57,7 @@ export type Product = {
   features: Bi[];
   specs: { label: Bi; value: Bi }[];
   bestseller?: boolean;
+  tag?: { en: string; ar: string };
   heroStat?: { value: string; label: { en: string; ar: string }; icon: string };
 };
 
@@ -96,6 +97,7 @@ export const smartPenProducts: Product[] = [
     name: "Cele Findy",
     price: 30,
     bestseller: true,
+    tag: { en: "Featured", ar: "مميز" },
     category: { en: "Smart Pencil for iPad", ar: "قلم ذكي للآيباد" },
     desc: {
       en: "Find My trackable smart pencil — never lose it again.",
