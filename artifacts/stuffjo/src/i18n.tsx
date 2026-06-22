@@ -686,8 +686,7 @@ export const strings = {
       titlePre: "Elevate Your",
       titleHighlight: "Digital Life.",
       badge: "Official Remax Distributor",
-      paragraph:
-        "Premium smart pens, immersive Remax audio, and essential accessories. We bring you the highest quality tech, guaranteed original.",
+      paragraph: "Stuff Yourself",
       cta: "Shop Collection",
       tagline: "Specialists in the highest quality smart pens",
     },
@@ -900,8 +899,7 @@ export const strings = {
       titlePre: "ارتقِ بحياتك",
       titleHighlight: "الرقمية.",
       badge: "موزّع ريماكس الرسمي",
-      paragraph:
-        "أقلام ذكية فاخرة، وصوت ريماكس الغامر، وملحقات أساسية. نوفّر لك أعلى جودة من التقنية، أصلية ومضمونة.",
+      paragraph: "Stuff Yourself",
       cta: "تسوّق المجموعة",
       tagline: "مختصين بأعلى جودة أقلام ذكية",
     },
