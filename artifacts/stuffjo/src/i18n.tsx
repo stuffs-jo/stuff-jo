@@ -64,6 +64,35 @@ const warranty = { label: { en: "Warranty", ar: "الضمان" }, value: { en: "
 
 export const smartPenProducts: Product[] = [
   {
+    name: "Cele Maxi",
+    price: 25,
+    bestseller: true,
+    category: { en: "Smart Pencil for iPad", ar: "قلم ذكي للآيباد" },
+    desc: {
+      en: "Magnetic charging straight from your iPad — always ready, never out of power.",
+      ar: "شحن مغناطيسي مباشرة من آيبادك — دائماً جاهز، لن ينفد شحنه.",
+    },
+    img: `${import.meta.env.BASE_URL}images/cele-findy-front.jpg`,
+    heroStat: {
+      value: "Mag Charge",
+      label: { en: "Charges directly from your iPad", ar: "يشحن مباشرة من آيبادك" },
+      icon: "Zap",
+    },
+    features: [
+      { en: "Magnetic charging from iPad", ar: "شحن مغناطيسي من الآيباد" },
+      { en: "USB-C charging", ar: "شحن USB-C" },
+      { en: "Palm rejection", ar: "رفض راحة اليد" },
+      { en: "Tilt sensitivity", ar: "ضغط الامالة" },
+      { en: "Bluetooth connectivity", ar: "اتصال بلوتوث" },
+    ],
+    specs: [
+      { label: { en: "Charging", ar: "الشحن" }, value: { en: "Magnetic + USB-C", ar: "مغناطيسي + USB-C" } },
+      { label: { en: "Compatibility", ar: "التوافق" }, value: { en: "Apple iPad only", ar: "آيباد من آبل فقط" } },
+      { label: { en: "Tilt", ar: "الإمالة" }, value: { en: "Tilt sensitivity", ar: "ضغط الامالة" } },
+      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth", ar: "بلوتوث" } },
+    ],
+  },
+  {
     name: "Cele Findy",
     price: 30,
     bestseller: true,

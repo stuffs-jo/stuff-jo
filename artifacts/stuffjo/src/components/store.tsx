@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useMotionValue, animate } from 'framer-motion';
 import { Link } from 'wouter';
-import { CheckCircle, Instagram, X, Sparkles, Languages, ShoppingCart, Plus, Minus, Trash2, ChevronDown, MessageCircle, Menu, Moon, Sun, MapPin, Truck } from 'lucide-react';
+import { CheckCircle, Instagram, X, Sparkles, Languages, ShoppingCart, Plus, Minus, Trash2, ChevronDown, MessageCircle, Menu, Moon, Sun, MapPin, Truck, Zap } from 'lucide-react';
 import { useLanguage, categories, type Product } from '@/i18n';
 import { useCart, buildWhatsappUrl, DELIVERY_FEE, FREE_DELIVERY_THRESHOLD, type DeliveryInfo } from '@/cart';
 import { useDarkMode } from '@/dark-mode';
@@ -85,13 +85,16 @@ function PenFrontFace({ product, bestseller, bestsellerTag }: { product: Product
   );
 }
 
+const HERO_ICONS: Record<string, React.ElementType> = { MapPin, Zap };
+
 function PenBackFace({ heroStat, productName }: { heroStat: NonNullable<Product["heroStat"]>; productName: string }) {
   const { lang } = useLanguage();
   const label = typeof heroStat.label === "object" ? heroStat.label[lang] : heroStat.label;
+  const Icon = HERO_ICONS[heroStat.icon] ?? MapPin;
   return (
     <div className="aspect-square rounded-2xl overflow-hidden relative flex flex-col items-center justify-center p-6 bg-[#111] select-none">
       <div className="flex flex-col items-center justify-center flex-1 gap-2">
-        <MapPin className="w-10 h-10 text-emerald-400 mb-1" strokeWidth={1.5} />
+        <Icon className="w-10 h-10 text-emerald-400 mb-1" strokeWidth={1.5} />
         <div className="text-3xl font-extrabold text-white tracking-tight leading-none">{heroStat.value}</div>
         <div className="text-sm text-emerald-300 font-medium text-center mt-1 leading-snug">{label}</div>
       </div>
@@ -328,7 +331,7 @@ function FlippableInteractiveImage({ product }: { product: Product }) {
               style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
               className="absolute inset-0 flex flex-col items-center justify-center p-8 bg-[#111] rounded-xl"
             >
-              <MapPin className="w-14 h-14 text-emerald-400 mb-3" strokeWidth={1.5} />
+              {(() => { const I = HERO_ICONS[product.heroStat.icon] ?? MapPin; return <I className="w-14 h-14 text-emerald-400 mb-3" strokeWidth={1.5} />; })()}
               <div className="text-4xl font-extrabold text-white tracking-tight leading-none mb-2">{product.heroStat.value}</div>
               <div className="text-base text-emerald-300 font-medium text-center leading-snug">{heroLabel}</div>
               <div className="absolute bottom-5 inset-x-0 text-center text-[10px] uppercase tracking-widest text-white/20 font-semibold">{product.name}</div>
