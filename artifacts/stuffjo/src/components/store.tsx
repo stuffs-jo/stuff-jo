@@ -75,13 +75,13 @@ export function ProductCard({ product, index, dark, onOpen }: { product: Product
         }
       }}
       aria-label={`${t.product.viewInteractive} — ${product.name}`}
-      className={`rounded-3xl p-6 border group cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 relative ${
+      className={`rounded-3xl p-2 border group cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 relative ${
         dark
           ? "bg-gray-50 dark:bg-gray-800 border-gray-100 dark:border-gray-700 hover:border-primary/30 hover:shadow-xl hover:shadow-gray-200/40 dark:hover:shadow-none"
           : "bg-white dark:bg-gray-800 border-gray-100 dark:border-gray-700 shadow-xl shadow-gray-200/40 dark:shadow-none hover:shadow-2xl"
       }`}
     >
-      <div className={`aspect-square rounded-2xl mb-6 overflow-hidden relative flex items-center justify-center p-8 ${dark ? "bg-white dark:bg-gray-700" : "bg-gray-50 dark:bg-gray-700"}`}>
+      <div className={`aspect-square rounded-2xl overflow-hidden relative flex items-center justify-center p-6 ${dark ? "bg-white dark:bg-gray-700" : "bg-gray-50 dark:bg-gray-700"}`}>
         <img
           src={product.img}
           alt={product.name}
@@ -96,24 +96,26 @@ export function ProductCard({ product, index, dark, onOpen }: { product: Product
           <Sparkles className="w-4 h-4" />
         </div>
       </div>
-      <div className="text-xs font-bold text-primary mb-2 uppercase tracking-wider">{product.category[lang]}</div>
-      <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">{product.name}</h3>
-      <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">{product.desc[lang]}</p>
-      <div className="flex items-center justify-between gap-3">
-        <span className="text-lg font-extrabold text-gray-900 dark:text-white">
-          {product.price} <span className="text-sm font-semibold text-gray-400">{t.cart.currency}</span>
-        </span>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            add(product);
-            open();
-          }}
-          aria-label={`${t.cart.add} — ${product.name}`}
-          className="flex items-center gap-2 bg-gray-900 dark:bg-gray-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold group-hover:bg-primary transition-colors"
-        >
-          <ShoppingCart className="w-4 h-4" /> {t.cart.add}
-        </button>
+      <div className="px-4 pt-4 pb-4">
+        <div className="text-xs font-bold text-primary mb-2 uppercase tracking-wider">{product.category[lang]}</div>
+        <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">{product.name}</h3>
+        <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">{product.desc[lang]}</p>
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-lg font-extrabold text-gray-900 dark:text-white">
+            {product.price} <span className="text-sm font-semibold text-gray-400">{t.cart.currency}</span>
+          </span>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              add(product);
+              open();
+            }}
+            aria-label={`${t.cart.add} — ${product.name}`}
+            className="flex items-center gap-2 bg-gray-900 dark:bg-gray-700 text-white px-4 py-2.5 rounded-xl text-sm font-semibold group-hover:bg-primary transition-colors"
+          >
+            <ShoppingCart className="w-4 h-4" /> {t.cart.add}
+          </button>
+        </div>
       </div>
     </motion.div>
   );
