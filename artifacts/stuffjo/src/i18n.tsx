@@ -57,76 +57,35 @@ export type Product = {
   features: Bi[];
   specs: { label: Bi; value: Bi }[];
   bestseller?: boolean;
+  heroStat?: { value: string; label: string; icon: string };
 };
 
 const warranty = { label: { en: "Warranty", ar: "الضمان" }, value: { en: "Official Remax", ar: "ريماكس الرسمي" } };
 
 export const smartPenProducts: Product[] = [
   {
-    name: "Precision Smart Pen",
-    price: 15,
+    name: "Cele Findy",
+    price: 30,
     bestseller: true,
-    category: { en: "Stylus for iPad & Tablets", ar: "قلم للآيباد والأجهزة اللوحية" },
+    category: { en: "Smart Pencil for iPad & Tablets", ar: "قلم ذكي للآيباد والأجهزة اللوحية" },
     desc: {
-      en: "Palm rejection, tilt sensitivity, magnetic charging.",
-      ar: "رفض راحة اليد، حساسية الإمالة، شحن مغناطيسي.",
+      en: "Find My trackable smart pencil — never lose it again.",
+      ar: "قلم ذكي بتتبع Find My — لن تضيعه بعد الآن.",
     },
-    img: `${import.meta.env.BASE_URL}products/smart-pen.png`,
+    img: `${import.meta.env.BASE_URL}images/cele-findy-front.jpg`,
+    heroStat: { value: "Find My", label: "Never lose your pen again", icon: "MapPin" },
     features: [
-      { en: "Palm rejection technology", ar: "تقنية رفض راحة اليد" },
-      { en: "Pressure & tilt sensitivity", ar: "حساسية الضغط والإمالة" },
-      { en: "Magnetic snap charging", ar: "شحن مغناطيسي سريع" },
-      { en: "Low 2ms latency", ar: "زمن استجابة منخفض 2 ملي ثانية" },
-    ],
-    specs: [
-      { label: { en: "Compatibility", ar: "التوافق" }, value: { en: "iPad & Tablets", ar: "آيباد وأجهزة لوحية" } },
-      { label: { en: "Charging", ar: "الشحن" }, value: { en: "Magnetic", ar: "مغناطيسي" } },
-      { label: { en: "Latency", ar: "زمن الاستجابة" }, value: { en: "2ms", ar: "2 ملي ثانية" } },
-      { label: { en: "Tip", ar: "السن" }, value: { en: "Replaceable", ar: "قابل للاستبدال" } },
-    ],
-  },
-  {
-    name: "Glide Stylus Pro",
-    price: 18,
-    category: { en: "Stylus for iPad & Tablets", ar: "قلم للآيباد والأجهزة اللوحية" },
-    desc: {
-      en: "Ultra-precise tip, tilt support, fast magnetic charge.",
-      ar: "سن فائق الدقة، دعم الإمالة، شحن مغناطيسي سريع.",
-    },
-    img: `${import.meta.env.BASE_URL}products/smart-pen-2.png`,
-    features: [
-      { en: "1024 pressure levels", ar: "1024 مستوى ضغط" },
-      { en: "Tilt & shading support", ar: "دعم الإمالة والتظليل" },
-      { en: "Magnetic wireless charge", ar: "شحن لاسلكي مغناطيسي" },
-      { en: "Up to 12h battery", ar: "بطارية حتى 12 ساعة" },
-    ],
-    specs: [
-      { label: { en: "Compatibility", ar: "التوافق" }, value: { en: "iPad & Tablets", ar: "آيباد وأجهزة لوحية" } },
-      { label: { en: "Charging", ar: "الشحن" }, value: { en: "Magnetic", ar: "مغناطيسي" } },
-      { label: { en: "Pressure", ar: "الضغط" }, value: { en: "1024 levels", ar: "1024 مستوى" } },
-      { label: { en: "Tip", ar: "السن" }, value: { en: "Fine 1.5mm", ar: "دقيق 1.5 ملم" } },
-    ],
-  },
-  {
-    name: "Sketch Stylus",
-    price: 12,
-    category: { en: "Stylus for iPad & Tablets", ar: "قلم للآيباد والأجهزة اللوحية" },
-    desc: {
-      en: "Lightweight matte body built for note-taking.",
-      ar: "هيكل مطفي خفيف مصمم لتدوين الملاحظات.",
-    },
-    img: `${import.meta.env.BASE_URL}products/smart-pen-3.png`,
-    features: [
+      { en: "Find My trackable", ar: "تتبع عبر Find My" },
+      { en: "Magnetic charging", ar: "شحن مغناطيسي" },
       { en: "Palm rejection", ar: "رفض راحة اليد" },
-      { en: "Instant pairing", ar: "اقتران فوري" },
-      { en: "USB-C fast charge", ar: "شحن سريع USB-C" },
-      { en: "Replaceable fine tip", ar: "سن دقيق قابل للاستبدال" },
+      { en: "Tilt detection", ar: "كشف الإمالة" },
+      { en: "Bluetooth connectivity", ar: "اتصال بلوتوث" },
     ],
     specs: [
+      { label: { en: "Tracking", ar: "التتبع" }, value: { en: "Find My", ar: "Find My" } },
+      { label: { en: "Charging", ar: "الشحن" }, value: { en: "Magnetic", ar: "مغناطيسي" } },
+      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth", ar: "بلوتوث" } },
       { label: { en: "Compatibility", ar: "التوافق" }, value: { en: "iPad & Tablets", ar: "آيباد وأجهزة لوحية" } },
-      { label: { en: "Charging", ar: "الشحن" }, value: { en: "USB-C", ar: "USB-C" } },
-      { label: { en: "Weight", ar: "الوزن" }, value: { en: "14g", ar: "14 غرام" } },
-      { label: { en: "Tip", ar: "السن" }, value: { en: "Replaceable", ar: "قابل للاستبدال" } },
     ],
   },
 ];

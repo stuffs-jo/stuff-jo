@@ -5,6 +5,7 @@ import { CheckCircle, Instagram, X, Sparkles, Languages, ShoppingCart, Plus, Min
 import { useLanguage, categories, type Product } from '@/i18n';
 import { useCart, buildWhatsappUrl, DELIVERY_FEE, FREE_DELIVERY_THRESHOLD, type DeliveryInfo } from '@/cart';
 import { useDarkMode } from '@/dark-mode';
+import { FlipCard, ModalFlipCard } from './FlipCard';
 
 /* ─── Active Visitors Hook ─────────────────────────────────────────── */
 export function useActiveVisitors() {
@@ -54,10 +55,81 @@ export function useActiveVisitors() {
   return count;
 }
 
+/* ─── Flip Card Faces ───────────────────────────────────────────────── */
+function PenFrontFace({ product, bestseller, bestsellerTag }: { product: Product; bestseller?: boolean; bestsellerTag?: string }) {
+  return (
+    <div
+      className="aspect-square rounded-2xl overflow-hidden relative flex items-center justify-center p-6"
+      style={{ background: "radial-gradient(ellipse 70% 70% at 50% 60%, rgba(134,239,172,0.28) 0%, rgba(209,250,229,0.18) 40%, transparent 75%)" }}
+    >
+      <img
+        src={product.img}
+        alt={product.name}
+        className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal group-hover:scale-105 transition-transform duration-500"
+      />
+      {bestseller && (
+        <div className="absolute top-3 ltr:left-3 rtl:right-3 bg-primary text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md">
+          {bestsellerTag ?? "Best Seller"}
+        </div>
+      )}
+      <div className="absolute top-3 ltr:right-3 rtl:left-3 w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">
+        <Sparkles className="w-4 h-4" />
+      </div>
+    </div>
+  );
+}
+
+function PenBackFace({ heroStat, productName }: { heroStat: NonNullable<Product["heroStat"]>; productName: string }) {
+  return (
+    <div className="aspect-square rounded-2xl overflow-hidden relative flex flex-col items-center justify-center p-6 bg-[#111] select-none">
+      <div className="flex flex-col items-center justify-center flex-1 gap-2">
+        <MapPin className="w-10 h-10 text-emerald-400 mb-1" strokeWidth={1.5} />
+        <div className="text-3xl font-extrabold text-white tracking-tight leading-none">{heroStat.value}</div>
+        <div className="text-sm text-emerald-300 font-medium text-center mt-1 leading-snug">{heroStat.label}</div>
+      </div>
+      <div className="absolute bottom-4 inset-x-0 text-center text-[10px] uppercase tracking-widest text-white/20 font-semibold">
+        {productName}
+      </div>
+    </div>
+  );
+}
+
 /* ─── Product Card ──────────────────────────────────────────────────── */
 export function ProductCard({ product, index, dark, onOpen }: { product: Product; index: number; dark?: boolean; onOpen: () => void }) {
   const { lang, t } = useLanguage();
   const { add, open } = useCart();
+
+  const imageArea = product.heroStat ? (
+    <FlipCard
+      front={
+        <PenFrontFace
+          product={product}
+          bestseller={product.bestseller}
+          bestsellerTag={(t as { bestSellers?: { tag?: string } }).bestSellers?.tag}
+        />
+      }
+      back={<PenBackFace heroStat={product.heroStat} productName={product.name} />}
+      onCardClick={onOpen}
+      className="aspect-square rounded-2xl overflow-hidden"
+    />
+  ) : (
+    <div className={`aspect-square rounded-2xl overflow-hidden relative flex items-center justify-center p-6 ${dark ? "bg-white dark:bg-gray-700" : "bg-gray-50 dark:bg-gray-700"}`}>
+      <img
+        src={product.img}
+        alt={product.name}
+        className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal group-hover:scale-105 transition-transform duration-500"
+      />
+      {product.bestseller && (
+        <div className="absolute top-3 ltr:left-3 rtl:right-3 bg-primary text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md">
+          {(t as { bestSellers?: { tag?: string } }).bestSellers?.tag ?? "Best Seller"}
+        </div>
+      )}
+      <div className="absolute top-3 ltr:right-3 rtl:left-3 w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">
+        <Sparkles className="w-4 h-4" />
+      </div>
+    </div>
+  );
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -65,7 +137,7 @@ export function ProductCard({ product, index, dark, onOpen }: { product: Product
       viewport={{ once: true }}
       transition={{ delay: index * 0.1 }}
       whileHover={{ y: -6 }}
-      onClick={onOpen}
+      onClick={product.heroStat ? undefined : onOpen}
       role="button"
       tabIndex={0}
       onKeyDown={(e) => {
@@ -81,21 +153,7 @@ export function ProductCard({ product, index, dark, onOpen }: { product: Product
           : "bg-white dark:bg-gray-800 border-gray-100 dark:border-gray-700 shadow-xl shadow-gray-200/40 dark:shadow-none hover:shadow-2xl"
       }`}
     >
-      <div className={`aspect-square rounded-2xl overflow-hidden relative flex items-center justify-center p-6 ${dark ? "bg-white dark:bg-gray-700" : "bg-gray-50 dark:bg-gray-700"}`}>
-        <img
-          src={product.img}
-          alt={product.name}
-          className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal group-hover:scale-105 transition-transform duration-500"
-        />
-        {product.bestseller && (
-          <div className="absolute top-3 ltr:left-3 rtl:right-3 bg-primary text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md">
-            {(t as { bestSellers?: { tag?: string } }).bestSellers?.tag ?? "Best Seller"}
-          </div>
-        )}
-        <div className="absolute top-3 ltr:right-3 rtl:left-3 w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all">
-          <Sparkles className="w-4 h-4" />
-        </div>
-      </div>
+      {imageArea}
       <div className="px-4 pt-4 pb-4">
         <div className="text-xs font-bold text-primary mb-2 uppercase tracking-wider">{product.category[lang]}</div>
         <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">{product.name}</h3>
@@ -170,6 +228,110 @@ function InteractiveImage({ src, alt }: { src: string; alt: string }) {
   );
 }
 
+/* ─── Flippable Interactive Image (for products with heroStat) ───────── */
+function FlippableInteractiveImage({ product }: { product: Product }) {
+  const rotateX = useMotionValue(-8);
+  const rotateY = useMotionValue(0);
+  const scale = useMotionValue(1);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [flipped, setFlipped] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearTimer = () => { if (timerRef.current) { clearTimeout(timerRef.current); timerRef.current = null; } };
+  const startAutoFlipBack = () => { clearTimer(); timerRef.current = setTimeout(() => setFlipped(false), 7000); };
+  useEffect(() => () => clearTimer(), []);
+
+  const applyMove = (clientX: number, clientY: number) => {
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const dx = (clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+    const dy = (clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+    rotateY.set(dx * 22);
+    rotateX.set(-dy * 18);
+    animate(scale, 1.06, { duration: 0.2 });
+  };
+
+  const resetTilt = () => {
+    animate(rotateX, -8, { type: "spring", stiffness: 120, damping: 14 });
+    animate(rotateY, 0, { type: "spring", stiffness: 120, damping: 14 });
+    animate(scale, 1, { duration: 0.3 });
+  };
+
+  const isMobile = () => window.matchMedia("(hover: none)").matches;
+
+  const handleMouseEnter = () => {
+    if (!isMobile() && !flipped) { clearTimer(); setFlipped(true); }
+  };
+  const handleMouseLeave = () => {
+    if (!isMobile()) { resetTilt(); startAutoFlipBack(); }
+  };
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    applyMove(e.clientX, e.clientY);
+  };
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (touch) applyMove(touch.clientX, touch.clientY);
+  };
+  const handleTouchEnd = () => { resetTilt(); };
+  const handleClick = () => {
+    if (flipped) { clearTimer(); setFlipped(false); } else { resetTilt(); setFlipped(true); startAutoFlipBack(); }
+  };
+
+  return (
+    <div
+      ref={containerRef}
+      style={{ perspective: 1100 }}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      onMouseMove={handleMouseMove}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      onClick={handleClick}
+      className="aspect-square w-full relative select-none cursor-pointer"
+    >
+      <motion.div
+        style={{ rotateX, rotateY, scale, transformStyle: "preserve-3d" }}
+        className="w-full h-full"
+      >
+        <div
+          style={{
+            transformStyle: "preserve-3d",
+            transition: "transform 0.55s cubic-bezier(0.4, 0, 0.2, 1)",
+            transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
+            position: "relative",
+            width: "100%",
+            height: "100%",
+          }}
+        >
+          <div
+            style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", background: "radial-gradient(ellipse 70% 70% at 50% 60%, rgba(134,239,172,0.28) 0%, rgba(209,250,229,0.18) 40%, transparent 75%)" }}
+            className="absolute inset-0 flex items-center justify-center p-6"
+          >
+            <img
+              src={product.img}
+              alt={product.name}
+              draggable={false}
+              style={{ filter: 'drop-shadow(0 8px 32px rgba(0,0,0,0.18)) drop-shadow(0 2px 8px rgba(0,0,0,0.10))' }}
+              className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal pointer-events-none"
+            />
+          </div>
+          {product.heroStat && (
+            <div
+              style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+              className="absolute inset-0 flex flex-col items-center justify-center p-8 bg-[#111] rounded-xl"
+            >
+              <MapPin className="w-14 h-14 text-emerald-400 mb-3" strokeWidth={1.5} />
+              <div className="text-4xl font-extrabold text-white tracking-tight leading-none mb-2">{product.heroStat.value}</div>
+              <div className="text-base text-emerald-300 font-medium text-center leading-snug">{product.heroStat.label}</div>
+              <div className="absolute bottom-5 inset-x-0 text-center text-[10px] uppercase tracking-widest text-white/20 font-semibold">{product.name}</div>
+            </div>
+          )}
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
 /* ─── Product Modal ─────────────────────────────────────────────────── */
 export function ProductModal({ product, onClose }: { product: Product; onClose: () => void }) {
   const { lang, t } = useLanguage();
@@ -223,7 +385,11 @@ export function ProductModal({ product, onClose }: { product: Product; onClose: 
 
         <div className="flex-1 overflow-y-auto">
           <div className="grid md:grid-cols-2 gap-6 p-6 md:p-10">
-            <InteractiveImage src={product.img} alt={product.name} />
+            {product.heroStat ? (
+              <FlippableInteractiveImage product={product} />
+            ) : (
+              <InteractiveImage src={product.img} alt={product.name} />
+            )}
             <div className="flex flex-col">
               <div className="text-xs font-bold text-primary mb-2 uppercase tracking-wider">{product.category[lang]}</div>
               <h3 id={titleId} className="text-2xl md:text-3xl font-bold mb-3 font-display text-gray-900 dark:text-white">{product.name}</h3>
