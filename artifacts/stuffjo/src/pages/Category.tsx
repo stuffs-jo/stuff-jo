@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useRoute, Link } from 'wouter';
 import { ArrowLeft } from 'lucide-react';
 import { useLanguage, categories, type Product } from '@/i18n';
-import { Header, Footer, CartDrawer, ProductCard, ProductModal } from '@/components/store';
+import { Header, Footer, CartDrawer, ProductCard, ProductModal, StickyCartBar } from '@/components/store';
 import NotFound from '@/pages/not-found';
 
 export default function Category() {
@@ -22,14 +22,14 @@ export default function Category() {
   const section = (t.sections as Record<string, { title: string; subtitle: string }>)[cat.sectionKey];
 
   return (
-    <div className="min-h-screen bg-white text-gray-900 overflow-hidden font-sans">
+    <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white overflow-hidden font-sans">
       <Header />
 
       <section className="pt-28 md:pt-32 pb-8 md:pb-12 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-primary transition-colors mb-6 md:mb-8"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-gray-500 dark:text-gray-400 hover:text-primary transition-colors mb-6 md:mb-8"
           >
             <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
             {t.nav.home}
@@ -38,11 +38,11 @@ export default function Category() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-4 font-display tracking-tight"
+            className="text-3xl sm:text-4xl md:text-6xl font-extrabold mb-4 font-display tracking-tight text-gray-900 dark:text-white"
           >
             {section.title}
           </motion.h1>
-          <p className="text-gray-500 max-w-2xl mx-auto text-base md:text-lg">{section.subtitle}</p>
+          <p className="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto text-base md:text-lg">{section.subtitle}</p>
         </div>
       </section>
 
@@ -61,6 +61,7 @@ export default function Category() {
       </AnimatePresence>
 
       <CartDrawer />
+      <StickyCartBar />
     </div>
   );
 }

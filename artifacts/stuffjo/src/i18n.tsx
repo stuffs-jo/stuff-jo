@@ -56,6 +56,7 @@ export type Product = {
   specImg?: string;
   features: Bi[];
   specs: { label: Bi; value: Bi }[];
+  bestseller?: boolean;
 };
 
 const warranty = { label: { en: "Warranty", ar: "الضمان" }, value: { en: "Official Remax", ar: "ريماكس الرسمي" } };
@@ -64,6 +65,7 @@ export const smartPenProducts: Product[] = [
   {
     name: "Precision Smart Pen",
     price: 15,
+    bestseller: true,
     category: { en: "Stylus for iPad & Tablets", ar: "قلم للآيباد والأجهزة اللوحية" },
     desc: {
       en: "Palm rejection, tilt sensitivity, magnetic charging.",
@@ -133,6 +135,7 @@ export const audioProducts: Product[] = [
   {
     name: "Nova-X (RB-705HB)",
     price: 25,
+    bestseller: true,
     category: { en: "Wireless Over-Ear Headphones", ar: "سماعات رأس لاسلكية" },
     desc: {
       en: "Deep bass, all-day comfort, foldable design.",
@@ -202,6 +205,7 @@ export const phoneHolderProducts: Product[] = [
   {
     name: "Magnetic Car Mount",
     price: 8,
+    bestseller: true,
     category: { en: "Car Phone Holder", ar: "حامل هاتف للسيارة" },
     desc: {
       en: "Strong magnetic grip for safe hands-free driving.",
@@ -362,6 +366,7 @@ export const chargerProducts: Product[] = [
   {
     name: "3-in-1 Wireless Charger",
     price: 22,
+    bestseller: true,
     category: { en: "Wireless Charging Station", ar: "محطة شحن لاسلكية" },
     desc: {
       en: "Charge phone, watch and earbuds together.",
@@ -834,6 +839,35 @@ export const strings = {
       whatsappAction: "Chat with us",
       phone: "Call Us",
     },
+    bestSellers: {
+      tag: "Top Picks",
+      title: "Best Sellers",
+      subtitle: "Our most popular products — loved by customers across Jordan.",
+    },
+    checkout: {
+      title: "Delivery Details",
+      nameLabel: "Full Name",
+      namePlaceholder: "Your full name",
+      phoneLabel: "Phone Number",
+      phonePlaceholder: "+962 7X XXX XXXX",
+      governorateLabel: "Governorate",
+      governoratePlaceholder: "Type to search...",
+      neighborhoodLabel: "Neighborhood / Area",
+      neighborhoodPlaceholder: "e.g. Sweifieh, Al Abdali",
+      notesLabel: "Notes (optional)",
+      notesPlaceholder: "Preferred delivery time, floor number, landmark...",
+      submit: "Place Order via WhatsApp",
+      deliveryFee: "Delivery Fee",
+      freeDelivery: "Free",
+      deliveryNote: "Orders 30 JOD+ get free delivery",
+      subtotal: "Subtotal",
+      total: "Total",
+      whatsappSubtotal: "Subtotal",
+      whatsappDelivery: "Delivery",
+      whatsappFreeDelivery: "FREE",
+      whatsappDeliverySection: "--- Delivery Details ---",
+      activeVisitors: "people browsing now",
+    },
     cart: {
       currency: "JOD",
       add: "Add to Cart",
@@ -844,7 +878,7 @@ export const strings = {
       remove: "Remove",
       subtotal: "Subtotal",
       total: "Total",
-      checkout: "Checkout via WhatsApp",
+      checkout: "Checkout",
       clear: "Clear cart",
       itemsOne: "item",
       itemsMany: "items",
@@ -1019,6 +1053,35 @@ export const strings = {
       whatsappAction: "تحدّث معنا",
       phone: "اتصل بنا",
     },
+    bestSellers: {
+      tag: "الأكثر طلباً",
+      title: "الأكثر مبيعاً",
+      subtitle: "منتجاتنا الأكثر شعبية — يعشقها العملاء في كل أنحاء الأردن.",
+    },
+    checkout: {
+      title: "تفاصيل التوصيل",
+      nameLabel: "الاسم الكامل",
+      namePlaceholder: "اسمك الكامل",
+      phoneLabel: "رقم الهاتف",
+      phonePlaceholder: "+962 7X XXX XXXX",
+      governorateLabel: "المحافظة",
+      governoratePlaceholder: "اكتب للبحث...",
+      neighborhoodLabel: "الحي / المنطقة",
+      neighborhoodPlaceholder: "مثل: الصويفية، العبدلي",
+      notesLabel: "ملاحظات (اختياري)",
+      notesPlaceholder: "وقت التسليم المفضل، رقم الطابق، معلم مميز...",
+      submit: "إتمام الطلب عبر واتساب",
+      deliveryFee: "رسوم التوصيل",
+      freeDelivery: "مجاني",
+      deliveryNote: "الطلبات 30 دينار وما فوق توصيل مجاني",
+      subtotal: "المجموع الفرعي",
+      total: "الإجمالي",
+      whatsappSubtotal: "المجموع الفرعي",
+      whatsappDelivery: "التوصيل",
+      whatsappFreeDelivery: "مجاني",
+      whatsappDeliverySection: "--- تفاصيل التوصيل ---",
+      activeVisitors: "شخص يتصفح الآن",
+    },
     cart: {
       currency: "دينار",
       add: "أضف إلى السلة",
@@ -1029,7 +1092,7 @@ export const strings = {
       remove: "إزالة",
       subtotal: "المجموع الفرعي",
       total: "الإجمالي",
-      checkout: "إتمام الطلب عبر واتساب",
+      checkout: "إتمام الطلب",
       clear: "إفراغ السلة",
       itemsOne: "منتج",
       itemsMany: "منتجات",

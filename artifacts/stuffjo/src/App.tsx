@@ -7,6 +7,7 @@ import Home from "@/pages/Home";
 import Category from "@/pages/Category";
 import { LanguageProvider } from "@/i18n";
 import { CartProvider } from "@/cart";
+import { DarkModeProvider } from "@/dark-mode";
 
 const queryClient = new QueryClient();
 
@@ -24,14 +25,16 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <LanguageProvider>
-          <CartProvider>
-            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-              <Router />
-            </WouterRouter>
-            <Toaster />
-          </CartProvider>
-        </LanguageProvider>
+        <DarkModeProvider>
+          <LanguageProvider>
+            <CartProvider>
+              <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+                <Router />
+              </WouterRouter>
+              <Toaster />
+            </CartProvider>
+          </LanguageProvider>
+        </DarkModeProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );
