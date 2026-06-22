@@ -57,7 +57,7 @@ export type Product = {
   features: Bi[];
   specs: { label: Bi; value: Bi }[];
   bestseller?: boolean;
-  heroStat?: { value: string; label: string; icon: string };
+  heroStat?: { value: string; label: { en: string; ar: string }; icon: string };
 };
 
 const warranty = { label: { en: "Warranty", ar: "الضمان" }, value: { en: "Official Remax", ar: "ريماكس الرسمي" } };
@@ -67,25 +67,29 @@ export const smartPenProducts: Product[] = [
     name: "Cele Findy",
     price: 30,
     bestseller: true,
-    category: { en: "Smart Pencil for iPad & Tablets", ar: "قلم ذكي للآيباد والأجهزة اللوحية" },
+    category: { en: "Smart Pencil for iPad", ar: "قلم ذكي للآيباد" },
     desc: {
       en: "Find My trackable smart pencil — never lose it again.",
-      ar: "قلم ذكي بتتبع Find My — لن تضيعه بعد الآن.",
+      ar: "قلم فايندي مدعوم بشريحة تتبع Find My — لن تضيعه بعد الان.",
     },
     img: `${import.meta.env.BASE_URL}images/cele-findy-front.jpg`,
-    heroStat: { value: "Find My", label: "Never lose your pen again", icon: "MapPin" },
+    heroStat: {
+      value: "Find My",
+      label: { en: "Never lose your pen again", ar: "لن تضيعه بعد الان" },
+      icon: "MapPin",
+    },
     features: [
       { en: "Find My trackable", ar: "تتبع عبر Find My" },
-      { en: "Magnetic charging", ar: "شحن مغناطيسي" },
+      { en: "Magnetic + USB-C charging", ar: "شحن مغناطيسي + USB-C" },
       { en: "Palm rejection", ar: "رفض راحة اليد" },
-      { en: "Tilt detection", ar: "كشف الإمالة" },
+      { en: "Tilt sensitivity", ar: "ضغط الامالة" },
       { en: "Bluetooth connectivity", ar: "اتصال بلوتوث" },
     ],
     specs: [
       { label: { en: "Tracking", ar: "التتبع" }, value: { en: "Find My", ar: "Find My" } },
-      { label: { en: "Charging", ar: "الشحن" }, value: { en: "Magnetic", ar: "مغناطيسي" } },
-      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth", ar: "بلوتوث" } },
-      { label: { en: "Compatibility", ar: "التوافق" }, value: { en: "iPad & Tablets", ar: "آيباد وأجهزة لوحية" } },
+      { label: { en: "Charging", ar: "الشحن" }, value: { en: "Magnetic + USB-C", ar: "مغناطيسي + USB-C" } },
+      { label: { en: "Compatibility", ar: "التوافق" }, value: { en: "Apple iPad only", ar: "آيباد من آبل فقط" } },
+      { label: { en: "Tilt", ar: "الإمالة" }, value: { en: "Tilt sensitivity", ar: "ضغط الامالة" } },
     ],
   },
 ];

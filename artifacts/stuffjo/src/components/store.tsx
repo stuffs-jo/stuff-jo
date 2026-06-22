@@ -59,13 +59,19 @@ export function useActiveVisitors() {
 function PenFrontFace({ product, bestseller, bestsellerTag }: { product: Product; bestseller?: boolean; bestsellerTag?: string }) {
   return (
     <div
-      className="aspect-square rounded-2xl overflow-hidden relative flex items-center justify-center p-6"
-      style={{ background: "radial-gradient(ellipse 70% 70% at 50% 60%, rgba(134,239,172,0.28) 0%, rgba(209,250,229,0.18) 40%, transparent 75%)" }}
+      className="aspect-square rounded-2xl overflow-hidden relative flex items-center justify-center"
+      style={{ background: "radial-gradient(ellipse 80% 65% at 48% 58%, rgba(134,239,172,0.32) 0%, rgba(186,230,253,0.18) 45%, rgba(255,255,255,0) 78%)" }}
     >
       <img
         src={product.img}
         alt={product.name}
-        className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal group-hover:scale-105 transition-transform duration-500"
+        draggable={false}
+        style={{
+          transform: "perspective(700px) rotateX(14deg) rotateY(-18deg) rotateZ(4deg) scale(0.82)",
+          transformOrigin: "50% 55%",
+          filter: "drop-shadow(14px 22px 30px rgba(0,0,0,0.26)) drop-shadow(4px 8px 12px rgba(0,0,0,0.16)) drop-shadow(0 2px 4px rgba(0,0,0,0.10))",
+        }}
+        className="w-full h-full object-contain pointer-events-none"
       />
       {bestseller && (
         <div className="absolute top-3 ltr:left-3 rtl:right-3 bg-primary text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-md">
@@ -80,12 +86,14 @@ function PenFrontFace({ product, bestseller, bestsellerTag }: { product: Product
 }
 
 function PenBackFace({ heroStat, productName }: { heroStat: NonNullable<Product["heroStat"]>; productName: string }) {
+  const { lang } = useLanguage();
+  const label = typeof heroStat.label === "object" ? heroStat.label[lang] : heroStat.label;
   return (
     <div className="aspect-square rounded-2xl overflow-hidden relative flex flex-col items-center justify-center p-6 bg-[#111] select-none">
       <div className="flex flex-col items-center justify-center flex-1 gap-2">
         <MapPin className="w-10 h-10 text-emerald-400 mb-1" strokeWidth={1.5} />
         <div className="text-3xl font-extrabold text-white tracking-tight leading-none">{heroStat.value}</div>
-        <div className="text-sm text-emerald-300 font-medium text-center mt-1 leading-snug">{heroStat.label}</div>
+        <div className="text-sm text-emerald-300 font-medium text-center mt-1 leading-snug">{label}</div>
       </div>
       <div className="absolute bottom-4 inset-x-0 text-center text-[10px] uppercase tracking-widest text-white/20 font-semibold">
         {productName}
@@ -230,16 +238,12 @@ function InteractiveImage({ src, alt }: { src: string; alt: string }) {
 
 /* ─── Flippable Interactive Image (for products with heroStat) ───────── */
 function FlippableInteractiveImage({ product }: { product: Product }) {
+  const { lang } = useLanguage();
   const rotateX = useMotionValue(-8);
   const rotateY = useMotionValue(0);
   const scale = useMotionValue(1);
   const containerRef = useRef<HTMLDivElement>(null);
   const [flipped, setFlipped] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const clearTimer = () => { if (timerRef.current) { clearTimeout(timerRef.current); timerRef.current = null; } };
-  const startAutoFlipBack = () => { clearTimer(); timerRef.current = setTimeout(() => setFlipped(false), 7000); };
-  useEffect(() => () => clearTimer(), []);
 
   const applyMove = (clientX: number, clientY: number) => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -259,23 +263,21 @@ function FlippableInteractiveImage({ product }: { product: Product }) {
 
   const isMobile = () => window.matchMedia("(hover: none)").matches;
 
-  const handleMouseEnter = () => {
-    if (!isMobile() && !flipped) { clearTimer(); setFlipped(true); }
-  };
-  const handleMouseLeave = () => {
-    if (!isMobile()) { resetTilt(); startAutoFlipBack(); }
-  };
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    applyMove(e.clientX, e.clientY);
-  };
+  const handleMouseEnter = () => { if (!isMobile()) setFlipped(true); };
+  const handleMouseLeave = () => { if (!isMobile()) { resetTilt(); setFlipped(false); } };
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => { applyMove(e.clientX, e.clientY); };
   const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
     const touch = e.touches[0];
     if (touch) applyMove(touch.clientX, touch.clientY);
   };
   const handleTouchEnd = () => { resetTilt(); };
-  const handleClick = () => {
-    if (flipped) { clearTimer(); setFlipped(false); } else { resetTilt(); setFlipped(true); startAutoFlipBack(); }
-  };
+  const handleClick = () => { setFlipped((f) => !f); };
+
+  const heroLabel = product.heroStat
+    ? typeof product.heroStat.label === "object"
+      ? product.heroStat.label[lang]
+      : product.heroStat.label
+    : "";
 
   return (
     <div
@@ -296,25 +298,31 @@ function FlippableInteractiveImage({ product }: { product: Product }) {
         <div
           style={{
             transformStyle: "preserve-3d",
-            transition: "transform 0.55s cubic-bezier(0.4, 0, 0.2, 1)",
+            transition: "transform 0.45s cubic-bezier(0.4, 0, 0.2, 1)",
             transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
             position: "relative",
             width: "100%",
             height: "100%",
           }}
         >
+          {/* Front — tilted product image */}
           <div
-            style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", background: "radial-gradient(ellipse 70% 70% at 50% 60%, rgba(134,239,172,0.28) 0%, rgba(209,250,229,0.18) 40%, transparent 75%)" }}
-            className="absolute inset-0 flex items-center justify-center p-6"
+            style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", background: "radial-gradient(ellipse 80% 65% at 48% 58%, rgba(134,239,172,0.32) 0%, rgba(186,230,253,0.18) 45%, rgba(255,255,255,0) 78%)" }}
+            className="absolute inset-0 flex items-center justify-center"
           >
             <img
               src={product.img}
               alt={product.name}
               draggable={false}
-              style={{ filter: 'drop-shadow(0 8px 32px rgba(0,0,0,0.18)) drop-shadow(0 2px 8px rgba(0,0,0,0.10))' }}
-              className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal pointer-events-none"
+              style={{
+                transform: "perspective(700px) rotateX(14deg) rotateY(-18deg) rotateZ(4deg) scale(0.82)",
+                transformOrigin: "50% 55%",
+                filter: "drop-shadow(14px 22px 30px rgba(0,0,0,0.26)) drop-shadow(4px 8px 12px rgba(0,0,0,0.16))",
+              }}
+              className="w-full h-full object-contain pointer-events-none"
             />
           </div>
+          {/* Back — Find My spec card */}
           {product.heroStat && (
             <div
               style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
@@ -322,7 +330,7 @@ function FlippableInteractiveImage({ product }: { product: Product }) {
             >
               <MapPin className="w-14 h-14 text-emerald-400 mb-3" strokeWidth={1.5} />
               <div className="text-4xl font-extrabold text-white tracking-tight leading-none mb-2">{product.heroStat.value}</div>
-              <div className="text-base text-emerald-300 font-medium text-center leading-snug">{product.heroStat.label}</div>
+              <div className="text-base text-emerald-300 font-medium text-center leading-snug">{heroLabel}</div>
               <div className="absolute bottom-5 inset-x-0 text-center text-[10px] uppercase tracking-widest text-white/20 font-semibold">{product.name}</div>
             </div>
           )}
