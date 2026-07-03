@@ -2,16 +2,8 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'wouter';
 import { ShieldCheck, CheckCircle, ArrowRight, Globe, Award, ChevronDown, Users } from 'lucide-react';
-import { useLanguage, categories, categoryItems, audioProducts, smartPenProducts, phoneHolderProducts, chargerProducts } from '@/i18n';
-import { Header, Footer, CartDrawer, ProductCard, ProductModal, StickyCartBar, useActiveVisitors } from '@/components/store';
-import type { Product } from '@/i18n';
-
-const bestSellerProducts: Product[] = [
-  ...smartPenProducts,
-  ...audioProducts,
-  ...phoneHolderProducts,
-  ...chargerProducts,
-].filter((p) => p.bestseller);
+import { useLanguage, categories, categoryItems } from '@/i18n';
+import { Header, Footer, CartDrawer, ProductModal, StickyCartBar, useActiveVisitors } from '@/components/store';
 
 /* ─── Active Visitors Badge ─────────────────────────────────────────── */
 function ActiveVisitorsBadge() {
@@ -33,46 +25,6 @@ function ActiveVisitorsBadge() {
       <Users className="w-3.5 h-3.5" />
       {count} {label}
     </motion.div>
-  );
-}
-
-/* ─── Best Sellers Section ──────────────────────────────────────────── */
-function BestSellers() {
-  const { t } = useLanguage();
-  const [selected, setSelected] = useState<Product | null>(null);
-  const bs = (t as { bestSellers?: { tag: string; title: string; subtitle: string } }).bestSellers;
-  if (!bs || bestSellerProducts.length === 0) return null;
-
-  return (
-    <section className="py-12 md:py-24 px-4 sm:px-6 bg-gray-50 dark:bg-gray-900 border-y border-gray-100 dark:border-gray-800">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-10 md:mb-16"
-        >
-          <span className="inline-block text-sm font-bold text-primary uppercase tracking-wider mb-3">{bs.tag}</span>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 font-display text-gray-900 dark:text-white">{bs.title}</h2>
-          <p className="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">{bs.subtitle}</p>
-        </motion.div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
-          {bestSellerProducts.map((product, i) => (
-            <ProductCard
-              key={product.name}
-              product={product}
-              index={i}
-              onOpen={() => setSelected(product)}
-            />
-          ))}
-        </div>
-      </div>
-
-      <AnimatePresence>
-        {selected && <ProductModal product={selected} onClose={() => setSelected(null)} />}
-      </AnimatePresence>
-    </section>
   );
 }
 
@@ -280,9 +232,6 @@ export default function Home() {
           <p className="text-sm font-medium text-gray-400">{t.hero.tagline}</p>
         </motion.div>
       </section>
-
-      {/* Best Sellers */}
-      <BestSellers />
 
       {/* Shop by Category */}
       <CategoryGrid />
