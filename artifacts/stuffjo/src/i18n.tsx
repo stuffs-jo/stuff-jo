@@ -172,6 +172,25 @@ export const audioProducts: Product[] = [
     ],
     specs: [],
   },
+  {
+    name: "Retro Headphones",
+    price: 20,
+    category: { en: "Wireless Earbuds", ar: "سماعات لاسلكية" },
+    desc: {
+      en: "Retro-styled wireless earbuds with immersive stereo sound and all-day comfort.",
+      ar: "سماعات لاسلكية بتصميم كلاسيكي وصوت ستيريو غامر وراحة طوال اليوم.",
+    },
+    img: `${import.meta.env.BASE_URL}products/retro-headphones.jpg`,
+    features: [
+      { en: "360 degree Panoramic Stereo sound", ar: "صوت ستيريو بانورامي 360 درجة" },
+      { en: "Built in Microphone for Calls", ar: "ميكروفون مدمج للمكالمات" },
+      { en: "Modern fashion design", ar: "تصميم عصري وأنيق" },
+      { en: "Working time: 20hrs", ar: "مدة التشغيل: 20 ساعة" },
+      { en: "Compatibility: all devices", ar: "التوافق: جميع الأجهزة" },
+      { en: "Bluetooth 5.4", ar: "بلوتوث 5.4" },
+    ],
+    specs: [],
+  },
 ];
 
 export const phoneHolderProducts: Product[] = [
