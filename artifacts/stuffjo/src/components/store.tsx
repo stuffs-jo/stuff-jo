@@ -115,6 +115,8 @@ function PenBackFace({ heroStat, productName }: { heroStat: NonNullable<Product[
 export function ProductCard({ product, index, dark, onOpen }: { product: Product; index: number; dark?: boolean; onOpen: () => void }) {
   const { lang, t } = useLanguage();
   const { add, open } = useCart();
+  const [colorIdx, setColorIdx] = useState(0);
+  const displayImg = product.colors?.[colorIdx]?.img ?? product.img;
 
   const imageArea = product.heroStat ? (
     <FlipCard
@@ -132,7 +134,7 @@ export function ProductCard({ product, index, dark, onOpen }: { product: Product
   ) : (
     <div className={`aspect-square rounded-2xl overflow-hidden relative flex items-center justify-center p-6 ${dark ? "bg-white dark:bg-gray-700" : "bg-gray-50 dark:bg-gray-700"}`}>
       <img
-        src={product.img}
+        src={displayImg}
         alt={product.name}
         className="w-full h-full object-contain mix-blend-multiply dark:mix-blend-normal group-hover:scale-105 transition-transform duration-500"
       />
@@ -180,6 +182,23 @@ export function ProductCard({ product, index, dark, onOpen }: { product: Product
         <div className="text-xs font-bold text-primary mb-2 uppercase tracking-wider">{product.category[lang]}</div>
         <h3 className="text-xl font-bold mb-2 text-gray-900 dark:text-white">{product.name}</h3>
         <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">{product.desc[lang]}</p>
+        {product.colors && (
+          <div className="flex items-center gap-2 mb-4">
+            {product.colors.map((c, i) => (
+              <button
+                key={c.label.en}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setColorIdx(i);
+                }}
+                aria-label={c.label[lang]}
+                aria-pressed={colorIdx === i}
+                className={`w-6 h-6 rounded-full border-2 transition-all ${colorIdx === i ? "border-primary scale-110" : "border-gray-200 dark:border-gray-600"}`}
+                style={{ backgroundColor: c.hex }}
+              />
+            ))}
+          </div>
+        )}
         <div className="flex items-center justify-between gap-3">
           <span className="text-lg font-extrabold text-gray-900 dark:text-white">
             {product.price} <span className="text-sm font-semibold text-gray-400">{t.cart.currency}</span>
@@ -361,6 +380,8 @@ export function ProductModal({ product, onClose }: { product: Product; onClose: 
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = "product-modal-title";
   const descId = "product-modal-desc";
+  const [colorIdx, setColorIdx] = useState(0);
+  const displayImg = product.colors?.[colorIdx]?.img ?? product.img;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -410,7 +431,7 @@ export function ProductModal({ product, onClose }: { product: Product; onClose: 
             {product.heroStat ? (
               <FlippableInteractiveImage product={product} />
             ) : (
-              <InteractiveImage src={product.img} alt={product.name} />
+              <InteractiveImage src={displayImg} alt={product.name} />
             )}
             <div className="flex flex-col">
               <div className="text-xs font-bold text-primary mb-2 uppercase tracking-wider">{product.category[lang]}</div>
@@ -440,6 +461,23 @@ export function ProductModal({ product, onClose }: { product: Product; onClose: 
                   </div>
                 ))}
               </div>
+
+              {product.colors && (
+                <div className="flex items-center gap-3 mb-6">
+                  <span className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">{t.product.color ?? "Color"}</span>
+                  {product.colors.map((c, i) => (
+                    <button
+                      key={c.label.en}
+                      onClick={() => setColorIdx(i)}
+                      aria-label={c.label[lang]}
+                      aria-pressed={colorIdx === i}
+                      className={`w-7 h-7 rounded-full border-2 transition-all flex items-center justify-center ${colorIdx === i ? "border-primary scale-110" : "border-gray-200 dark:border-gray-600"}`}
+                      style={{ backgroundColor: c.hex }}
+                    />
+                  ))}
+                  <span className="text-sm font-semibold text-gray-600 dark:text-gray-300">{product.colors[colorIdx]?.label[lang]}</span>
+                </div>
+              )}
 
               <div className="hidden md:flex mt-auto items-center gap-4">
                 <span className="text-2xl font-extrabold whitespace-nowrap text-gray-900 dark:text-white">

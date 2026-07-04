@@ -59,6 +59,7 @@ export type Product = {
   bestseller?: boolean;
   tag?: { en: string; ar: string };
   heroStat?: { value: string; label: { en: string; ar: string }; icon: string };
+  colors?: { label: Bi; hex: string; img: string }[];
 };
 
 const warranty = { label: { en: "Warranty", ar: "الضمان" }, value: { en: "Official Remax", ar: "ريماكس الرسمي" } };
@@ -127,69 +128,32 @@ export const smartPenProducts: Product[] = [
 
 export const audioProducts: Product[] = [
   {
-    name: "Nova-X (RB-705HB)",
-    price: 25,
-    bestseller: true,
-    category: { en: "Wireless Over-Ear Headphones", ar: "سماعات رأس لاسلكية" },
+    name: "Nova-X Headset",
+    price: 19,
+    category: { en: "Wireless Over-Ear Headset", ar: "سماعة رأس لاسلكية" },
     desc: {
-      en: "Deep bass, all-day comfort, foldable design.",
-      ar: "باس عميق، راحة طوال اليوم، تصميم قابل للطي.",
+      en: "Foldable over-ear headset with big, clear sound and all-day battery life.",
+      ar: "سماعة رأس قابلة للطي بصوت واضح وقوي وبطارية تدوم طوال اليوم.",
     },
-    img: `${import.meta.env.BASE_URL}products/nova-x.jpg`,
+    img: `${import.meta.env.BASE_URL}products/nova-x-white.jpg`,
+    colors: [
+      { label: { en: "White", ar: "أبيض" }, hex: "#efe7da", img: `${import.meta.env.BASE_URL}products/nova-x-white.jpg` },
+      { label: { en: "Black", ar: "أسود" }, hex: "#1c1c1c", img: `${import.meta.env.BASE_URL}products/nova-x-black.jpg` },
+    ],
     features: [
-      { en: "Deep bass tuned drivers", ar: "محركات صوت مضبوطة لباس عميق" },
-      { en: "Foldable travel design", ar: "تصميم قابل للطي للسفر" },
-      { en: "Plush memory-foam cushions", ar: "وسائد إسفنجية مريحة" },
-      { en: "Wireless + wired modes", ar: "وضع لاسلكي وسلكي" },
+      { en: "Up to ~25 hours working time", ar: "حتى 25 ساعة من التشغيل المستمر" },
+      { en: "Supports TF card playback", ar: "يدعم تشغيل بطاقة TF" },
+      { en: "Foldable design for travel", ar: "تصميم قابل للطي للسفر" },
+      { en: "40mm large drivers for clear audio", ar: "محركات صوت 40 ملم لصوت واضح وقوي" },
+      { en: "HD calling with built-in mic", ar: "مكالمات بجودة عالية مع ميكروفون مدمج" },
     ],
     specs: [
       { label: { en: "Type", ar: "النوع" }, value: { en: "Over-Ear", ar: "على الأذن" } },
-      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.0", ar: "بلوتوث 5.0" } },
-      { label: { en: "Battery", ar: "البطارية" }, value: { en: "Up to 20h", ar: "حتى 20 ساعة" } },
-      warranty,
-    ],
-  },
-  {
-    name: "Phantom-X (RB-602HB)",
-    price: 20,
-    category: { en: "Premium Over-Ear Headphones", ar: "سماعات رأس فاخرة" },
-    desc: {
-      en: "Metallic finish, immersive sound, premium build.",
-      ar: "تشطيب معدني، صوت غامر، تصنيع فاخر.",
-    },
-    img: `${import.meta.env.BASE_URL}products/phantom-x.jpg`,
-    features: [
-      { en: "Premium metallic finish", ar: "تشطيب معدني فاخر" },
-      { en: "Immersive surround sound", ar: "صوت محيطي غامر" },
-      { en: "Reinforced headband", ar: "إطار رأس معزّز" },
-      { en: "Low-latency mode", ar: "وضع زمن استجابة منخفض" },
-    ],
-    specs: [
-      { label: { en: "Type", ar: "النوع" }, value: { en: "Over-Ear", ar: "على الأذن" } },
-      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.1", ar: "بلوتوث 5.1" } },
-      { label: { en: "Battery", ar: "البطارية" }, value: { en: "Up to 25h", ar: "حتى 25 ساعة" } },
-      warranty,
-    ],
-  },
-  {
-    name: "Boom Mini",
-    price: 15,
-    category: { en: "Portable Bluetooth Speaker", ar: "مكبر صوت بلوتوث محمول" },
-    desc: {
-      en: "Punchy 360° sound in a pocket size.",
-      ar: "صوت 360° قوي بحجم الجيب.",
-    },
-    img: `${import.meta.env.BASE_URL}products/speaker.png`,
-    features: [
-      { en: "360° surround sound", ar: "صوت محيطي 360°" },
-      { en: "IPX5 water resistant", ar: "مقاوم للماء IPX5" },
-      { en: "Up to 12h playtime", ar: "تشغيل حتى 12 ساعة" },
-      { en: "Built-in mic", ar: "ميكروفون مدمج" },
-    ],
-    specs: [
-      { label: { en: "Type", ar: "النوع" }, value: { en: "Speaker", ar: "مكبر صوت" } },
-      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.2", ar: "بلوتوث 5.2" } },
-      { label: { en: "Battery", ar: "البطارية" }, value: { en: "Up to 12h", ar: "حتى 12 ساعة" } },
+      { label: { en: "Connectivity", ar: "الاتصال" }, value: { en: "Bluetooth 5.4", ar: "بلوتوث 5.4" } },
+      { label: { en: "Battery", ar: "البطارية" }, value: { en: "~25 hours", ar: "حتى 25 ساعة" } },
+      { label: { en: "Storage", ar: "التخزين" }, value: { en: "TF card support", ar: "دعم بطاقة TF" } },
+      { label: { en: "Driver Size", ar: "حجم المحرك" }, value: { en: "40mm", ar: "40 ملم" } },
+      { label: { en: "Colors", ar: "الألوان" }, value: { en: "White / Black", ar: "أبيض / أسود" } },
       warranty,
     ],
   },
@@ -790,6 +754,7 @@ export const strings = {
       dragToRotate: "Drag to rotate",
       orderViaInstagram: "Order via Instagram",
       close: "Close",
+      color: "Color",
     },
     faq: {
       tag: "Help Center",
@@ -1003,6 +968,7 @@ export const strings = {
       dragToRotate: "اسحب للتدوير",
       orderViaInstagram: "اطلب عبر إنستغرام",
       close: "إغلاق",
+      color: "اللون",
     },
     faq: {
       tag: "مركز المساعدة",
