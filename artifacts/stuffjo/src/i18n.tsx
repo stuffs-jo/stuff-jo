@@ -250,6 +250,29 @@ export const audioProducts: Product[] = [
     ],
     specs: [],
   },
+  {
+    name: "Wave-i Headphones",
+    price: 15,
+    category: { en: "Wireless Earbuds", ar: "سماعات لاسلكية" },
+    desc: {
+      en: "Hi-Fi wireless earbuds with Find My support, ideal for iPhone users.",
+      ar: "سماعات لاسلكية بصوت Hi-Fi وتدعم Find My، مثالية لمستخدمي آيفون.",
+    },
+    img: `${import.meta.env.BASE_URL}products/wave-i-white.jpg`,
+    colors: [
+      { label: { en: "White", ar: "أبيض" }, hex: "#f5f5f5", img: `${import.meta.env.BASE_URL}products/wave-i-white.jpg` },
+      { label: { en: "Black", ar: "أسود" }, hex: "#1c1c1c", img: `${import.meta.env.BASE_URL}products/wave-i-black.jpg` },
+    ],
+    features: [
+      { en: "Hi-Fi clear audio", ar: "صوت Hi-Fi واضح" },
+      { en: "Built-in high sensitive mic", ar: "ميكروفون مدمج عالي الحساسية" },
+      { en: "20hrs working time", ar: "مدة التشغيل: 20 ساعة" },
+      { en: "Connected to Find My for Apple devices", ar: "متصل بميزة Find My لأجهزة آبل" },
+      { en: "Very recommended for iPhone users", ar: "موصى به بشدة لمستخدمي آيفون" },
+      { en: "Compatibility: all devices", ar: "التوافق: جميع الأجهزة" },
+    ],
+    specs: [],
+  },
 ];
 
 export const phoneHolderProducts: Product[] = [
