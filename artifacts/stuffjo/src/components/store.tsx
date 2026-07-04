@@ -453,14 +453,16 @@ export function ProductModal({ product, onClose }: { product: Product; onClose: 
                 ))}
               </div>
 
-              <div className="grid grid-cols-2 gap-3 mb-6">
-                {product.specs.map((s, i) => (
-                  <div key={i} className="rounded-2xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 p-4">
-                    <div className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">{s.label[lang]}</div>
-                    <div className="font-bold text-gray-900 dark:text-white">{s.value[lang]}</div>
-                  </div>
-                ))}
-              </div>
+              {product.specs.length > 0 && (
+                <div className="grid grid-cols-2 gap-3 mb-6">
+                  {product.specs.map((s, i) => (
+                    <div key={i} className="rounded-2xl bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700 p-4">
+                      <div className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold mb-1">{s.label[lang]}</div>
+                      <div className="font-bold text-gray-900 dark:text-white">{s.value[lang]}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {product.colors && (
                 <div className="flex items-center gap-3 mb-6">
