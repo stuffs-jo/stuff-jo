@@ -211,6 +211,26 @@ export const audioProducts: Product[] = [
     ],
     specs: [],
   },
+  {
+    name: "W7pro",
+    price: 30,
+    category: { en: "Wireless Earbuds", ar: "سماعات لاسلكية" },
+    desc: {
+      en: "Pro-grade wireless earbuds with active noise cancellation and a zero-latency gaming mode.",
+      ar: "سماعات لاسلكية متطورة مع عزل ضوضاء نشط ووضع ألعاب بدون تأخير.",
+    },
+    img: `${import.meta.env.BASE_URL}products/w7pro.jpg`,
+    features: [
+      { en: "ANC Noise Cancellation", ar: "عزل ضوضاء نشط ANC" },
+      { en: "ENC Microphone Isolation for the best calls experience", ar: "عزل ميكروفون ENC لأفضل تجربة مكالمات" },
+      { en: "Working time: 30hrs", ar: "مدة التشغيل: 30 ساعة" },
+      { en: "Gaming Mode for 0 Latency", ar: "وضع الألعاب بدون تأخير" },
+      { en: "Bluetooth 5.4", ar: "بلوتوث 5.4" },
+      { en: "Extra replaceable rubbers", ar: "قطع مطاطية إضافية قابلة للاستبدال" },
+      { en: "Compatibility: all devices", ar: "التوافق: جميع الأجهزة" },
+    ],
+    specs: [],
+  },
 ];
 
 export const phoneHolderProducts: Product[] = [
