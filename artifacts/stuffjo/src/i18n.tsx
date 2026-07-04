@@ -231,6 +231,25 @@ export const audioProducts: Product[] = [
     ],
     specs: [],
   },
+  {
+    name: "W22N Headphones",
+    price: 21,
+    category: { en: "Wireless Earbuds", ar: "سماعات لاسلكية" },
+    desc: {
+      en: "Compact wireless earbuds with active noise cancellation and a crystal-clear HD mic.",
+      ar: "سماعات لاسلكية مدمجة مع عزل ضوضاء نشط وميكروفون HD واضح.",
+    },
+    img: `${import.meta.env.BASE_URL}products/w22n.jpg`,
+    features: [
+      { en: "ANC Noise Cancellation", ar: "عزل ضوضاء نشط ANC" },
+      { en: "HD Microphone for Clear calls", ar: "ميكروفون HD لمكالمات واضحة" },
+      { en: "Working time: 30hrs", ar: "مدة التشغيل: 30 ساعة" },
+      { en: "Operation modes: Noise Cancellation - Transparency Mode", ar: "أنماط التشغيل: عزل الضوضاء - الوضع الشفاف" },
+      { en: "Bluetooth 5.4", ar: "بلوتوث 5.4" },
+      { en: "Compatibility: all devices", ar: "التوافق: جميع الأجهزة" },
+    ],
+    specs: [],
+  },
 ];
 
 export const phoneHolderProducts: Product[] = [
