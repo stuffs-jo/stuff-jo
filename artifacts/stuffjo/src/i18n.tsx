@@ -191,6 +191,26 @@ export const audioProducts: Product[] = [
     ],
     specs: [],
   },
+  {
+    name: "Soft-X Headset",
+    price: 25,
+    category: { en: "Wireless On-Ear Headset", ar: "سماعة رأس لاسلكية" },
+    desc: {
+      en: "Sleek metallic-body headset with plush ear cushions and active noise cancellation.",
+      ar: "سماعة رأس بهيكل معدني أنيق ووسادات مريحة وعزل ضوضاء نشط.",
+    },
+    img: `${import.meta.env.BASE_URL}products/soft-x.jpg`,
+    features: [
+      { en: "65hrs working time", ar: "65 ساعة من التشغيل المستمر" },
+      { en: "High Noise Cancellation", ar: "عزل ضوضاء عالي" },
+      { en: "ENC mic for isolated microphone experience", ar: "ميكروفون ENC لتجربة صوت معزولة" },
+      { en: "Robust metallic body", ar: "هيكل معدني متين" },
+      { en: "Fluffy smooth design for long usage", ar: "تصميم ناعم ومريح للاستخدام الطويل" },
+      { en: "Bluetooth 5.4", ar: "بلوتوث 5.4" },
+      { en: "Compatibility: all devices", ar: "التوافق: جميع الأجهزة" },
+    ],
+    specs: [],
+  },
 ];
 
 export const phoneHolderProducts: Product[] = [
