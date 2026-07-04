@@ -151,6 +151,27 @@ export const audioProducts: Product[] = [
     ],
     specs: [],
   },
+  {
+    name: "Phantom-X Headset",
+    price: 28,
+    category: { en: "Wireless Over-Ear Headset", ar: "سماعة رأس لاسلكية" },
+    desc: {
+      en: "Premium over-ear headset with active noise cancellation and a marathon battery life.",
+      ar: "سماعة رأس فاخرة بعزل ضوضاء نشط وبطارية تدوم طويلاً.",
+    },
+    img: `${import.meta.env.BASE_URL}products/phantom-x.jpg`,
+    features: [
+      { en: "High Noise cancellation", ar: "عزل ضوضاء عالي" },
+      { en: "70hrs working time", ar: "70 ساعة من التشغيل المستمر" },
+      { en: "Very sensitive microphone", ar: "ميكروفون حساس جداً" },
+      { en: "Gaming Mode for 0 latency", ar: "وضع الألعاب بدون تأخير" },
+      { en: "Transparent Mode", ar: "الوضع الشفاف" },
+      { en: "Works via Bluetooth, TF card, Aux cable (Aux comes in the box)", ar: "يعمل عبر البلوتوث، بطاقة TF، وكابل Aux (الكابل داخل العلبة)" },
+      { en: "Bluetooth 6.0", ar: "بلوتوث 6.0" },
+      { en: "Simple and comfortable design for long use", ar: "تصميم بسيط ومريح للاستخدام الطويل" },
+    ],
+    specs: [],
+  },
 ];
 
 export const phoneHolderProducts: Product[] = [
